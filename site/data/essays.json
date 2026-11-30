@@ -1,98 +1,246 @@
 [
   {
     "id": "E01",
-    "title": "Một tỷ lệ, hai mẫu số",
-    "task": "Web có 20 đơn trên 100 lượt ghé, cửa hàng có 90 đơn trên 900 lượt ghé. Quản lý báo tỷ lệ chuyển đổi chung là 15%. Hãy kiểm tra và giải thích cách trình bày kết quả.",
+    "title": "Kiểm tra tỷ lệ mua hàng chung",
+    "task": "Trong cùng một kỳ, website có 20 đơn hàng trên 100 lượt ghé, còn cửa hàng có 90 đơn trên 900 lượt ghé. Giả sử các lượt được đếm riêng biệt và hai kênh dùng cùng định nghĩa đơn hàng. Quản lý lấy trung bình hai tỷ lệ và báo tỷ lệ mua hàng chung là 15%. Hãy kiểm tra con số này, trình bày cách tính đúng và đề xuất cách báo cáo để người đọc hiểu.",
     "criteria": [
       [
-        "Đúng đơn vị",
-        "Xác định mẫu số là lượt ghé, cùng kỳ và cùng định nghĩa đơn."
+        "Xác định đúng đơn vị và phạm vi",
+        "Nêu tỷ lệ đang tính theo lượt ghé; số đơn và lượt phải cùng kỳ, cùng định nghĩa và được gộp nhất quán."
       ],
       [
-        "Tính đúng",
-        "Gộp 110 đơn / 1.000 lượt = 11%."
+        "Tính tỷ lệ chung",
+        "Cộng 20 + 90 = 110 đơn và 100 + 900 = 1.000 lượt; tính 110/1.000 = 11%."
       ],
       [
-        "Giải thích 15%",
-        "15% gán trọng số bằng nhau cho hai kênh có lưu lượng khác nhau."
+        "Giải thích vì sao ra 15%",
+        "Nêu (20% + 10%)/2 = 15% cho hai kênh trọng số ngang nhau, dù số lượt khác nhau; đó không phải tỷ lệ chung trên mọi lượt."
       ],
       [
-        "Đề xuất báo cáo",
-        "Hiển thị tử số, mẫu số, tỷ lệ từng kênh và tỷ lệ gộp."
+        "Đề xuất báo cáo dễ kiểm tra",
+        "Hiển thị số đơn, số lượt và tỷ lệ từng kênh, kèm tỷ lệ gộp 11% và kỳ báo cáo."
       ]
     ],
-    "pitfall": "Lấy trung bình hai tỷ lệ khi mẫu số khác nhau."
+    "pitfall": "Lấy trung bình hai phần trăm mà không kiểm tra số lượt đứng sau mỗi tỷ lệ.",
+    "modelAnswer": "Tỷ lệ chung cần tính theo lượt ghé, vì mục tiêu là biết trong tất cả lượt ghé có bao nhiêu phần tạo ra đơn hàng. Các số liệu phải cùng kỳ và dùng cùng cách đếm; đề bài đã cho phép gộp hai nhóm lượt.\n\nWebsite có tỷ lệ 20/100 = 20%. Cửa hàng có tỷ lệ 90/900 = 10%. Tổng cộng có 20 + 90 = 110 đơn trên 100 + 900 = 1.000 lượt, nên tỷ lệ mua chung là 110/1.000 = 11%.\n\nCon số 15% được tạo bởi (20% + 10%)/2. Cách này coi website và cửa hàng có trọng số ngang nhau dù cửa hàng có số lượt gấp 9 lần. Nó trả lời về trung bình của hai tỷ lệ kênh, không trả lời tỷ lệ mua trên toàn bộ lượt ghé.\n\nBáo cáo nên ghi website: 20 đơn / 100 lượt = 20%; cửa hàng: 90 / 900 = 10%; tổng: 110 / 1.000 = 11%. Ghi rõ kỳ báo cáo và định nghĩa lượt, đơn để so sánh nhất quán. Không chỉ hiển thị phần trăm mà giấu số đếm gốc.",
+    "editorialRevision": 4,
+    "teaching": {
+      "prerequisite": "Tỷ lệ chuyển đổi: Số lượt đạt hành động mục tiêu chia cho tổng số lượt đủ điều kiện theo định nghĩa được chọn. Tử số và mẫu số: Tử số ở trên là số đơn; mẫu số ở dưới là số lượt ghé.",
+      "concept": "Giải thích 15% là trung bình không trọng số của hai tỷ lệ; trình bày số đếm gốc để người đọc tự kiểm tra.",
+      "steps": [
+        "Xác định mục tiêu là tỷ lệ mua trên toàn bộ lượt ghé, nên mẫu số phải là tổng lượt của cả hai kênh.",
+        "Tính riêng: website 20/100 = 20%; cửa hàng 90/900 = 10%.",
+        "Gộp số đếm trước: 110 đơn / 1.000 lượt = 11%.",
+        "Giải thích 15% là trung bình không trọng số của hai tỷ lệ; trình bày số đếm gốc để người đọc tự kiểm tra."
+      ],
+      "terms": [
+        {
+          "term": "Tỷ lệ chuyển đổi",
+          "definition": "Số lượt đạt hành động mục tiêu chia cho tổng số lượt đủ điều kiện theo định nghĩa được chọn."
+        },
+        {
+          "term": "Tử số và mẫu số",
+          "definition": "Tử số ở trên là số đơn; mẫu số ở dưới là số lượt ghé."
+        },
+        {
+          "term": "Trọng số",
+          "definition": "Mức đóng góp của mỗi nhóm vào kết quả chung."
+        },
+        {
+          "term": "Trung bình không trọng số",
+          "definition": "Cho mỗi nhóm vai trò ngang nhau, không xét số quan sát của nhóm."
+        }
+      ],
+      "workedExample": "Hai kênh có 1/10 và 9/90 đều đạt 10% nên tỷ lệ gộp cũng là 10%. Khi tỷ lệ hoặc số lượt khác nhau, cần cộng tử và mẫu để tính đúng tỷ lệ trên mọi lượt.",
+      "commonMistake": "Lấy trung bình hai phần trăm mà không kiểm tra số lượt đứng sau mỗi tỷ lệ."
+    }
   },
   {
     "id": "E02",
-    "title": "Doanh thu tăng sau khi ghép bảng",
-    "task": "Bảng đơn hàng giữ nguyên, nhưng sau khi ghép bảng hạng thành viên, doanh thu tăng 18%. Viết kế hoạch tìm nguyên nhân và sửa mà vẫn giữ lịch sử hạng.",
+    "title": "Vì sao ghép thêm thông tin lại làm doanh thu tăng?",
+    "task": "Bảng đơn hàng không đổi. Bạn ghép thêm bảng lịch sử hạng thành viên theo mã khách để phân tích doanh thu theo hạng. Sau phép ghép, tổng doanh thu tăng 18% dù không có đơn mới. Hãy nêu giả thuyết cần kiểm tra, các bước đối chiếu và cách sửa để mỗi đơn dùng đúng hạng có hiệu lực lúc đặt hàng mà vẫn giữ lịch sử hạng.",
     "criteria": [
       [
-        "Giả thuyết",
-        "Một mã khách có nhiều phiên bản hạng làm nhân bản dòng đơn."
+        "Đưa ra giả thuyết có cơ sở",
+        "Nghi một khách có nhiều phiên bản hạng làm một dòng đơn khớp nhiều dòng lịch sử; trình bày đây là giả thuyết cần kiểm chứng."
       ],
       [
-        "Kiểm chứng",
-        "So số dòng, số đơn phân biệt và tổng tiền trước/sau; truy một mã có nhiều kết quả."
+        "Đối chiếu trước và sau ghép",
+        "So số dòng, số mã đơn phân biệt và tổng tiền; truy một mã đơn bị lặp và những bản lịch sử đã khớp."
       ],
       [
-        "Cách sửa",
-        "Ghép theo mã và thời điểm đơn thuộc khoảng hiệu lực của hạng."
+        "Sửa điều kiện ghép",
+        "Ghép theo mã khách và thời điểm đặt đơn nằm trong khoảng hiệu lực của hạng; đặt quy tắc biên thời gian nhất quán."
       ],
       [
-        "Ngừa tái diễn",
-        "Kiểm tra thời gian chồng lấn, trường hợp không khớp và tổng tiền đối chiếu."
+        "Ngăn lỗi tái xuất hiện",
+        "Kiểm tra khoảng hiệu lực chồng lấn, đơn không khớp hoặc khớp nhiều bản; đối chiếu lại số đơn và tổng tiền."
       ]
     ],
-    "pitfall": "Xóa dòng trùng mà bỏ qua thời điểm hiệu lực của hạng."
+    "pitfall": "Xóa các dòng trùng một cách tùy ý hoặc chỉ giữ hạng mới nhất, vì có thể làm sai hạng lịch sử của đơn cũ.",
+    "modelAnswer": "Trước hết, tôi coi mức tăng 18% là dấu hiệu sai lệch trong xử lý dữ liệu, vì nguồn đơn không phát sinh thêm. Giả thuyết ưu tiên là bảng lịch sử có nhiều dòng cho cùng mã khách. Nếu chỉ ghép theo mã khách, một đơn có thể khớp nhiều hạng và số tiền của đơn bị cộng lặp. Cần kiểm chứng, không khẳng định nguyên nhân chỉ từ mức tăng.\n\nTôi ghi số dòng, số mã đơn phân biệt và tổng doanh thu trước và sau phép ghép. Sau đó chọn các mã đơn xuất hiện nhiều lần để xem từng cặp khớp ở bảng lịch sử. Nếu số dòng tăng nhưng số đơn phân biệt không đổi, đây là bằng chứng trực tiếp để điều tra nhân bản do ghép.\n\nCách sửa là ghép theo mã khách và thời điểm đặt hàng thuộc khoảng hiệu lực của hạng. Có thể dùng quy ước bắt đầu được tính, kết thúc không được tính: bắt_đầu ≤ thời_điểm_đơn < kết_thúc, với quy tắc rõ cho bản còn hiệu lực. Cần xác nhận quy ước này phù hợp dữ liệu thật. Không chỉ lấy hạng mới nhất, vì đơn cũ cần hạng tại thời điểm của nó.\n\nTôi kiểm tra các khoảng của cùng khách có chồng lấn hay không, đơn nào không khớp và đơn nào còn khớp nhiều bản. Sau khi sửa, đối chiếu mỗi đơn được tính đúng một lần và tổng tiền khớp nguồn theo phạm vi đã chọn. Giữ toàn bộ lịch sử hạng; thêm các kiểm tra này vào quy trình để phát hiện lỗi khi nạp dữ liệu mới.",
+    "editorialRevision": 4,
+    "teaching": {
+      "prerequisite": "Ghép bảng (join): Tạo dòng kết quả cho các cặp bản ghi thỏa điều kiện nối. Mã đơn phân biệt: Số đơn khác nhau sau khi loại các lần lặp của cùng mã; khác số dòng kết quả.",
+      "concept": "Kiểm tra khoảng hạng chồng lấn và đơn không khớp; tính lại tổng tiền để xác nhận sửa đúng mà vẫn giữ các bản lịch sử.",
+      "steps": [
+        "Doanh thu nguồn không đổi nên việc tăng 18% là tín hiệu cần kiểm tra cách tính sau ghép, không được coi ngay là tăng kinh doanh.",
+        "Đếm số dòng và số mã đơn khác nhau trước, sau. Với đơn bị lặp, xem có bao nhiêu phiên bản hạng cùng khớp mã khách.",
+        "Xác định hạng theo thời điểm đơn thuộc khoảng hiệu lực; mỗi đơn phải khớp đúng bản theo quy tắc đã chọn.",
+        "Kiểm tra khoảng hạng chồng lấn và đơn không khớp; tính lại tổng tiền để xác nhận sửa đúng mà vẫn giữ các bản lịch sử."
+      ],
+      "terms": [
+        {
+          "term": "Ghép bảng (join)",
+          "definition": "Tạo dòng kết quả cho các cặp bản ghi thỏa điều kiện nối."
+        },
+        {
+          "term": "Mã đơn phân biệt",
+          "definition": "Số đơn khác nhau sau khi loại các lần lặp của cùng mã; khác số dòng kết quả."
+        },
+        {
+          "term": "Lịch sử hạng",
+          "definition": "Các bản ghi cho biết khách ở hạng nào trong từng khoảng thời gian."
+        },
+        {
+          "term": "Khoảng hiệu lực",
+          "definition": "Khoảng thời gian một bản thông tin được coi là áp dụng."
+        },
+        {
+          "term": "Chồng lấn",
+          "definition": "Hai khoảng cùng bao phủ một thời điểm, có thể làm một đơn khớp nhiều hạng."
+        }
+      ],
+      "workedExample": "Đơn O1 trị giá 100 của khách K1 khớp cả bản hạng Bạc và Vàng nên bị cộng thành 200. Nếu O1 đặt trước ngày lên Vàng, điều kiện thời gian phải chỉ chọn bản Bạc.",
+      "commonMistake": "Xóa các dòng trùng một cách tùy ý hoặc chỉ giữ hạng mới nhất, vì có thể làm sai hạng lịch sử của đơn cũ."
+    }
   },
   {
     "id": "E03",
-    "title": "Trợ lý trích nhầm quy định",
-    "task": "Trợ lý trả chính sách cũ dù tài liệu mới đã được nạp. Trình bày cách tách lỗi truy xuất khỏi lỗi sinh và thiết kế phép thử trước khi mở lại.",
+    "title": "Tách lỗi tìm tài liệu khỏi lỗi viết câu trả lời",
+    "task": "Trợ lý vẫn trả lời theo chính sách cũ, dù tài liệu mới đã được nạp vào hệ thống. Hãy trình bày cách kiểm tra nguồn và phiên bản, tách lỗi ở bước tìm tài liệu khỏi lỗi ở bước viết câu trả lời, rồi đề xuất các kiểm tra cần đạt trước khi cho hệ thống hoạt động trở lại trong phạm vi bị ảnh hưởng.",
     "criteria": [
       [
-        "Định danh nguồn",
-        "Đối chiếu phiên bản, ngày hiệu lực và log ingestion."
+        "Xác định đúng nguồn",
+        "Đối chiếu tài liệu, phiên bản, ngày hiệu lực và bản ghi nạp dữ liệu; xác nhận nội dung mới đã có trong chỉ mục đang sử dụng."
       ],
       [
-        "Kiểm tra retrieval",
-        "Đo thứ hạng và hit@k của đoạn đúng với tập truy vấn có nhãn."
+        "Kiểm tra bước tìm tài liệu",
+        "Dùng câu hỏi có nguồn đúng đã xác nhận; ghi thứ hạng và hit@k của đoạn đúng, kiểm tra điều kiện lọc phiên bản."
       ],
       [
-        "Kiểm tra generation",
-        "Giữ cố định đoạn đúng, đối chiếu từng khẳng định và trích dẫn."
+        "Kiểm tra bước viết câu trả lời",
+        "Cố định nguồn đúng đưa vào; đối chiếu từng khẳng định và trích dẫn để phân biệt lỗi sinh với lỗi thiếu nguồn."
       ],
       [
-        "Tiêu chí mở lại",
-        "Kiểm tra bộ hồi quy, ca thiếu bằng chứng và cơ chế chuyển người phụ trách."
+        "Đặt điều kiện hoạt động lại",
+        "Chạy lại các ca từng lỗi, ca thiếu hoặc xung đột bằng chứng và đường chuyển người phụ trách; đặt ngưỡng nghiệm thu, giám sát và phạm vi mở lại."
       ]
     ],
-    "pitfall": "Đổi prompt trước khi xác minh đoạn tài liệu được truy xuất."
+    "pitfall": "Chỉ sửa lời nhắc hoặc thay mô hình trả lời trước khi xác nhận đoạn nguồn đúng đã thật sự được tìm và gửi vào.",
+    "modelAnswer": "Tôi xác định chính xác bản chính sách nào có hiệu lực, thời điểm bắt đầu áp dụng và nguồn có thẩm quyền. Đối chiếu bản ghi nạp tài liệu để xác nhận bản mới không chỉ được tải lên mà đã được chia đoạn, đưa vào chỉ mục đúng và được phép tìm theo bộ lọc đang chạy. Kiểm tra dữ liệu lưu đệm nếu kết quả cũ còn được tái sử dụng.\n\nĐể kiểm tra bước tìm, tôi dùng bộ câu hỏi có đoạn nguồn đúng đã được xác nhận. Với từng câu, lưu danh sách tìm được, phiên bản tài liệu, thứ hạng của đoạn mới và đoạn thực sự gửi cho mô hình. Tính hit@k theo giới hạn k đang dùng. Nếu nguồn mới không lọt vào đầu vào, điều tra chỉ mục, bộ lọc hiệu lực, truy vấn và sắp thứ tự; chưa thể quy lỗi cho bộ viết câu trả lời.\n\nĐể kiểm tra bước viết, tôi cố định đoạn chính sách đúng trong ngữ cảnh rồi chạy cùng câu hỏi. Đối chiếu từng con số, điều kiện và trích dẫn với chính đoạn nguồn. Nếu mô hình vẫn dùng quy định cũ khi đã có bằng chứng mới, lỗi nằm ở việc dùng nguồn, ngữ cảnh hoặc sinh câu trả lời. Tên nguồn có thật chưa đủ: đoạn được dẫn phải hỗ trợ đúng phát biểu.\n\nTrước khi mở lại, chạy bộ ca lỗi đã biết, các câu hỏi đại diện, ca thiếu bằng chứng và ca hai phiên bản xung đột. Thiết lập tiêu chí nghiệm thu trước khi đo, bao gồm dùng đúng phiên bản, khẳng định được hỗ trợ và xử lý hợp lý khi chưa đủ dữ liệu. Xác nhận đường chuyển cho người phụ trách, theo dõi khi mở lại trong phạm vi nhỏ và chuẩn bị quay về bản ổn định nếu tiêu chí vận hành bị vi phạm.",
+    "editorialRevision": 4,
+    "teaching": {
+      "prerequisite": "RAG: Quy trình tìm tài liệu rồi dùng nguồn đó để mô hình tạo câu trả lời. Ingestion: Nạp tài liệu để hệ thống xử lý và đưa vào kho tìm kiếm.",
+      "concept": "Chỉ mở lại theo tiêu chí đã định sau khi kiểm tra ca lỗi cũ, thiếu nguồn, xung đột nguồn và khả năng chuyển cho người xử lý.",
+      "steps": [
+        "Xác nhận bản tài liệu mới có hiệu lực và đã đi hết bước nạp, chia đoạn, lập chỉ mục; “đã tải lên” chưa đủ.",
+        "Gửi các câu hỏi kiểm tra, lưu những đoạn thực sự được tìm và chọn cho mô hình. Nếu nguồn mới không có, điều tra tìm kiếm hoặc phiên bản.",
+        "Đưa cố định đoạn đúng vào mô hình. Nếu vẫn dùng số hoặc điều kiện cũ, kiểm tra khẳng định và trích dẫn của câu trả lời.",
+        "Chỉ mở lại theo tiêu chí đã định sau khi kiểm tra ca lỗi cũ, thiếu nguồn, xung đột nguồn và khả năng chuyển cho người xử lý."
+      ],
+      "terms": [
+        {
+          "term": "RAG",
+          "definition": "Quy trình tìm tài liệu rồi dùng nguồn đó để mô hình tạo câu trả lời."
+        },
+        {
+          "term": "Ingestion",
+          "definition": "Nạp tài liệu để hệ thống xử lý và đưa vào kho tìm kiếm."
+        },
+        {
+          "term": "Retrieval",
+          "definition": "Bước tìm và lấy các tài liệu ứng viên."
+        },
+        {
+          "term": "Generation",
+          "definition": "Bước mô hình viết câu trả lời từ ngữ cảnh nhận được."
+        },
+        {
+          "term": "Hit@k",
+          "definition": "Cho biết có tài liệu liên quan trong k kết quả đầu; lấy trung bình qua các câu hỏi cho tỷ lệ tìm trúng."
+        },
+        {
+          "term": "Kiểm thử hồi quy",
+          "definition": "Chạy lại các trường hợp lỗi đã biết để phát hiện lỗi quay lại."
+        }
+      ],
+      "workedExample": "Nguồn mới ghi thời hạn 14 ngày nhưng chỉ mục trả bản 7 ngày: lỗi ở đường tìm. Nếu đã gửi đoạn 14 ngày mà mô hình vẫn viết 7 ngày, cần điều tra bước sinh hoặc cách ghép ngữ cảnh.",
+      "commonMistake": "Chỉ sửa lời nhắc hoặc thay mô hình trả lời trước khi xác nhận đoạn nguồn đúng đã thật sự được tìm và gửi vào."
+    }
   },
   {
     "id": "E04",
-    "title": "Độ chính xác chung che mất lỗi",
-    "task": "Bộ sàng lọc có accuracy 95%, một nhóm người dùng phản ánh bị từ chối nhầm nhiều hơn. Hãy đề xuất cách xác minh, ứng phó và thông báo kết quả.",
+    "title": "Tỷ lệ đúng chung cao có thể che lỗi theo nhóm",
+    "task": "Bộ sàng lọc có tỷ lệ dự đoán đúng chung (accuracy) là 95%. Một nhóm người dùng phản ánh rằng họ thường bị từ chối dù thực sự đủ điều kiện. Hãy đề xuất cách xác minh phản ánh, bảo đảm phép đo đáng tin, hỗ trợ người bị ảnh hưởng và thông báo kết quả cùng kế hoạch theo dõi.",
     "criteria": [
       [
-        "Đo đúng lỗi",
-        "So tỷ lệ âm giả trong những người thực sự đủ điều kiện theo nhóm."
+        "Đo đúng loại lỗi theo nhóm",
+        "So tỷ lệ từ chối nhầm trong những người thực sự đủ điều kiện của từng nhóm; dùng cùng định nghĩa và thời gian đánh giá."
       ],
       [
-        "Độ tin cậy",
-        "Kiểm tra nguồn nhãn, cỡ mẫu và sai số từng nhóm."
+        "Kiểm tra độ tin cậy",
+        "Kiểm tra nguồn nhãn, quy trình đối chiếu, cỡ mẫu và mức không chắc chắn của từng nhóm trước khi kết luận."
       ],
       [
-        "Quyền khắc phục",
-        "Tạo kênh xét lại và sửa dữ liệu cho trường hợp bị ảnh hưởng."
+        "Có cách sửa quyết định sai",
+        "Cung cấp kênh xét lại và sửa dữ liệu, với người phụ trách có quyền can thiệp cho các trường hợp bị ảnh hưởng."
       ],
       [
-        "Theo dõi",
-        "Ghi người chịu trách nhiệm, mốc đánh giá lại và tác động sau thay đổi."
+        "Theo dõi và thông báo rõ",
+        "Nêu dữ kiện đã xác minh, giới hạn, biện pháp thực hiện, người chịu trách nhiệm và thời điểm đánh giá lại tác động."
       ]
     ],
-    "pitfall": "Dùng độ chính xác toàn bộ thay cho tỷ lệ từ chối nhầm theo nhóm."
+    "pitfall": "Lấy accuracy chung 95% làm lý do bác phản ánh, hoặc kết luận chắc chắn có cùng một nguyên nhân khi chưa kiểm tra nhãn và số mẫu.",
+    "modelAnswer": "Accuracy 95% không trả lời trực tiếp phản ánh về từ chối nhầm. Tôi sẽ xác định các trường hợp thật sự đủ điều kiện theo một quy tắc nhất quán, rồi tính cho từng nhóm: tỷ lệ từ chối nhầm = số người đủ điều kiện bị từ chối / tổng số người đủ điều kiện thật. Báo cả tử số, mẫu số và tỷ lệ để tránh phần trăm gây hiểu nhầm.\n\nTrước khi kết luận, cần kiểm tra ai xác nhận nhãn thật, quy trình có nhất quán giữa các nhóm không, dữ liệu có sai hoặc thiếu không và số mẫu của mỗi nhóm đủ để diễn giải đến đâu. Dùng cùng thời gian và định nghĩa khi so sánh; báo mức chưa chắc chắn khi nhóm ít mẫu. Chênh lệch quan sát được là căn cứ điều tra, chưa tự xác định nguyên nhân hoặc chứng minh mọi quyết định của nhóm đều sai.\n\nTrong lúc điều tra, cung cấp kênh yêu cầu xem xét lại và sửa dữ liệu cho người bị ảnh hưởng. Người xử lý phải có đủ bằng chứng và quyền sửa quyết định; việc xem xét không chỉ là tự động chạy lại cùng mô hình trên cùng dữ liệu sai. Ưu tiên các trường hợp có tác động đáng kể theo quy trình của tổ chức.\n\nThông báo kết quả bằng ngôn ngữ rõ: đã kiểm tra nhóm nào, trong khoảng nào, số mẫu và loại lỗi ra sao; điều gì đã xác nhận và điều gì còn chưa chắc. Nêu biện pháp sửa, người chịu trách nhiệm, mốc đánh giá lại và chỉ số sẽ theo dõi sau thay đổi. Không dùng một con số accuracy chung để thay cho việc giải thích ảnh hưởng thực tế tới từng nhóm.",
+    "editorialRevision": 4,
+    "teaching": {
+      "prerequisite": "Accuracy: Số dự đoán đúng chia tổng số dự đoán; điểm chung có thể che khác biệt nhóm. Âm tính giả (false negative): Trường hợp thực sự thuộc nhóm cần chấp nhận nhưng bị dự đoán là không thuộc.",
+      "concept": "Mở đường xét lại và sửa dữ liệu, thông báo phần đã biết lẫn chưa biết, phân công người phụ trách và hẹn lần đo lại.",
+      "steps": [
+        "Xác định lỗi cần đo: người đủ điều kiện nhưng bị hệ thống từ chối, tức trường hợp âm tính giả.",
+        "Trong từng nhóm, chia số bị từ chối nhầm cho tổng số thật sự đủ điều kiện; không chia cho toàn bộ người dùng hoặc chỉ nhóm bị từ chối.",
+        "Kiểm tra nhãn đúng, quy tắc đủ điều kiện, số mẫu và thời kỳ so sánh trước khi diễn giải chênh lệch.",
+        "Mở đường xét lại và sửa dữ liệu, thông báo phần đã biết lẫn chưa biết, phân công người phụ trách và hẹn lần đo lại."
+      ],
+      "terms": [
+        {
+          "term": "Accuracy",
+          "definition": "Số dự đoán đúng chia tổng số dự đoán; điểm chung có thể che khác biệt nhóm."
+        },
+        {
+          "term": "Âm tính giả (false negative)",
+          "definition": "Trường hợp thực sự thuộc nhóm cần chấp nhận nhưng bị dự đoán là không thuộc."
+        },
+        {
+          "term": "Tỷ lệ âm tính giả",
+          "definition": "Số trường hợp đủ điều kiện bị từ chối chia tổng số trường hợp đủ điều kiện thật."
+        },
+        {
+          "term": "Cỡ mẫu",
+          "definition": "Số trường hợp được dùng để tính chỉ số."
+        },
+        {
+          "term": "Độ bất định",
+          "definition": "Mức chưa chắc chắn của kết luận do số mẫu, sai nhãn hoặc cách đo."
+        },
+        {
+          "term": "Xét lại",
+          "definition": "Người có quyền kiểm tra lại dữ liệu và quyết định khi người dùng phản ánh."
+        }
+      ],
+      "workedExample": "Nhóm A có 100 người đủ điều kiện, 5 người bị từ chối: tỷ lệ từ chối nhầm 5%. Nhóm B có 20 người đủ điều kiện, 4 người bị từ chối: 20%. Cần kiểm tra nhãn và mức chắc chắn do mẫu B nhỏ trước khi kết luận nguyên nhân.",
+      "commonMistake": "Lấy accuracy chung 95% làm lý do bác phản ánh, hoặc kết luận chắc chắn có cùng một nguyên nhân khi chưa kiểm tra nhãn và số mẫu."
+    }
   }
 ]
