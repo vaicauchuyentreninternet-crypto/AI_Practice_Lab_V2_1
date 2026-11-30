@@ -1,0 +1,32 @@
+name: Rust practice catalog pilot
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --manifest-path domain/Cargo.toml --offline
+      - run: cargo run --bin career-check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+      - run: node tools/convert.mjs && git diff --exit-code -- content/official
+      - run: node tools/history-fingerprints.mjs | diff fixtures/history-sha256.json -
+      - run: node tools/contract-fixtures.mjs && git diff --exit-code -- fixtures/personal-contract-cases.json
+      - run: node --test tests/*.test.mjs
+      - run: sudo systemctl start postgresql && sh tests/migrations-ci.sh
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python3 tests/local_checkpoint_browser.py
+      - run: |
+          export LOCAL_DB_PASSWORD=$(openssl rand -hex 20)
+          export LOCAL_READER_PASSWORD=$(openssl rand -hex 20)
+          sh tools/local-start.sh
+          curl --retry 10 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:3100/readyz
+          python3 tests/rust-smoke.py
+          sh tools/local-start.sh
+          docker compose restart db
+          docker compose up -d --wait db
+          curl --retry 10 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:3100/readyz
+          python3 tests/rust-smoke.py
+          python3 tests/library_browser.py

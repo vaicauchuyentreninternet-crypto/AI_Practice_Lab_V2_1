@@ -22,3 +22,19 @@
  ::view-transition-old(root),::view-transition-new(root){animation:none}
 }
 .filters select,.filters input{max-inline-size:100%;min-inline-size:0;box-sizing:border-box}
+
+/* Vietnamese learning explanations */
+.question-code{font-size:clamp(13px,1.25vw,16px);line-height:1.8;margin-block:16px;tab-size:4;white-space:pre-wrap;overflow-wrap:anywhere}
+.teaching-guide{margin-block:24px;padding:20px clamp(14px,2vw,26px);border:1px solid var(--line);border-radius:6px;background:var(--panel);font-size:1rem;line-height:1.75;max-width:100%;overflow-wrap:anywhere}
+.teaching-guide h3{font-size:1.1rem;margin-top:22px}.teaching-guide h3:first-child{margin-top:0}
+.solution-steps{padding-left:1.5rem;margin:12px 0}.solution-steps li{padding-left:.25rem;margin-block:12px;white-space:pre-line}
+.term-list{margin:10px 0}.term-list>div{margin-block:14px}.term-list dt{font-weight:750;color:var(--wine)}.term-list dd{margin:4px 0 0;max-width:78ch}.term-list dd p{margin-top:6px}
+.glossary-card{padding-block:18px;border-bottom:1px solid var(--line)}#glossary-count{margin-block:15px;color:var(--muted)}
+.option{overflow-wrap:anywhere}.option>span:first-child{flex:none}.layout>*{min-width:0}
+
+.lab-solution[open]{padding:20px;border:1px solid var(--line);background:var(--panel)}.model-answer{white-space:pre-line;line-height:1.8;max-width:85ch}
+
+.career-grid{align-items:stretch}.career-level{min-height:100%;gap:12px}.career-level h2{font-size:clamp(23px,2.5vw,34px)}.career-level.is-planned{background:color-mix(in srgb,var(--panel) 84%,var(--soft))}.career-level details{margin-top:2px}.career-level ul{padding-left:1.2rem}.career-level li+li{margin-top:7px}
+
+/* Long Vietnamese essay titles must not widen the page on phones. */
+#essayPick{max-inline-size:100%;min-inline-size:0;box-sizing:border-box}

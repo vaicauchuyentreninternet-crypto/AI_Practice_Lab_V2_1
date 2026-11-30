@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "levels": [
+    {
+      "id": "intern",
+      "title": "AI Intern",
+      "group": "Foundation",
+      "curriculum": "available",
+      "summary": "Xây nền tảng toán học, lập trình, xử lý dữ liệu, AI và tư duy logic.",
+      "competencies": ["Toán học và thống kê nền tảng", "Python, NumPy, Pandas và SQL cơ bản", "Machine Learning, LLM, RAG và AI Agents ở mức khái niệm", "Tư duy logic, đạo đức và phân tích vấn đề"],
+      "outcomes": ["Giải thích được các khái niệm AI nền tảng", "Đọc và sửa được code Python cơ bản", "Xử lý được bộ dữ liệu nhỏ", "Hoàn thành bài thi và bài thực hành nền tảng"],
+      "targets": {"questions": 800, "lessons": 18, "labs": 100, "projects": 7}
+    },
+    {
+      "id": "engineer-core",
+      "title": "AI Engineer Core",
+      "group": "Applied Engineering",
+      "curriculum": "planned",
+      "summary": "Chuyển từ hiểu khái niệm sang xây dựng phần mềm và pipeline dữ liệu có kiểm thử.",
+      "competencies": ["Python nâng cao, cấu trúc dữ liệu và thuật toán", "SQL, Git, Linux, HTTP và REST API", "FastAPI, Docker và kiểm thử phần mềm", "Machine Learning cơ bản và đánh giá mô hình"],
+      "outcomes": ["Xây dựng pipeline dữ liệu có kiểm thử", "Tạo API dự đoán và tài liệu sử dụng", "Đóng gói ứng dụng demo bằng Docker"],
+      "targets": {"questions": 1500, "lessons": 60, "labs": 150, "projects": 10}
+    },
+    {
+      "id": "junior",
+      "title": "Junior AI Engineer",
+      "group": "Applied Engineering",
+      "curriculum": "planned",
+      "summary": "Xây dựng ứng dụng AI đầu-cuối, biết huấn luyện, đánh giá và triển khai mô hình.",
+      "competencies": ["Machine Learning lifecycle và PyTorch", "Computer Vision, OCR và NLP", "LLM Engineering, Embedding và RAG", "AI Agents, evaluation và deployment"],
+      "outcomes": ["Xây dựng ứng dụng AI end-to-end", "Đánh giá mô hình bằng metric và tập kiểm thử", "Triển khai ứng dụng có logging và xử lý lỗi"],
+      "targets": {"questions": 2200, "lessons": 100, "labs": 200, "projects": 15}
+    },
+    {
+      "id": "middle",
+      "title": "Middle AI Engineer",
+      "group": "Production & Architecture",
+      "curriculum": "planned",
+      "summary": "Vận hành, tối ưu và xử lý sự cố hệ thống AI phục vụ nhiều người dùng.",
+      "competencies": ["MLOps, LLMOps và data engineering", "Queue, worker và distributed systems", "Monitoring, tracing và incident response", "Security, cloud, cost và performance engineering"],
+      "outcomes": ["Thiết kế pipeline triển khai và rollback", "Điều tra sự cố bằng log và metrics", "Kiểm thử tải và tối ưu chi phí vận hành"],
+      "targets": {"questions": 2500, "lessons": 120, "labs": 250, "projects": 15}
+    },
+    {
+      "id": "senior",
+      "title": "Senior AI Engineer",
+      "group": "Production & Architecture",
+      "curriculum": "planned",
+      "summary": "Thiết kế kiến trúc AI, đánh giá trade-off và dẫn dắt chất lượng kỹ thuật.",
+      "competencies": ["AI system design và advanced RAG", "Model optimization và distributed inference", "AI governance, reliability và cost strategy", "Research, technical leadership và design review"],
+      "outcomes": ["Bảo vệ quyết định kiến trúc bằng số liệu", "Thiết kế hệ thống đáp ứng SLO, ngân sách và bảo mật", "Review và hướng dẫn nhóm kỹ thuật"],
+      "targets": {"questions": 3000, "lessons": 150, "labs": 200, "projects": 20}
+    }
+  ],
+  "engineerCore": {
+    "questions": 800,
+    "lessons": 18,
+    "labs": 100,
+    "labPercent": 80,
+    "examMin": 80,
+    "gapSeconds": 86400
+  }
+}

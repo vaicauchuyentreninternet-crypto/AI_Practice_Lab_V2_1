@@ -1,3 +1,4 @@
+import {validGuided} from './guided-engine.js';
 import {extraObjectives} from './extra-objectives.js';
 import * as cloud from './cloud.js';
 import {literalEqual} from './answers.js';
@@ -14,7 +15,7 @@ export function mix(xs,random=Math.random){let a=[...xs];for(let i=a.length-1;i>
 export function day(ts=Date.now()){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date(ts))}
 export const dateAfter=n=>day(Date.now()+n*86400000);
 export const seconds=n=>Math.floor(n/60)+' phút '+Math.floor(n%60)+' giây';
-export const blank=()=>({version:1,essays:{},history:[],reviews:{},done:{},labs:{},drafts:{},session:null,plan:{date:'2026-11-28',minutes:60,start:'19:00',target:80,priority:'B',level:'Cơ bản'},theme:'light'});
+export const blank=()=>({version:1,guidedV1:{},essays:{},history:[],reviews:{},done:{},labs:{},drafts:{},session:null,plan:{date:'2026-11-28',minutes:60,start:'19:00',target:80,priority:'B',level:'Cơ bản'},theme:'light'});
 const storageScope=new URL('.',import.meta.url).pathname;const journalKey='apl-active:'+storageScope;export const state=blank(); let db;
 export async function init(){db=await new Promise((ok,fail)=>{let r=indexedDB.open('ai-practice-lab-v1:'+storageScope,1);r.onupgradeneeded=()=>r.result.createObjectStore('personal');r.onsuccess=()=>ok(r.result);r.onerror=()=>fail(r.error)});const stored=await new Promise((ok,fail)=>{let r=db.transaction('personal').objectStore('personal').get('profile');r.onsuccess=()=>ok(r.result);r.onerror=()=>fail(r.error)});await cloud.connect();if(cloud.user){const profile=await cloud.restore();if(profile)Object.assign(state,profile);const active=sessionStorage.getItem(journalKey+':'+cloud.user.id);if(active)state.session=JSON.parse(active);return}if(stored)Object.assign(state,stored);try{const backup=JSON.parse(localStorage.getItem(journalKey)||'null');if(backup&&state.session&&backup.start===state.session.start)state.session=backup}catch{}}
 export function guestProfile(){return new Promise((ok,fail)=>{const r=db.transaction('personal').objectStore('personal').get('profile');r.onsuccess=()=>ok(r.result??blank());r.onerror=()=>fail(r.error)})}
@@ -34,6 +35,7 @@ export function validateImport(s,ids,labIds,lessonCount){
  if(!Object.entries(s.labs).every(([id,v])=>labIds.has(id)&&num(v))||!Object.entries(s.done).every(([id,v])=>/^\d+$/.test(id)&&+id<lessonCount&&num(v))||!Object.entries(s.drafts).every(([id,v])=>labIds.has(id)&&typeof v==='string'&&v.length<100000))return false;
  const p=s.plan;if(!iso(p.date)||!num(p.minutes)||p.minutes<10||p.minutes>720||!Object.keys(names).includes(p.priority)||!/^\d\d:\d\d$/.test(p.start)||!num(p.target)||p.target>100||typeof p.level!=='string')return false;
  if(s.essays!==undefined&&(!obj(s.essays)||!Object.entries(s.essays).every(([k,v])=>/^E0[1-4]$/.test(k)&&obj(v)&&typeof v.text==='string'&&v.text.length<=12000&&Array.isArray(v.scores)&&v.scores.length<=4&&v.scores.every(n=>n===null||[0,1,2].includes(n)))))return false;
+ if(s.guidedV1!==undefined&&!validGuided(s.guidedV1))return false;
  return s.session===null;
 }
 export const written=q=>!q.options.length;

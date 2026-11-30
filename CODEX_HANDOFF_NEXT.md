@@ -1,3 +1,97 @@
+# Handoff · Tiến độ / Career / Knowledge
+
+Đọc phần đầu CODEX_PROGRESS.md và docs/progress-knowledge-checkpoint.md. Trên máy có Rust, chạy `cargo test career_progress` rồi kiểm thử assessment/PostgreSQL theo mốc trước. Không nối kết quả luyện hoặc pilot vào xét cấp chính thức. Phần Knowledge mới có 4 gợi ý trên 3 câu; mở rộng theo cụm, không thêm nhãn hàng loạt. Không làm lại phần đã có bằng chứng.
+
+---
+
+# Handoff · P0.3 / P0.4
+
+Start with the latest section of CODEX_PROGRESS.md and docs/assessment-durable-review.md. Run the gates there before mounting HTTP or consuming pilot data for career awards. Do not replace or rework the verified Revision5 flow.
+
+---
+
+# Handoff · 30/11/2026 · P0.2a
+
+Read the first section of CODEX_PROGRESS.md and docs/assessment-service-pilot.md. Run the four new assessment service tests before wiring HTTP or rewriting storage. Do not redo the existing My Library import and static exam; both were demonstrated through their real entry points at three viewport sizes. Do not change official scoring or replace historical data. The next gate is a Rust-enabled compile/test followed by the PostgreSQL repository and authenticated adapter.
+
+---
+
+# Current handoff — Domain hardening + Career Path UI · 28/11/2026
+
+Read `CODEX_PROGRESS.md` first. Latest work is Assessment option-ID hardening, explicit transfer-task evidence for critical mastery, Career Path page/API policy, and a pure `build_exam()` adapter plus preview-only endpoint contract. Reuse these changes; do not rewrite the four domain modules or bank data.
+
+## Next work (in order)
+1. When Rust toolchain is available, run fmt/test/clippy and root library tests. Fix all compile issues before claiming runtime success. If not available, continue writing/test design without repeated environment-install attempts.
+2. Turn the preview adapter into an authenticated assessment application service: server selects/pins question order, persists immutable exam snapshot, saves drafts idempotently, submits once and stores rubric review. JWT verification and server-side ownership are mandatory; never trust client-provided owner, score, mastery or award.
+3. Keep Revision5 JS authoritative until Rust parity + server security + migration/rollback tests pass; then switch one flow behind a feature flag.
+4. Connect verified progress to Career eligibility; local Career Path counters are informational only. Add two-user isolation tests and career award audit trail.
+5. Add reviewed concept/misconception mapping for a small pilot batch, then expand Knowledge Engine. Workshop comes after private library and permissions are stable.
+
+## Current evidence
+- Node 96/96; release 11/11; Python bank/content/knowledge/projects/domain policy pass; history fingerprints unchanged.
+- Rust compile/tests NOT VERIFIED; API/database NOT VERIFIED; browser E2E NOT VERIFIED because Chromium localhost navigation is blocked by administrator policy; Supabase staging and production NOT VERIFIED.
+
+Do not repeat prior completed work. Do not enable Rust official scoring or career awards until server authentication, persistence and parity gates pass.
+
+---
+
+# Current handoff — Domain v1
+Read the first checkpoint in CODEX_PROGRESS.md. Pure Assessment/Progress/Career/Knowledge and in-memory repositories are now in domain/. Reuse these modules. Test evidence and unverified gates are recorded separately. Runtime verification is deferred to integration. No changes to learner grading authority.
+
+# Current handoff — Local-first Rust core
+
+Read the first section of CODEX_PROGRESS.md and the relevant portion of docs/MASTER_PLAN.md. The checkpoint below is newer than historical handoffs. Do not spend the session provisioning unavailable external tools. Implement small independently testable functions first. Run available tests and record NOT RUN for unavailable runtime tests.
+
+- Completed: 802/802 projected records valid; My Library local; shared schema and validator Rust source; 33 fixture expectations, JS verified; no changes to historical bank. Do not redo these features absent a failing test.
+- Next: pure Rust assessment scoring + lifecycle, test parity 90/10 and pending essay with legacy JS golden fixtures. Then progress/career policy and Knowledge engine. Keep production scoring on existing authority until migration gates pass. No Docker/DB/Chromium dependency in pure tests.
+- Runtime verification remains required before production. Do not invent build/test evidence. Keep feature flags disabled until runtime checks pass.
+
+---
+
+# Cập nhật mới nhất — revision 5, 26/11/2026
+
+## Trạng thái nội dung
+
+- Revision live là **5**. Snapshot revision 4 đã được tạo trước lượt sửa; revision 2 và 3 không đổi.
+- 800 câu chính hiện có đúng 4 lựa chọn và 4 lý do; 2 câu bổ sung cũng giữ cấu trúc/teaching riêng.
+- Revision 5 đã sửa các câu/thuật ngữ mục tiêu được ghi trong `CODEX_PROGRESS.md` và `LANGUAGE_EDITORIAL_AUDIT.md`.
+- `site/study-guide.js` ưu tiên kiến thức nền và thuật ngữ cho người mới, mở sẵn hai phần này và tránh lặp nguyên văn concept/example.
+- Khi tiếp tục sửa ngân hàng, bắt buộc tạo snapshot mới trước, tăng `LIVE_BANK_REVISION`, cập nhật resolver và test lịch sử. Không sửa snapshot cũ.
+
+## Việc còn lại
+
+1. Nếu yêu cầu là hiệu đính sâu từng câu, tiếp tục đọc 800 câu theo lô 20–30 ID. Revision 5 mới rà soát có mục tiêu 42 câu/nhóm thuật ngữ và rút gọn 22 câu dài; không được báo đã đọc hiệu đính thủ công từng từ của toàn bộ 800 câu. Với từng câu, kiểm tra riêng cả bốn lựa chọn: có đúng một đáp án đúng, ba nhiễu có lý do sai hợp lý, không trùng nghĩa, không lộ đáp án qua độ dài/từ khóa. Mỗi batch phải ghi ID đã xem, câu đã đổi và lý do.
+2. Bổ sung ví dụ riêng cho các mục glossary hiện chỉ có định nghĩa; không tạo ví dụ chung lặp lại cho nhiều thuật ngữ. Ưu tiên thuật ngữ xuất hiện trong câu hỏi trước.
+3. Chạy Browser E2E trong môi trường có Chromium: `tests/teaching_browser.py`, `tests/corrections_browser.py`, `tests/browser.py`.
+4. Kiểm thử UI desktop/mobile, sáng/tối, bàn phím, reduced motion và hiệu năng chuyển trang.
+5. Kiểm thử Supabase migration 001–006 trên staging thật; không dùng PostgreSQL WASM thay cho staging acceptance.
+6. Chỉ sau khi các mục trên có bằng chứng mới xem xét GitHub production release.
+
+## Quy tắc tiết kiệm token
+
+- Đọc `AGENTS.md`, `CODEX_PROGRESS.md` và file test liên quan; không đọc lại toàn bộ JSON.
+- Dùng `python tests/bank_quality.py --ids ...` cho lô tối đa 20–30 câu.
+- Chỉ chạy full suite khi hoàn thành một phase.
+- Không in toàn bộ ngân hàng hoặc diff lớn vào context; lưu tiến độ vào `CODEX_PROGRESS.md`.
+
+---
+
+# Lịch sử — trạng thái revision 4 (đã được revision 5 thay thế)
+
+Phần dưới đây ghi lại trạng thái trước lượt rà soát revision 5. Không dùng các con số revision 4 làm trạng thái hiện hành. Yêu cầu lúc đó là biên tập toàn bộ nội dung tiếng Việt và thêm giải đề/thuật ngữ. Đọc `CODEX_PROGRESS.md` và `QUALITY_REPORT.md` để lấy trạng thái mới nhất. **Các số lượng thiếu lựa chọn và lời giải trong bản kiểm toán bên dưới là lịch sử, không phải việc còn thiếu hiện tại.**
+
+- Đã biên tập 800 câu chính, 2 câu bổ sung, 100 labs, 18 lessons, 4 essays.
+- Live bank là **revision 4**. Snapshot revision 2 và revision 3 phải giữ nguyên; revision 3 chứa bản bốn lựa chọn ngay trước lần biên tập này.
+- Phần hiển thị giải đề, thuật ngữ, mã riêng và đường dẫn từ bài cũ sang lời giải mới đã được tích hợp.
+- Kiểm tra nội dung/logic và gói đạt; kiểm tra trình duyệt chưa thực thi được vì thiếu Chromium và tải bổ sung bị chặn.
+- Không tự chạy các bước triển khai bên dưới chỉ vì chúng từng nằm trong kế hoạch. Việc của lượt này là gói chỉnh sửa; không có remote Git hay cấu hình staging được cung cấp.
+
+---
+
+# Bản kiểm toán và kế hoạch gốc — tham khảo lịch sử, không phải trạng thái hiện hành
+
+Toàn bộ nội dung kế hoạch cũ bên dưới được giữ để truy vết. Trạng thái hiện hành nằm ở phần revision 5 phía trên.
+
 # AI Practice Lab — Codex handoff for remaining work
 
 **Source audited:** `AI_Practice_Lab_Bank_RC2.zip`  
@@ -202,3 +296,6 @@ Do not mark the project release-ready until all are true:
 ## 7. Start command for Codex
 
 Read `AGENTS.md` and this file. Start with P0-A and P0-B using small batches, then P0-C, P0-D, P1-A and P1-B. Do not ask the user to repeat requirements already stated here. Ask only for the missing staging/repository access when that phase is reached.
+
+### Cập nhật Rust Core V3
+Tiếp tục từ checkpoint cuối CODEX_PROGRESS.md và QUALITY_REPORT.md. Đối chiếu docs/RUST_IMPLEMENTATION_BRIEF.md với docs/MASTER_PLAN.md. Chạy cổng kiểm thử local trước khi đổi luồng thi. Giữ nguyên hồ sơ, snapshots và điểm lịch sử.

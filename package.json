@@ -1,1 +1,9 @@
-{"name":"ai-practice-lab","private":true,"type":"module","scripts":{"test":"node --test tests/engine.test.mjs"}}
+{
+  "name": "ai-practice-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/engine.test.mjs",
+    "test:all": "node --test tests/*.test.mjs"
+  }
+}

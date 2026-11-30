@@ -108,7 +108,7 @@ import {studyGuide} from '../site/study-guide.js';
 test('review content for the whole bank including supplemental items',()=>{
  for(const q of [...'ABCD'].flatMap(read).concat(extraObjectives)){
   const html=studyGuide(q);
-  for(const label of ['Kiến thức nền','Cách suy luận','Ví dụ thực tế','Lỗi thường gặp'])assert.ok(html.includes(label),q.id);
+  for(const label of ['Kiến thức nền','Giải thích thuật ngữ trong bài','Cách suy luận','Lỗi thường gặp'])assert.ok(html.includes(label),q.id);
   assert.ok(!html.includes('undefined'),q.id);
   assert.equal(q.options.length,4,q.id);
   assert.equal(q.reasons.length,4,q.id);

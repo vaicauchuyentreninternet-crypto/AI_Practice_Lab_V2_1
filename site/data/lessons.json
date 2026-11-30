@@ -1,236 +1,866 @@
 [
- {
-  "track": "Python",
-  "title": "Tham chiếu và bản sao",
-  "topic": "Python",
-  "case": "Một danh sách lỗi được chia sẻ giữa hai bước xử lý. Vì sao sửa một nơi lại thay đổi cả báo cáo?",
-  "theory": "Phép gán lưu một tham chiếu đến đối tượng. Khi hai biến cùng tham chiếu một list, append thay đổi chính list ấy. Khi cần biến đổi độc lập ở cấp ngoài, sao chép bằng list.copy(). Với list lồng nhau, các phần tử bên trong vẫn có thể cùng trỏ tới một đối tượng.",
-  "code": "a = [1, 2]; b = a.copy(); b.append(3); print(a)",
-  "output": "[1, 2]",
-  "walkthrough": "copy tạo list ngoài mới. append chỉ tác động list b. In a là cách kiểm tra giả thuyết về vùng dữ liệu bị sửa.",
-  "front": "Khi nào cần kiểm tra bản sao sâu?",
-  "back": "Khi phần tử bên trong cũng là đối tượng mutable và sẽ bị thay đổi.",
-  "lab": "L001"
- },
- {
-  "track": "Thuật toán",
-  "title": "Chọn cấu trúc cho hàng đợi",
-  "topic": "Python",
-  "case": "Ticket đến trước phải được xử lý trước. Khi số ticket tăng, thao tác nào trở nên đắt?",
-  "theory": "Với list, lấy đầu bằng pop(0) làm dịch các vị trí phía sau. Deque hỗ trợ thêm cuối và lấy đầu hiệu quả. Trước khi tối ưu, xác định thứ tự phục vụ và đo trên kích thước hàng đợi đại diện.",
-  "code": "from collections import deque; q = deque(['A','B']); print(q.popleft(), list(q))",
-  "output": "A ['B']",
-  "walkthrough": "Khởi tạo theo thứ tự đến. popleft lấy A và để B trong hàng.",
-  "front": "Vì sao set không phải hàng đợi FIFO?",
-  "back": "Set biểu diễn tập phần tử, không cung cấp hợp đồng lấy theo thứ tự đến.",
-  "lab": "L022"
- },
- {
-  "track": "NumPy",
-  "title": "Broadcasting theo trục",
-  "topic": "NumPy",
-  "case": "Mỗi hàng chứa một mẫu với hai đặc trưng. Làm sao trừ trung bình riêng của từng mẫu?",
-  "theory": "Khi thu gọn cột bằng axis=1, kết quả mặc định mất chiều cột. Giữ keepdims=True để kết quả có shape (n,1). NumPy so các chiều từ phải sang trái và mở rộng chiều bằng 1. Nếu ma trận vuông, phép trừ sai chiều đôi khi vẫn chạy nên phải kiểm tra giá trị, không chỉ shape.",
-  "code": "import numpy as np; a=np.array([[1,3],[2,6]]); print((a-a.mean(axis=1,keepdims=True)).tolist())",
-  "output": "[[-1.0, 1.0], [-2.0, 2.0]]",
-  "walkthrough": "Hai trung bình là 2 và 4. Mỗi giá trị được trừ cho trung bình đúng hàng. Tổng từng hàng sau xử lý bằng 0.",
-  "front": "Dấu hiệu nào giúp phát hiện đã trừ sai trục?",
-  "back": "Kiểm tra trung bình từng hàng sau tâm hóa có gần 0 hay không.",
-  "lab": "L043"
- },
- {
-  "track": "Pandas",
-  "title": "Tổng theo nhóm",
-  "topic": "Pandas",
-  "case": "Đơn hàng nằm ở nhiều dòng. Làm thế nào giữ tổng doanh thu và số khách là hai phép đo độc lập?",
-  "theory": "groupby chia hàng theo khóa, áp dụng phép tổng hợp rồi ghép kết quả. sum cộng giá trị giao dịch, nunique đếm khách khác nhau. Kiểm tra khóa thiếu trước khi nhóm vì groupby mặc định bỏ nhóm có khóa thiếu. Đối chiếu tổng nhóm với tổng nguồn.",
-  "code": "import pandas as pd; d=pd.DataFrame({'k':['web','web','shop'],'v':[2,3,4]}); print(d.groupby('k').v.sum().to_dict())",
-  "output": "{'shop': 4, 'web': 5}",
-  "walkthrough": "Hai giao dịch web thuộc cùng nhóm và được cộng. Nhóm shop chỉ có một quan sát.",
-  "front": "Vì sao count khác nunique?",
-  "back": "count đếm hàng có giá trị, còn nunique đếm giá trị phân biệt.",
-  "lab": "L074"
- },
- {
-  "track": "Xử lý dữ liệu",
-  "title": "Kiểm soát mất dòng",
-  "topic": "Pandas",
-  "case": "Bỏ mọi hàng có một ô thiếu có thể loại phần lớn khách mới. Nên đo gì trước?",
-  "theory": "Tính tỷ lệ thiếu theo cột và theo nhóm, tìm nguyên nhân phép đo bị thiếu. Với mã định danh, không nên điền trung bình. Với biến số, chỉ ước lượng tham số điền trên tập train. Ghi số dòng trước và sau mỗi bước để phát hiện mất dữ liệu bất ngờ.",
-  "code": "import pandas as pd; s=pd.Series([2,None,4]); print(s.fillna(s.median()).tolist())",
-  "output": "[2.0, 3.0, 4.0]",
-  "walkthrough": "Trung vị của 2 và 4 là 3. fillna thay đúng ô trống. Quyết định có phù hợp còn tùy ý nghĩa cột.",
-  "front": "Điền trung vị trước khi chia train/test gây vấn đề gì?",
-  "back": "Thống kê của tập đánh giá ảnh hưởng bước tiền xử lý của train.",
-  "lab": "L071"
- },
- {
-  "track": "SQL",
-  "title": "Số dòng sau phép nối",
-  "topic": "SQL",
-  "case": "Bảng đơn hàng có một bản ghi cho mỗi đơn. Bảng tra sản phẩm có hai bản cùng mã. Khi nối điều gì xảy ra?",
-  "theory": "Join tạo một hàng cho mỗi cặp khóa khớp. Vì thế nối nhiều-nhiều có thể nhân doanh thu. Kiểm tra tính duy nhất ở phía bảng tra, xác định đúng phiên bản sản phẩm theo thời điểm rồi mới tính tổng.",
-  "code": "import sqlite3; db=sqlite3.connect(':memory:'); print(db.execute('SELECT count(*) FROM (SELECT 1 AS id) a JOIN (SELECT 1 AS id UNION ALL SELECT 1) b ON a.id=b.id').fetchone()[0])",
-  "output": "2",
-  "walkthrough": "Một hàng bên trái gặp hai hàng cùng khóa bên phải, nên kết quả đếm bằng 2.",
-  "front": "Khi nào LEFT JOIN vẫn làm tăng số hàng?",
-  "back": "Khi một hàng trái có nhiều bản ghi bên phải cùng khớp.",
-  "lab": "L085"
- },
- {
-  "track": "Toán cho ML",
-  "title": "Bước đi theo gradient",
-  "topic": "Tối ưu",
-  "case": "Loss là bình phương khoảng cách từ w đến 3. Chọn bước cập nhật thế nào?",
-  "theory": "Đạo hàm đo tốc độ thay đổi cục bộ của loss. Gradient descent trừ gradient nhân learning rate. Bước quá lớn có thể nhảy qua nghiệm và phân kỳ. Kiểm tra cả loss trước và sau bước cập nhật với một trường hợp có thể tính tay.",
-  "code": "w=1; rate=.25; grad=2*(w-3); print(w-rate*grad)",
-  "output": "2.0",
-  "walkthrough": "Gradient bằng −4 nên phép trừ gradient đưa w tăng từ 1 lên 2. Loss giảm từ 4 xuống 1.",
-  "front": "Vì sao một gradient âm có thể làm w tăng?",
-  "back": "Cập nhật lấy w trừ một số âm.",
-  "lab": "L070"
- },
- {
-  "track": "Thống kê",
-  "title": "Ước lượng có trọng số",
-  "topic": "Tỷ lệ",
-  "case": "Hai cửa hàng có lưu lượng khác nhau. Có nên lấy trung bình hai tỷ lệ chuyển đổi?",
-  "theory": "Tỷ lệ toàn hệ thống dùng tổng số chuyển đổi chia tổng lượt. Trung bình không trọng số trả lời câu hỏi khác: một cửa hàng được chọn đều có tỷ lệ trung bình bao nhiêu. Hãy xác định đơn vị phân tích trước khi chọn công thức.",
-  "code": "orders=[8,18]; visits=[10,90]; print(sum(orders)/sum(visits))",
-  "output": "0.26",
-  "walkthrough": "Gộp tử số và mẫu số tương ứng với việc mỗi lượt ghé có trọng lượng như nhau.",
-  "front": "Khi nào trung bình hai tỷ lệ bằng tỷ lệ gộp?",
-  "back": "Khi mẫu số hai nhóm bằng nhau hoặc hai tỷ lệ bằng nhau.",
-  "lab": "L023"
- },
- {
-  "track": "Machine Learning",
-  "title": "Ngưỡng quyết định",
-  "topic": "Đánh giá",
-  "case": "Bộ lọc ticket có bỏ sót đắt gấp nhiều lần cảnh báo nhầm. Chọn ngưỡng thế nào?",
-  "theory": "Chuyển xác suất thành hành động bằng ngưỡng. Thay ngưỡng thường đổi precision và recall. Trên validation, tính chi phí FP và FN cho nhiều ngưỡng; sau khi chọn, đánh giá một lần trên test độc lập.",
-  "code": "fp,fn=4,2; print(fp*1+fn*10)",
-  "output": "24",
-  "walkthrough": "Bốn cảnh báo nhầm mất 4 đơn vị, hai lần bỏ sót mất 20. Tổng dùng được để so ngưỡng trên cùng dữ liệu.",
-  "front": "Vì sao không chọn ngưỡng trên test?",
-  "back": "Khi dùng kết quả test để ra quyết định, test đã trở thành tập lựa chọn.",
-  "lab": "L027"
- },
- {
-  "track": "Deep Learning",
-  "title": "Softmax ổn định",
-  "topic": "LLM",
-  "case": "Hai logit rất lớn có thể làm exp tràn số dù xác suất lý thuyết chỉ bằng 0,5.",
-  "theory": "Trừ cùng một hằng số khỏi mọi logit giữ nguyên xác suất do tử và mẫu cùng chia một hệ số. Chọn giá trị lớn nhất làm hằng số để số mũ lớn nhất bằng 0. Điều này giữ phép tính trong miền số biểu diễn được.",
-  "code": "import numpy as np; z=np.array([1000.,1000.]); e=np.exp(z-z.max()); print((e/e.sum()).tolist())",
-  "output": "[0.5, 0.5]",
-  "walkthrough": "Mỗi logit sau dịch bằng 0. Mỗi số mũ bằng 1 nên xác suất bằng nhau.",
-  "front": "Nếu chỉ trừ max ở một phần tử thì sao?",
-  "back": "Tỷ lệ giữa các số mũ thay đổi và xác suất bị sai.",
-  "lab": "L056"
- },
- {
-  "track": "NLP",
-  "title": "Đếm từ và giới hạn biểu diễn",
-  "topic": "Embedding",
-  "case": "Cần một baseline tìm kiếm nội dung tiếng Việt. Bắt đầu từ đâu?",
-  "theory": "Chuẩn hóa chữ thường rồi tách theo khoảng trắng tạo baseline dễ kiểm tra. Với tiếng Việt, cách tách này có thể chia một từ nhiều âm tiết. Mất thứ tự từ cũng khiến hai câu khác nghĩa có cùng biểu diễn. Dùng tập truy vấn và nhãn liên quan để đo giới hạn.",
-  "code": "from collections import Counter; print(dict(Counter('AI học AI'.lower().split())))",
-  "output": "{'ai': 2, 'học': 1}",
-  "walkthrough": "lower hợp nhất hai dạng chữ; split tạo token và Counter đếm. Kết quả giữ tần suất nhưng mất thứ tự.",
-  "front": "Khi nào nên thử embedding?",
-  "back": "Khi truy vấn và tài liệu diễn đạt cùng ý bằng từ khác nhau khiến tìm kiếm từ khóa bỏ sót.",
-  "lab": "L003"
- },
- {
-  "track": "Generative AI",
-  "title": "Kiểm tra căn cứ của câu trả lời",
-  "topic": "LLM",
-  "case": "Một câu trả lời trôi chảy dẫn đúng tài liệu nhưng sai con số. Đánh giá thế nào?",
-  "theory": "Tách câu trả lời thành các khẳng định có thể kiểm tra. Đối chiếu từng khẳng định với đoạn nguồn, ghi rõ được hỗ trợ, mâu thuẫn hay thiếu bằng chứng. Một trích dẫn đúng URL không bảo đảm mọi chi tiết được hỗ trợ. Cho phép hệ thống từ chối khi thiếu dữ liệu.",
-  "code": "claims=[True,True,False]; print(sum(claims),len(claims))",
-  "output": "2 3",
-  "walkthrough": "Ba khẳng định đã được người đánh giá gắn nhãn. Hai khẳng định được nguồn hỗ trợ. Phép đếm không tự thay thế đánh giá ngữ nghĩa.",
-  "front": "Vì sao câu trả lời dài có thể làm đánh giá khó hơn?",
-  "back": "Nhiều khẳng định độc lập hơn cần được kiểm tra riêng.",
-  "lab": "L034"
- },
- {
-  "track": "RAG",
-  "title": "Đo retrieval trước generation",
-  "topic": "RAG",
-  "case": "Trợ lý không thấy quy định đúng trong top-k. Có thể đổ lỗi cho mô hình sinh chưa?",
-  "theory": "Một pipeline RAG gồm chia tài liệu, lập chỉ mục, truy xuất và sinh có dẫn chứng. Đánh giá retrieval riêng với cặp truy vấn–tài liệu đúng. Nếu truy xuất tốt nhưng trả lời sai, chuyển sang kiểm tra tính bám nguồn và prompt.",
-  "code": "rank=['D2','D3','D1']; print('D1' in rank[:2])",
-  "output": "False",
-  "walkthrough": "Tài liệu đúng đứng thứ ba nên không đến được bước sinh với k=2. Tăng k có thể tăng recall nhưng làm dài ngữ cảnh.",
-  "front": "Hit@k khác tiêu chí đúng của câu trả lời như thế nào?",
-  "back": "Hit@k chỉ đo có lấy được tài liệu liên quan trong k kết quả đầu.",
-  "lab": "L035"
- },
- {
-  "track": "AI Agents",
-  "title": "Ranh giới của lời gọi công cụ",
-  "topic": "Agent",
-  "case": "Một trợ lý có thể tra dữ liệu hoặc thay đổi đơn. Hai hành động cần mức kiểm soát nào?",
-  "theory": "Model đề xuất công cụ và đối số, bộ thực thi xác thực schema, quyền và tác dụng phụ. Với thay đổi khó hoàn tác, cần xác nhận gắn với đúng đối tượng. Ghi kết quả thực thi để tránh thông báo thành công khi công cụ thực tế lỗi.",
-  "code": "allowed={'lookup'}; request={'tool':'update'}; print(request['tool'] in allowed)",
-  "output": "False",
-  "walkthrough": "Tên công cụ yêu cầu không thuộc tập cho phép. Đây mới là kiểm tra đầu tiên, chưa thay thế kiểm tra quyền theo bản ghi.",
-  "front": "Khi retry có thể tạo tác dụng phụ trùng, cần gì?",
-  "back": "Khóa idempotency gắn với một ý định và lưu kết quả thực thi.",
-  "lab": "L029"
- },
- {
-  "track": "AI Engineering",
-  "title": "Độ trễ đầu cuối",
-  "topic": "Hiệu năng",
-  "case": "API model nhanh nhưng người dùng vẫn phải chờ. Cần phân rã thời gian ra sao?",
-  "theory": "Một request có thể chờ hàng đợi, truy xuất, suy luận và hậu xử lý. Ghi timestamp xuyên suốt cùng một request. Không cộng các p95 thành p95 đầu cuối vì mỗi phân vị có thể thuộc request khác nhau. Dùng phân phối tổng thời gian theo trace.",
-  "code": "stages=[12,45,180,8]; print(sum(stages))",
-  "output": "245",
-  "walkthrough": "Tổng 245 ms thuộc một request. Thu thập nhiều request trước khi tính phân vị.",
-  "front": "Vì sao nên tách thời gian chờ và thời gian tính?",
-  "back": "Hai thành phần đòi hỏi cách khắc phục khác nhau.",
-  "lab": "L025"
- },
- {
-  "track": "Deployment",
-  "title": "Canary và điều kiện quay lui",
-  "topic": "Triển khai",
-  "case": "Model mới tốt hơn offline nhưng có thể tăng độ trễ trên máy thật. Đưa vào phục vụ thế nào?",
-  "theory": "Đóng gói phiên bản model và tiền xử lý cùng nhau. Chọn nhóm canary, so sánh metric chất lượng, lỗi và độ trễ với baseline. Định điều kiện quay lui trước khi chạy. Chỉ mở rộng khi đủ số quan sát và các chỉ số quan trọng còn trong ngưỡng.",
-  "code": "latency=185; limit=150; print('rollback' if latency>limit else 'continue')",
-  "output": "rollback",
-  "walkthrough": "Trong ví dụ tối giản, độ trễ đã vượt mức dung sai. Thực tế cần cửa sổ thời gian và mẫu đủ lớn.",
-  "front": "Vì sao phải version cả preprocessing?",
-  "back": "Model có thể nhận feature khác phân phối dù trọng số không thay đổi.",
-  "lab": "L069"
- },
- {
-  "track": "MLOps",
-  "title": "Theo dõi dữ liệu khi nhãn đến chậm",
-  "topic": "Giám sát",
-  "case": "Nhãn thật đến sau giao dịch 30 ngày. Theo dõi gì ngay hôm nay?",
-  "theory": "Theo dõi schema, tỷ lệ thiếu, phân phối feature và phân phối dự đoán. Khi nhãn về, ghép lại đúng version và thời điểm để đánh giá chất lượng. Drift là tín hiệu điều tra, chưa trực tiếp đo sai số dự đoán.",
-  "code": "baseline=.02; current=.10; print(round(current-baseline,2))",
-  "output": "0.08",
-  "walkthrough": "Tỷ lệ thiếu tăng 8 điểm phần trăm. So sánh theo từng phân khúc để tìm nguồn thay đổi.",
-  "front": "Tại sao cần lưu model version cùng dự đoán?",
-  "back": "Để gán chất lượng quan sát được cho đúng model đã phục vụ.",
-  "lab": "L083"
- },
- {
-  "track": "AI Product",
-  "title": "Đo giá trị của quy trình mới",
-  "topic": "Sản phẩm",
-  "case": "Tóm tắt tự động rút ngắn thời gian viết nhưng nhân viên phải kiểm lại. Chỉ số nào phản ánh giá trị thực?",
-  "theory": "Xác định công việc cần hoàn thành và baseline hiện tại. Đo thời gian từ lúc mở ticket tới lúc xử lý xong, tỷ lệ phải mở lại và mức hài lòng. Tính cả chi phí rà soát, model và khắc phục lỗi. Giả định về giá trị phải chuyển thành thử nghiệm có thể bác bỏ.",
-  "code": "saved=40; extra_review=50; print(saved-extra_review)",
-  "output": "-10",
-  "walkthrough": "Quy trình chậm hơn 10 giây dù bước viết nhanh hơn. Cần xét chất lượng đầu ra trước quyết định triển khai.",
-  "front": "Vì sao tốc độ sinh không đủ làm product metric?",
-  "back": "Người dùng nhận kết quả từ cả quy trình, bao gồm sửa và duyệt.",
-  "lab": "L039"
- }
+  {
+    "track": "Python",
+    "title": "Phép gán và bản sao của danh sách",
+    "topic": "Python",
+    "case": "Hai bước xử lý dùng chung một danh sách lỗi. Khi một bước thêm phần tử, vì sao bước còn lại cũng thấy thay đổi? Làm sao tạo danh sách riêng để thêm phần tử độc lập?",
+    "theory": "Trong Python, biến có thể được hiểu như tên gắn với một đối tượng. Lệnh b = a gắn thêm tên b vào cùng danh sách mà a đang dùng; nó không chép dữ liệu. Lệnh b = a.copy() tạo một danh sách bên ngoài mới. Vì vậy, thêm phần tử vào b bằng append không thêm vào a. Tuy nhiên, nếu bên trong có các danh sách con thì bản sao nông vẫn có thể dùng chung các danh sách con đó.",
+    "code": "a = [1, 2]; b = a.copy(); b.append(3); print(a)",
+    "output": "[1, 2]",
+    "walkthrough": "a = [1, 2] tạo danh sách gồm hai phần tử. b = a.copy() tạo danh sách mới có cùng hai phần tử; b và a là hai danh sách ngoài khác nhau. b.append(3) thêm 3 vào cuối b, nên b thành [1, 2, 3]. print(a) in [1, 2], vì thao tác thêm chỉ thay đổi danh sách b.",
+    "front": "Khi nào a.copy() chưa đủ để tách dữ liệu hoàn toàn?",
+    "back": "Khi phần tử bên trong là đối tượng có thể thay đổi, như danh sách con, và bạn sẽ sửa chính đối tượng con đó. Bản sao nông chỉ tách danh sách bên ngoài; cần xem cấu trúc trước khi chọn bản sao sâu.",
+    "lab": "L001",
+    "editorialRevision": 4,
+    "teaching": {
+      "prerequisite": "List — danh sách: Dãy các phần tử có thứ tự và có thể thay đổi. Tham chiếu: Liên kết từ một tên biến tới đối tượng mà tên đó đang dùng.",
+      "concept": "Trong Python, biến có thể được hiểu như tên gắn với một đối tượng. Lệnh b = a gắn thêm tên b vào cùng danh sách mà a đang dùng; nó không chép dữ liệu. Lệnh b = a.copy() tạo một danh sách bên ngoài mới. Vì vậy, thêm phần tử vào b bằng append không thêm vào a. Tuy nhiên, nếu bên trong có các danh sách con thì bản sao nông vẫn có thể dùng chung các danh sách con đó.",
+      "steps": [
+        "a = [1, 2] tạo danh sách gồm hai phần tử.",
+        "b = a.copy() tạo danh sách mới có cùng hai phần tử; b và a là hai danh sách ngoài khác nhau.",
+        "b.append(3) thêm 3 vào cuối b, nên b thành [1, 2, 3].",
+        "print(a) in [1, 2], vì thao tác thêm chỉ thay đổi danh sách b."
+      ],
+      "terms": [
+        {
+          "term": "List — danh sách",
+          "definition": "Dãy các phần tử có thứ tự và có thể thay đổi."
+        },
+        {
+          "term": "Tham chiếu",
+          "definition": "Liên kết từ một tên biến tới đối tượng mà tên đó đang dùng."
+        },
+        {
+          "term": "Bản sao nông",
+          "definition": "Tạo lớp chứa bên ngoài mới nhưng các đối tượng con bên trong vẫn có thể được chia sẻ."
+        },
+        {
+          "term": "append",
+          "definition": "Phương thức thêm một phần tử vào cuối danh sách."
+        },
+        {
+          "term": "Bản sao sâu",
+          "definition": "Bản sao được tạo để chép cả các cấu trúc con phù hợp, thay vì chỉ lớp chứa ngoài."
+        }
+      ],
+      "workedExample": "Đặt a = [4]; b = a; b.append(7) thì cả a và b đều là [4, 7]. Đổi b = a.copy() thì sau khi thêm, a vẫn là [4] còn b là [4, 7].",
+      "commonMistake": "Tưởng rằng dấu = luôn sao chép dữ liệu, hoặc tưởng copy() luôn làm các danh sách con hoàn toàn độc lập."
+    }
+  },
+  {
+    "track": "Thuật toán",
+    "title": "Hàng đợi: ai đến trước, xử lý trước",
+    "topic": "Python",
+    "case": "Các yêu cầu hỗ trợ phải được xử lý theo thứ tự đến. Nếu liên tục lấy phần tử đầu của một danh sách dài, việc gì làm chương trình chậm đi?",
+    "theory": "Hàng đợi FIFO lấy yêu cầu đến trước ra xử lý trước. Với list, pop(0) lấy phần tử đầu nhưng cần dịch các phần tử phía sau để lấp chỗ trống. deque được thiết kế để thêm và lấy ở hai đầu hiệu quả; append thêm cuối, popleft lấy đầu. Chọn cấu trúc theo thao tác cần thực hiện và đo với số lượng yêu cầu gần thực tế.",
+    "code": "from collections import deque; q = deque(['A','B']); print(q.popleft(), list(q))",
+    "output": "A ['B']",
+    "walkthrough": "Nhập deque từ thư viện collections để dùng cấu trúc hỗ trợ hai đầu. deque(['A','B']) tạo hàng đợi với A đứng trước B. q.popleft() lấy A ra và đồng thời xóa A khỏi hàng đợi. list(q) lúc này là ['B']; print in A rồi danh sách còn lại, nên kết quả là A ['B'].",
+    "front": "Vì sao set không thay được hàng đợi đến trước xử lý trước?",
+    "back": "Vì set không cung cấp thứ tự FIFO. Muốn biết chắc ai được lấy trước, cần cấu trúc có quy tắc thứ tự như deque.",
+    "lab": "L022",
+    "editorialRevision": 4,
+    "teaching": {
+      "prerequisite": "FIFO: First In, First Out: đến trước thì ra trước. Hàng đợi: Cấu trúc lưu công việc chờ xử lý theo một thứ tự.",
+      "concept": "Hàng đợi FIFO lấy yêu cầu đến trước ra xử lý trước. Với list, pop(0) lấy phần tử đầu nhưng cần dịch các phần tử phía sau để lấp chỗ trống. deque được thiết kế để thêm và lấy ở hai đầu hiệu quả; append thêm cuối, popleft lấy đầu. Chọn cấu trúc theo thao tác cần thực hiện và đo với số lượng yêu cầu gần thực tế.",
+      "steps": [
+        "Nhập deque từ thư viện collections để dùng cấu trúc hỗ trợ hai đầu.",
+        "deque(['A','B']) tạo hàng đợi với A đứng trước B.",
+        "q.popleft() lấy A ra và đồng thời xóa A khỏi hàng đợi.",
+        "list(q) lúc này là ['B']; print in A rồi danh sách còn lại, nên kết quả là A ['B']."
+      ],
+      "terms": [
+        {
+          "term": "FIFO",
+          "definition": "First In, First Out: đến trước thì ra trước."
+        },
+        {
+          "term": "Hàng đợi",
+          "definition": "Cấu trúc lưu công việc chờ xử lý theo một thứ tự."
+        },
+        {
+          "term": "deque",
+          "definition": "Cấu trúc hàng đợi hai đầu của Python."
+        },
+        {
+          "term": "popleft",
+          "definition": "Lấy và xóa phần tử ở đầu bên trái của deque."
+        },
+        {
+          "term": "Ticket",
+          "definition": "Một yêu cầu hỗ trợ được ghi thành hồ sơ."
+        }
+      ],
+      "workedExample": "Khách A đến rồi B rồi C. Hàng đợi FIFO lấy lần lượt A, B, C; sau một lần popleft, hàng còn [B, C].",
+      "commonMistake": "Dùng set cho bài cần giữ thứ tự đến. Tập hợp chỉ biểu diễn thành viên và không bảo đảm lấy phần tử theo thứ tự đến."
+    }
+  },
+  {
+    "track": "NumPy",
+    "title": "Broadcasting: trừ đúng trung bình của từng hàng",
+    "topic": "NumPy",
+    "case": "Mỗi hàng là một mẫu có hai con số. Bạn muốn trừ mỗi số cho trung bình của chính hàng đó. Làm sao tránh dùng nhầm trung bình của hàng khác?",
+    "theory": "Mảng có shape (n, 2) nghĩa là n hàng, mỗi hàng hai phần tử. a.mean(axis=1) tính trung bình qua các cột của từng hàng. Dùng keepdims=True để kết quả còn dạng (n, 1), nhờ vậy mỗi trung bình được trải ra đúng hàng khi trừ. Quy tắc broadcasting so các chiều từ phải sang trái: hai chiều tương thích khi bằng nhau hoặc một chiều bằng 1. Mảng vuông đôi khi cho phép một phép trừ sai ý định vẫn chạy, nên phải kiểm tra cả giá trị.",
+    "code": "import numpy as np; a=np.array([[1,3],[2,6]]); print((a-a.mean(axis=1,keepdims=True)).tolist())",
+    "output": "[[-1.0, 1.0], [-2.0, 2.0]]",
+    "walkthrough": "a có hai hàng [1, 3] và [2, 6], nên kích thước là (2, 2). Trung bình hàng đầu = (1 + 3)/2 = 2; hàng sau = (2 + 6)/2 = 4. keepdims=True giữ kết quả [[2], [4]]. Phép trừ được trải đúng hàng: [1 − 2, 3 − 2] và [2 − 4, 6 − 4]. Kết quả là [[−1, 1], [−2, 2]], in dạng số thực [[-1.0, 1.0], [-2.0, 2.0]]. Mỗi hàng có trung bình 0.",
+    "front": "Làm sao kiểm tra đã tâm hóa đúng từng hàng?",
+    "back": "Tính lại trung bình của mỗi hàng sau phép trừ. Các giá trị phải bằng hoặc gần 0 trong giới hạn làm tròn số.",
+    "lab": "L043",
+    "editorialRevision": 4,
+    "teaching": {
+      "prerequisite": "NumPy: Thư viện Python chuyên xử lý mảng số và tính toán nhiều phần tử. Shape: Kích thước theo từng chiều của mảng, chẳng hạn (2, 2) là hai hàng và hai cột.",
+      "concept": "Mảng có shape (n, 2) nghĩa là n hàng, mỗi hàng hai phần tử. a.mean(axis=1) tính trung bình qua các cột của từng hàng. Dùng keepdims=True để kết quả còn dạng (n, 1), nhờ vậy mỗi trung bình được trải ra đúng hàng khi trừ. Quy tắc broadcasting so các chiều từ phải sang trái: hai chiều tương thích khi bằng nhau hoặc một chiều bằng 1. Mảng vuông đôi khi cho phép một phép trừ sai ý định vẫn chạy, nên phải kiểm tra cả giá trị.",
+      "steps": [
+        "a có hai hàng [1, 3] và [2, 6], nên kích thước là (2, 2).",
+        "Trung bình hàng đầu = (1 + 3)/2 = 2; hàng sau = (2 + 6)/2 = 4. keepdims=True giữ kết quả [[2], [4]].",
+        "Phép trừ được trải đúng hàng: [1 − 2, 3 − 2] và [2 − 4, 6 − 4].",
+        "Kết quả là [[−1, 1], [−2, 2]], in dạng số thực [[-1.0, 1.0], [-2.0, 2.0]]. Mỗi hàng có trung bình 0."
+      ],
+      "terms": [
+        {
+          "term": "NumPy",
+          "definition": "Thư viện Python chuyên xử lý mảng số và tính toán nhiều phần tử."
+        },
+        {
+          "term": "Shape",
+          "definition": "Kích thước theo từng chiều của mảng, chẳng hạn (2, 2) là hai hàng và hai cột."
+        },
+        {
+          "term": "Axis",
+          "definition": "Chiều mà phép tính gộp qua; với bảng hai chiều, axis=1 đi qua các cột trong mỗi hàng."
+        },
+        {
+          "term": "keepdims",
+          "definition": "Tùy chọn giữ chiều đã gộp với độ dài 1 thay vì bỏ hẳn chiều đó."
+        },
+        {
+          "term": "Broadcasting",
+          "definition": "Quy tắc mở rộng ngầm các chiều tương thích để tính với các mảng khác kích thước."
+        },
+        {
+          "term": "Tâm hóa",
+          "definition": "Trừ dữ liệu cho trung bình phù hợp để trung bình mới bằng hoặc gần 0."
+        }
+      ],
+      "workedExample": "Hàng [4, 8] có trung bình 6. Sau tâm hóa: [4−6, 8−6] = [−2, 2]; trung bình hàng mới là 0.",
+      "commonMistake": "Chỉ kiểm tra chương trình có chạy hay không. Nếu giữ sai chiều, mảng vuông vẫn có thể trừ được nhưng trừ nhầm trung bình."
+    }
+  },
+  {
+    "track": "Pandas",
+    "title": "Gộp nhóm: cộng tiền khác với đếm khách",
+    "topic": "Pandas",
+    "case": "Nhiều dòng đơn hàng có thể thuộc cùng một kênh hoặc cùng một khách. Làm sao tính tổng tiền mà không nhầm số dòng với số khách khác nhau?",
+    "theory": "groupby chia các dòng theo một khóa, rồi áp dụng phép tổng hợp cho từng nhóm. sum cộng các giá trị; count đếm ô có dữ liệu; nunique đếm các giá trị khác nhau. Một khách có ba đơn góp ba dòng nhưng chỉ là một khách phân biệt. Cần kiểm tra khóa bị thiếu vì groupby mặc định bỏ nhóm có khóa thiếu, rồi đối chiếu tổng trước và sau khi gộp.",
+    "code": "import pandas as pd; d=pd.DataFrame({'k':['web','web','shop'],'v':[2,3,4]}); print(d.groupby('k').v.sum().to_dict())",
+    "output": "{'shop': 4, 'web': 5}",
+    "walkthrough": "Bảng có ba dòng: web nhận giá trị 2, web nhận 3 và shop nhận 4. groupby('k') tập hợp hai dòng web vào một nhóm và dòng shop vào nhóm còn lại. Cột v được cộng trong từng nhóm: web = 2 + 3 = 5, shop = 4. to_dict() đổi kết quả thành từ điển {'shop': 4, 'web': 5}. Tổng hai nhóm là 9, bằng tổng nguồn 2 + 3 + 4.",
+    "front": "count và nunique trả lời hai câu hỏi khác nhau thế nào?",
+    "back": "count hỏi có bao nhiêu ô đã có giá trị; nunique hỏi có bao nhiêu giá trị khác nhau. Với [A, A, B], kết quả tương ứng là 3 và 2.",
+    "lab": "L074",
+    "editorialRevision": 4,
+    "teaching": {
+      "prerequisite": "DataFrame: Bảng dữ liệu của Pandas có hàng và cột. Khóa nhóm: Cột quyết định những dòng nào thuộc cùng nhóm.",
+      "concept": "groupby chia các dòng theo một khóa, rồi áp dụng phép tổng hợp cho từng nhóm. sum cộng các giá trị; count đếm ô có dữ liệu; nunique đếm các giá trị khác nhau. Một khách có ba đơn góp ba dòng nhưng chỉ là một khách phân biệt. Cần kiểm tra khóa bị thiếu vì groupby mặc định bỏ nhóm có khóa thiếu, rồi đối chiếu tổng trước và sau khi gộp.",
+      "steps": [
+        "Bảng có ba dòng: web nhận giá trị 2, web nhận 3 và shop nhận 4.",
+        "groupby('k') tập hợp hai dòng web vào một nhóm và dòng shop vào nhóm còn lại.",
+        "Cột v được cộng trong từng nhóm: web = 2 + 3 = 5, shop = 4.",
+        "to_dict() đổi kết quả thành từ điển {'shop': 4, 'web': 5}. Tổng hai nhóm là 9, bằng tổng nguồn 2 + 3 + 4."
+      ],
+      "terms": [
+        {
+          "term": "DataFrame",
+          "definition": "Bảng dữ liệu của Pandas có hàng và cột."
+        },
+        {
+          "term": "Khóa nhóm",
+          "definition": "Cột quyết định những dòng nào thuộc cùng nhóm."
+        },
+        {
+          "term": "Tổng hợp",
+          "definition": "Gộp nhiều giá trị thành kết quả như tổng, số lượng hoặc trung bình."
+        },
+        {
+          "term": "count",
+          "definition": "Đếm số giá trị không bị thiếu trong nhóm hoặc cột."
+        },
+        {
+          "term": "nunique",
+          "definition": "Đếm số giá trị phân biệt, thường bỏ qua giá trị thiếu theo mặc định."
+        }
+      ],
+      "workedExample": "Mã khách [A, A, B] có 3 dòng nhưng nunique cho 2 khách. Nếu tiền từng dòng là [10, 20, 5], tổng tiền là 35.",
+      "commonMistake": "Dùng số dòng thay cho số khách, hoặc bỏ qua nhóm có khóa trống khiến tổng sau gộp thấp hơn nguồn."
+    }
+  },
+  {
+    "track": "Xử lý dữ liệu",
+    "title": "Dữ liệu thiếu: điền gì và giữ lại thông tin gì?",
+    "topic": "Pandas",
+    "case": "Xóa mọi hàng có một ô trống có thể làm mất phần lớn khách mới. Trước khi xóa hoặc điền, cần biết thiếu ở đâu và việc đó ảnh hưởng nhóm nào.",
+    "theory": "Đầu tiên đo tỷ lệ thiếu theo từng cột và từng nhóm người dùng, rồi tìm lý do chưa có dữ liệu. Cột định danh không nên được điền bằng trung bình. Với cột số, một lựa chọn là điền trung vị, nhưng phải phù hợp ý nghĩa cột. Khi học máy, chỉ tính giá trị dùng để điền từ tập huấn luyện. Có thể giữ thêm cột chỉ báo thiếu để phân biệt số thật với số được điền.",
+    "code": "import pandas as pd; s=pd.Series([2,None,4]); print(s.fillna(s.median()).tolist())",
+    "output": "[2.0, 3.0, 4.0]",
+    "walkthrough": "Series ban đầu chứa 2, một giá trị thiếu và 4. median() bỏ qua giá trị thiếu khi tính; trung vị của 2 và 4 là (2 + 4)/2 = 3. fillna(3) chỉ thay vị trí đang thiếu, không đổi hai số đã quan sát. tolist() trả [2.0, 3.0, 4.0]. Số 3 là giá trị điền, không phải phép đo được xác nhận.",
+    "front": "Vì sao không nên tính số dùng để điền trên cả train và test?",
+    "back": "Vì tập test cần mô phỏng dữ liệu chưa biết. Hãy tính trung vị chỉ trên train rồi dùng chính giá trị đó để xử lý validation và test.",
+    "lab": "L071",
+    "editorialRevision": 4,
+    "teaching": {
+      "prerequisite": "Giá trị thiếu: Ô chưa có thông tin hợp lệ, như chưa đo hoặc người tham gia không trả lời. Trung vị: Giá trị ở giữa dãy đã sắp; với hai số 2 và 4 là 3.",
+      "concept": "Đầu tiên đo tỷ lệ thiếu theo từng cột và từng nhóm người dùng, rồi tìm lý do chưa có dữ liệu. Cột định danh không nên được điền bằng trung bình. Với cột số, một lựa chọn là điền trung vị, nhưng phải phù hợp ý nghĩa cột. Khi học máy, chỉ tính giá trị dùng để điền từ tập huấn luyện. Có thể giữ thêm cột chỉ báo thiếu để phân biệt số thật với số được điền.",
+      "steps": [
+        "Series ban đầu chứa 2, một giá trị thiếu và 4.",
+        "median() bỏ qua giá trị thiếu khi tính; trung vị của 2 và 4 là (2 + 4)/2 = 3.",
+        "fillna(3) chỉ thay vị trí đang thiếu, không đổi hai số đã quan sát.",
+        "tolist() trả [2.0, 3.0, 4.0]. Số 3 là giá trị điền, không phải phép đo được xác nhận."
+      ],
+      "terms": [
+        {
+          "term": "Giá trị thiếu",
+          "definition": "Ô chưa có thông tin hợp lệ, như chưa đo hoặc người tham gia không trả lời."
+        },
+        {
+          "term": "Trung vị",
+          "definition": "Giá trị ở giữa dãy đã sắp; với hai số 2 và 4 là 3."
+        },
+        {
+          "term": "Series",
+          "definition": "Dãy dữ liệu một chiều có nhãn của Pandas."
+        },
+        {
+          "term": "fillna",
+          "definition": "Phương thức thay các vị trí thiếu bằng giá trị hoặc quy tắc đã chọn."
+        },
+        {
+          "term": "Rò rỉ dữ liệu",
+          "definition": "Thông tin ngoài phạm vi cho phép ảnh hưởng vào quá trình học hoặc đánh giá."
+        }
+      ],
+      "workedExample": "Thu nhập [8, trống, 12] được điền trung vị thành [8,10,12]. Giữ cờ thiếu [0,1,0] để biết số 10 chưa phải thu nhập đã được khai báo.",
+      "commonMistake": "Tính trung vị trên cả tập kiểm tra rồi mới chia dữ liệu; cách này đưa thông tin của tập kiểm tra vào bước xử lý của tập học."
+    }
+  },
+  {
+    "track": "SQL",
+    "title": "Ghép bảng: vì sao một dòng có thể thành nhiều dòng?",
+    "topic": "SQL",
+    "case": "Bảng đơn hàng có một dòng cho mỗi đơn. Bảng thông tin sản phẩm lại có hai dòng cùng mã. Khi ghép theo mã, số dòng và tổng tiền có thể thay đổi ra sao?",
+    "theory": "Phép JOIN tạo một dòng cho mỗi cặp bản ghi thỏa điều kiện ghép. Một dòng bên trái khớp hai dòng bên phải thì tạo hai dòng kết quả, kể cả khi mã bên trái là duy nhất. Nếu cộng lại doanh thu sau ghép, tiền của một đơn có thể bị tính nhiều lần. Cần kiểm tra khóa ở bảng tra, chọn đúng bản ghi theo thời điểm nếu có lịch sử và đối chiếu số đơn lẫn tổng tiền.",
+    "code": "import sqlite3; db=sqlite3.connect(':memory:'); print(db.execute('SELECT count(*) FROM (SELECT 1 AS id) a JOIN (SELECT 1 AS id UNION ALL SELECT 1) b ON a.id=b.id').fetchone()[0])",
+    "output": "2",
+    "walkthrough": "Bảng a trong câu SQL có một dòng với id = 1. Bảng b được tạo bằng UNION ALL có hai dòng, đều có id = 1; UNION ALL giữ cả hai. Điều kiện a.id = b.id tạo hai cặp khớp: dòng duy nhất của a ghép với từng dòng của b. count(*) đếm hai dòng kết quả, nên chương trình in 2.",
+    "front": "Khi nào LEFT JOIN làm tăng số dòng?",
+    "back": "Khi một dòng bên trái khớp nhiều dòng bên phải. Ví dụ một mã sản phẩm duy nhất bên trái khớp hai phiên bản cùng mã bên phải sẽ tạo hai dòng.",
+    "lab": "L085",
+    "editorialRevision": 4,
+    "teaching": {
+      "prerequisite": "SQL: Ngôn ngữ dùng truy vấn và xử lý dữ liệu dạng bảng. JOIN: Phép ghép các dòng từ nhiều bảng theo điều kiện.",
+      "concept": "Phép JOIN tạo một dòng cho mỗi cặp bản ghi thỏa điều kiện ghép. Một dòng bên trái khớp hai dòng bên phải thì tạo hai dòng kết quả, kể cả khi mã bên trái là duy nhất. Nếu cộng lại doanh thu sau ghép, tiền của một đơn có thể bị tính nhiều lần. Cần kiểm tra khóa ở bảng tra, chọn đúng bản ghi theo thời điểm nếu có lịch sử và đối chiếu số đơn lẫn tổng tiền.",
+      "steps": [
+        "Bảng a trong câu SQL có một dòng với id = 1.",
+        "Bảng b được tạo bằng UNION ALL có hai dòng, đều có id = 1; UNION ALL giữ cả hai.",
+        "Điều kiện a.id = b.id tạo hai cặp khớp: dòng duy nhất của a ghép với từng dòng của b.",
+        "count(*) đếm hai dòng kết quả, nên chương trình in 2."
+      ],
+      "terms": [
+        {
+          "term": "SQL",
+          "definition": "Ngôn ngữ dùng truy vấn và xử lý dữ liệu dạng bảng."
+        },
+        {
+          "term": "JOIN",
+          "definition": "Phép ghép các dòng từ nhiều bảng theo điều kiện."
+        },
+        {
+          "term": "Khóa",
+          "definition": "Giá trị dùng nhận diện hoặc liên kết bản ghi, như mã sản phẩm."
+        },
+        {
+          "term": "UNION ALL",
+          "definition": "Ghép kết quả của các truy vấn và giữ cả dòng trùng."
+        },
+        {
+          "term": "LEFT JOIN",
+          "definition": "Giữ mọi dòng bảng trái, kể cả không khớp; dòng khớp nhiều bản bên phải vẫn có thể lặp."
+        }
+      ],
+      "workedExample": "Đơn O1 trị giá 100 khớp hai bản thông tin sản phẩm. Kết quả có hai dòng đều ghi 100; cộng thẳng ra 200 dù chỉ có một đơn.",
+      "commonMistake": "Cho rằng LEFT JOIN luôn giữ nguyên số dòng, hoặc xóa trùng sau ghép mà chưa hiểu bản ghi nào có hiệu lực."
+    }
+  },
+  {
+    "track": "Toán cho ML",
+    "title": "Giảm sai số bằng một bước cập nhật",
+    "topic": "Tối ưu",
+    "case": "Giả sử sai số là L(w) = (w − 3)² và giá trị hiện tại w = 1. Bạn muốn dịch w theo hướng làm sai số giảm. Một bước học được tính thế nào?",
+    "theory": "Đạo hàm cho biết hàm thay đổi theo biến tại vị trí hiện tại. Với L(w) = (w − 3)², đạo hàm là 2(w − 3). Gradient descent cập nhật bằng w_mới = w_cũ − tốc_độ_học × đạo_hàm. Dấu trừ hướng bước đi về phía giảm hàm với bước đủ nhỏ; bước quá lớn có thể làm sai số tăng. Có thể tính tay trước và sau để kiểm chứng.",
+    "code": "w=1; rate=.25; grad=2*(w-3); print(w-rate*grad)",
+    "output": "2.0",
+    "walkthrough": "Bắt đầu w = 1. Đạo hàm grad = 2 × (1 − 3) = −4. Tốc độ học rate = 0,25, nên phần cập nhật là 0,25 × (−4) = −1. Giá trị mới = 1 − (−1) = 2; chương trình in 2.0. Kiểm tra sai số: trước là (1−3)² = 4, sau là (2−3)² = 1. Bước này thực sự làm sai số giảm.",
+    "front": "Vì sao đạo hàm âm có thể khiến w tăng?",
+    "back": "Vì cập nhật trừ đạo hàm nhân tốc độ học. Với grad = −4 và rate = 0,25, ta trừ −1, tức cộng 1.",
+    "lab": "L070",
+    "editorialRevision": 4,
+    "teaching": {
+      "prerequisite": "Hàm mất mát (loss): Công thức đo mức sai mà quá trình học muốn giảm. Đạo hàm: Đại lượng mô tả tốc độ thay đổi của hàm tại một điểm.",
+      "concept": "Đạo hàm cho biết hàm thay đổi theo biến tại vị trí hiện tại. Với L(w) = (w − 3)², đạo hàm là 2(w − 3). Gradient descent cập nhật bằng w_mới = w_cũ − tốc_độ_học × đạo_hàm. Dấu trừ hướng bước đi về phía giảm hàm với bước đủ nhỏ; bước quá lớn có thể làm sai số tăng. Có thể tính tay trước và sau để kiểm chứng.",
+      "steps": [
+        "Bắt đầu w = 1. Đạo hàm grad = 2 × (1 − 3) = −4.",
+        "Tốc độ học rate = 0,25, nên phần cập nhật là 0,25 × (−4) = −1.",
+        "Giá trị mới = 1 − (−1) = 2; chương trình in 2.0.",
+        "Kiểm tra sai số: trước là (1−3)² = 4, sau là (2−3)² = 1. Bước này thực sự làm sai số giảm."
+      ],
+      "terms": [
+        {
+          "term": "Hàm mất mát (loss)",
+          "definition": "Công thức đo mức sai mà quá trình học muốn giảm."
+        },
+        {
+          "term": "Đạo hàm",
+          "definition": "Đại lượng mô tả tốc độ thay đổi của hàm tại một điểm."
+        },
+        {
+          "term": "Gradient",
+          "definition": "Tập các đạo hàm theo các biến; với một biến ở ví dụ này chỉ có một giá trị."
+        },
+        {
+          "term": "Learning rate",
+          "definition": "Hệ số quyết định độ lớn mỗi bước cập nhật."
+        },
+        {
+          "term": "Phân kỳ",
+          "definition": "Các bước cập nhật đi xa nghiệm tốt thay vì dần tiến gần."
+        }
+      ],
+      "workedExample": "Với w=2, grad=−2 và rate=0,25: w mới = 2−0,25×(−2) = 2,5; loss giảm từ 1 xuống 0,25.",
+      "commonMistake": "Thấy đạo hàm âm rồi giảm w. Công thức dùng dấu trừ; trừ một số âm sẽ làm w tăng."
+    }
+  },
+  {
+    "track": "Thống kê",
+    "title": "Tỷ lệ gộp: cộng số đúng rồi chia tổng số lượt",
+    "topic": "Tỷ lệ",
+    "case": "Một cửa hàng có ít lượt ghé nhưng tỷ lệ mua cao, cửa hàng khác có rất nhiều lượt nhưng tỷ lệ thấp. Tỷ lệ mua chung được tính bằng cách nào?",
+    "theory": "Tỷ lệ mua chung của mọi lượt ghé bằng tổng số đơn chia tổng số lượt, nếu các số liệu cùng kỳ và cùng định nghĩa. Không lấy trung bình hai phần trăm khi số lượt hai nơi khác nhau. Trung bình không trọng số xem hai cửa hàng có vai trò ngang nhau; tỷ lệ gộp xem từng lượt ghé có vai trò ngang nhau. Cần xác định đang đo theo cửa hàng hay theo lượt ghé.",
+    "code": "orders=[8,18]; visits=[10,90]; print(sum(orders)/sum(visits))",
+    "output": "0.26",
+    "walkthrough": "Cửa hàng đầu có 8 đơn/10 lượt = 80%; cửa hàng sau có 18 đơn/90 lượt = 20%. Tổng đơn = 8 + 18 = 26. Tổng lượt = 10 + 90 = 100. Tỷ lệ chung = 26/100 = 0,26, nên chương trình in 0.26, tương ứng 26%. Lấy (80% + 20%)/2 = 50% đã cho hai cửa hàng trọng số bằng nhau dù lưu lượng khác nhau.",
+    "front": "Khi nào trung bình hai tỷ lệ bằng tỷ lệ gộp?",
+    "back": "Với hai nhóm có mẫu số dương, điều đó xảy ra khi hai mẫu số bằng nhau hoặc hai tỷ lệ bằng nhau. Ngoài các trường hợp này, cần gộp tử và mẫu đúng cách.",
+    "lab": "L023",
+    "editorialRevision": 4,
+    "teaching": {
+      "prerequisite": "Tử số: Số nằm trên trong phép chia, ở đây là số đơn. Mẫu số: Số nằm dưới trong phép chia, ở đây là số lượt ghé.",
+      "concept": "Tỷ lệ mua chung của mọi lượt ghé bằng tổng số đơn chia tổng số lượt, nếu các số liệu cùng kỳ và cùng định nghĩa. Không lấy trung bình hai phần trăm khi số lượt hai nơi khác nhau. Trung bình không trọng số xem hai cửa hàng có vai trò ngang nhau; tỷ lệ gộp xem từng lượt ghé có vai trò ngang nhau. Cần xác định đang đo theo cửa hàng hay theo lượt ghé.",
+      "steps": [
+        "Cửa hàng đầu có 8 đơn/10 lượt = 80%; cửa hàng sau có 18 đơn/90 lượt = 20%.",
+        "Tổng đơn = 8 + 18 = 26. Tổng lượt = 10 + 90 = 100.",
+        "Tỷ lệ chung = 26/100 = 0,26, nên chương trình in 0.26, tương ứng 26%.",
+        "Lấy (80% + 20%)/2 = 50% đã cho hai cửa hàng trọng số bằng nhau dù lưu lượng khác nhau."
+      ],
+      "terms": [
+        {
+          "term": "Tử số",
+          "definition": "Số nằm trên trong phép chia, ở đây là số đơn."
+        },
+        {
+          "term": "Mẫu số",
+          "definition": "Số nằm dưới trong phép chia, ở đây là số lượt ghé."
+        },
+        {
+          "term": "Trọng số",
+          "definition": "Mức đóng góp của từng nhóm vào phép tính chung."
+        },
+        {
+          "term": "Tỷ lệ chuyển đổi",
+          "definition": "Số lượt đạt hành động mục tiêu chia cho số lượt đủ điều kiện theo định nghĩa đã chọn."
+        }
+      ],
+      "workedExample": "Kênh A có 2/10, kênh B có 9/90: tỷ lệ gộp = (2+9)/(10+90) = 11%, không phải (20%+10%)/2 = 15%.",
+      "commonMistake": "Đọc phần trăm rồi tính trung bình mà bỏ quên số lượt đứng sau mỗi tỷ lệ."
+    }
+  },
+  {
+    "track": "Machine Learning",
+    "title": "Chọn ngưỡng theo chi phí báo nhầm và bỏ sót",
+    "topic": "Đánh giá",
+    "case": "Hệ thống phát hiện yêu cầu quan trọng. Bỏ sót một yêu cầu quan trọng tốn nhiều hơn báo nhầm một yêu cầu bình thường. Cần tính gì khi chọn ngưỡng cảnh báo?",
+    "theory": "Mô hình có thể trả một điểm; ngưỡng đổi điểm đó thành cảnh báo hoặc không cảnh báo. Thay ngưỡng thường làm thay đổi cả số báo nhầm lẫn số bỏ sót. Trên tập dùng để chọn mô hình, tính tổng chi phí cho nhiều ngưỡng theo mức giá đã thống nhất. Sau khi chọn, kiểm tra trên tập độc lập. Không dùng kết quả của tập kiểm tra cuối để liên tục chỉnh ngưỡng.",
+    "code": "fp,fn=4,2; print(fp*1+fn*10)",
+    "output": "24",
+    "walkthrough": "Ví dụ cho 4 lần cảnh báo nhầm (FP) và 2 lần bỏ sót (FN). Một cảnh báo nhầm tốn 1 đơn vị, nên chi phí báo nhầm là 4 × 1 = 4. Một lần bỏ sót tốn 10 đơn vị, nên chi phí bỏ sót là 2 × 10 = 20. Tổng chi phí = 4 + 20 = 24. So cách tính này giữa các ngưỡng trên cùng dữ liệu để chọn.",
+    "front": "Vì sao không dùng test để chọn ngưỡng?",
+    "back": "Vì mỗi lần chọn theo điểm test đã dùng thông tin của test để phát triển hệ thống. Hãy dùng validation để chọn và giữ test cho bước kiểm tra cuối.",
+    "lab": "L027",
+    "editorialRevision": 4,
+    "teaching": {
+      "prerequisite": "Ngưỡng quyết định: Mốc điểm để đổi dự đoán thành hành động. FP — báo nhầm: Trường hợp không cần cảnh báo nhưng hệ thống vẫn cảnh báo.",
+      "concept": "Mô hình có thể trả một điểm; ngưỡng đổi điểm đó thành cảnh báo hoặc không cảnh báo. Thay ngưỡng thường làm thay đổi cả số báo nhầm lẫn số bỏ sót. Trên tập dùng để chọn mô hình, tính tổng chi phí cho nhiều ngưỡng theo mức giá đã thống nhất. Sau khi chọn, kiểm tra trên tập độc lập. Không dùng kết quả của tập kiểm tra cuối để liên tục chỉnh ngưỡng.",
+      "steps": [
+        "Ví dụ cho 4 lần cảnh báo nhầm (FP) và 2 lần bỏ sót (FN).",
+        "Một cảnh báo nhầm tốn 1 đơn vị, nên chi phí báo nhầm là 4 × 1 = 4.",
+        "Một lần bỏ sót tốn 10 đơn vị, nên chi phí bỏ sót là 2 × 10 = 20.",
+        "Tổng chi phí = 4 + 20 = 24. So cách tính này giữa các ngưỡng trên cùng dữ liệu để chọn."
+      ],
+      "terms": [
+        {
+          "term": "Ngưỡng quyết định",
+          "definition": "Mốc điểm để đổi dự đoán thành hành động."
+        },
+        {
+          "term": "FP — báo nhầm",
+          "definition": "Trường hợp không cần cảnh báo nhưng hệ thống vẫn cảnh báo."
+        },
+        {
+          "term": "FN — bỏ sót",
+          "definition": "Trường hợp cần cảnh báo nhưng hệ thống không tìm ra."
+        },
+        {
+          "term": "Precision",
+          "definition": "Tỷ lệ cảnh báo đúng trong toàn bộ cảnh báo."
+        },
+        {
+          "term": "Recall",
+          "definition": "Tỷ lệ trường hợp cần tìm đã được tìm đúng."
+        },
+        {
+          "term": "Validation và test",
+          "definition": "Validation hỗ trợ chọn mô hình; test được giữ riêng để đánh giá cuối."
+        }
+      ],
+      "workedExample": "Ngưỡng A có FP=4, FN=2 nên tốn 24. Ngưỡng B có FP=8, FN=1 nên tốn 18. Theo đúng chi phí đã cho, B tốt hơn dù báo nhầm nhiều hơn.",
+      "commonMistake": "Chọn ngưỡng chỉ để tăng tỷ lệ đúng chung, hoặc chỉnh ngưỡng nhiều lần theo tập test rồi vẫn coi test là đánh giá độc lập."
+    }
+  },
+  {
+    "track": "Deep Learning",
+    "title": "Softmax: tính xác suất mà tránh số quá lớn",
+    "topic": "LLM",
+    "case": "Mô hình tạo hai điểm số 1.000 và 1.000. Về lý thuyết chúng cho xác suất bằng nhau, nhưng tính trực tiếp exp(1000) có thể vượt khả năng biểu diễn số. Làm sao tính ổn định hơn?",
+    "theory": "Softmax lấy e mũ từng điểm rồi chia cho tổng các số mũ để tạo xác suất. Trừ cùng một hằng số khỏi mọi điểm không làm đổi tỷ lệ, vì tử và mẫu cùng được nhân một hệ số. Chọn điểm lớn nhất để trừ sẽ làm số mũ lớn nhất bằng 0, nên exp lớn nhất bằng 1. Cách này tránh tràn do số mũ dương rất lớn, dù số rất nhỏ vẫn có thể bị làm tròn về 0 trong tính toán máy.",
+    "code": "import numpy as np; z=np.array([1000.,1000.]); e=np.exp(z-z.max()); print((e/e.sum()).tolist())",
+    "output": "[0.5, 0.5]",
+    "walkthrough": "z chứa [1000.0, 1000.0]; giá trị lớn nhất z.max() là 1000.0. z − z.max() cho [0.0, 0.0]. np.exp đổi hai số 0 thành [1.0, 1.0]; tổng của chúng là 2.0. Chia mỗi số cho 2: [0.5, 0.5]. Hai xác suất cộng lại bằng 1.",
+    "front": "Nếu chỉ trừ max ở một điểm thì điều gì thay đổi?",
+    "back": "Tỷ lệ giữa các số mũ sẽ đổi, nên xác suất không còn tương đương softmax của dãy điểm ban đầu.",
+    "lab": "L056",
+    "editorialRevision": 4,
+    "teaching": {
+      "prerequisite": "Logit: Điểm số chưa chuẩn hóa thành xác suất của mô hình. exp(x): Hàm e^x, tăng rất nhanh khi x lớn.",
+      "concept": "Softmax lấy e mũ từng điểm rồi chia cho tổng các số mũ để tạo xác suất. Trừ cùng một hằng số khỏi mọi điểm không làm đổi tỷ lệ, vì tử và mẫu cùng được nhân một hệ số. Chọn điểm lớn nhất để trừ sẽ làm số mũ lớn nhất bằng 0, nên exp lớn nhất bằng 1. Cách này tránh tràn do số mũ dương rất lớn, dù số rất nhỏ vẫn có thể bị làm tròn về 0 trong tính toán máy.",
+      "steps": [
+        "z chứa [1000.0, 1000.0]; giá trị lớn nhất z.max() là 1000.0.",
+        "z − z.max() cho [0.0, 0.0].",
+        "np.exp đổi hai số 0 thành [1.0, 1.0]; tổng của chúng là 2.0.",
+        "Chia mỗi số cho 2: [0.5, 0.5]. Hai xác suất cộng lại bằng 1."
+      ],
+      "terms": [
+        {
+          "term": "Logit",
+          "definition": "Điểm số chưa chuẩn hóa thành xác suất của mô hình."
+        },
+        {
+          "term": "exp(x)",
+          "definition": "Hàm e^x, tăng rất nhanh khi x lớn."
+        },
+        {
+          "term": "Softmax",
+          "definition": "Phép biến đổi một dãy điểm số thành các giá trị không âm có tổng bằng 1."
+        },
+        {
+          "term": "Tràn số",
+          "definition": "Kết quả quá lớn để kiểu số đang dùng biểu diễn hữu hạn."
+        }
+      ],
+      "workedExample": "Với điểm [2,1], có thể trừ 2 thành [0,−1]. Softmax vẫn xấp xỉ [0,731;0,269], như khi tính từ hai điểm gốc.",
+      "commonMistake": "Chỉ trừ giá trị lớn nhất ở một phần tử. Phải trừ cùng một hằng số ở mọi phần tử để giữ đúng tỷ lệ."
+    }
+  },
+  {
+    "track": "NLP",
+    "title": "Đếm từ: dễ kiểm tra nhưng chưa hiểu đầy đủ ý nghĩa",
+    "topic": "Embedding",
+    "case": "Bạn muốn làm một cách tìm văn bản tiếng Việt đơn giản trước khi dùng mô hình phức tạp. Đếm từ giúp gì, và bỏ sót những thông tin nào?",
+    "theory": "Có thể bắt đầu bằng chuyển chữ về dạng thường, tách theo khoảng trắng rồi đếm số lần xuất hiện. Cách này dễ nhìn và kiểm tra, nhưng trong tiếng Việt một từ có thể gồm nhiều tiếng cách nhau bằng khoảng trắng. Phép đếm cũng không giữ thứ tự, nên hai câu dùng cùng từ có thể khác nghĩa mà vẫn cho biểu diễn giống nhau. Cần đo trên các truy vấn và tài liệu đã biết liên quan để quyết định có cần cách biểu diễn tốt hơn.",
+    "code": "from collections import Counter; print(dict(Counter('AI học AI'.lower().split())))",
+    "output": "{'ai': 2, 'học': 1}",
+    "walkthrough": "Chuỗi ban đầu là “AI học AI”. lower() đổi thành “ai học ai”. split() tách theo khoảng trắng thành ['ai', 'học', 'ai']. Counter đếm “ai” hai lần và “học” một lần. dict(...) tạo từ điển {'ai': 2, 'học': 1}. Kết quả giữ số lần xuất hiện nhưng không nói từ nào đứng trước.",
+    "front": "Khi nào nên thử thêm embedding thay cho chỉ khớp từ?",
+    "back": "Khi truy vấn và tài liệu nói cùng ý bằng từ khác nhau khiến cách khớp từ bỏ sót. Cần so kết quả trên dữ liệu đại diện để kiểm tra có cải thiện thật không.",
+    "lab": "L003",
+    "editorialRevision": 4,
+    "teaching": {
+      "prerequisite": "Baseline: Cách làm ban đầu để có mốc so sánh. lower: Phương thức đổi chữ hoa thành chữ thường.",
+      "concept": "Có thể bắt đầu bằng chuyển chữ về dạng thường, tách theo khoảng trắng rồi đếm số lần xuất hiện. Cách này dễ nhìn và kiểm tra, nhưng trong tiếng Việt một từ có thể gồm nhiều tiếng cách nhau bằng khoảng trắng. Phép đếm cũng không giữ thứ tự, nên hai câu dùng cùng từ có thể khác nghĩa mà vẫn cho biểu diễn giống nhau. Cần đo trên các truy vấn và tài liệu đã biết liên quan để quyết định có cần cách biểu diễn tốt hơn.",
+      "steps": [
+        "Chuỗi ban đầu là “AI học AI”. lower() đổi thành “ai học ai”.",
+        "split() tách theo khoảng trắng thành ['ai', 'học', 'ai'].",
+        "Counter đếm “ai” hai lần và “học” một lần.",
+        "dict(...) tạo từ điển {'ai': 2, 'học': 1}. Kết quả giữ số lần xuất hiện nhưng không nói từ nào đứng trước."
+      ],
+      "terms": [
+        {
+          "term": "Baseline",
+          "definition": "Cách làm ban đầu để có mốc so sánh."
+        },
+        {
+          "term": "lower",
+          "definition": "Phương thức đổi chữ hoa thành chữ thường."
+        },
+        {
+          "term": "split",
+          "definition": "Phương thức tách chuỗi thành các phần; mặc định tách theo khoảng trắng."
+        },
+        {
+          "term": "Counter",
+          "definition": "Cấu trúc Python dùng đếm số lần mỗi giá trị xuất hiện."
+        },
+        {
+          "term": "Embedding",
+          "definition": "Dãy số biểu diễn nội dung để hỗ trợ so mức gần nhau về nghĩa."
+        }
+      ],
+      "workedExample": "“Nam gọi An” và “An gọi Nam” có cùng số lần của ba từ nhưng người gọi khác nhau. Chỉ đếm từ không phân biệt được quan hệ này.",
+      "commonMistake": "Coi mỗi phần ngăn bằng dấu cách luôn là một từ tiếng Việt hoàn chỉnh, hoặc coi cùng số từ là cùng nghĩa."
+    }
+  },
+  {
+    "track": "Generative AI",
+    "title": "Kiểm tra từng khẳng định trong câu trả lời",
+    "topic": "LLM",
+    "case": "Trợ lý viết trôi chảy và dẫn đúng tài liệu, nhưng có một con số khác với nguồn. Bạn cần kiểm tra từng ý thay vì chỉ xem câu trả lời có liên kết hay không.",
+    "theory": "Tách câu trả lời thành các khẳng định có thể kiểm tra, như giá, ngày hoặc điều kiện. Với mỗi khẳng định, đối chiếu đúng đoạn được trích rồi ghi: nguồn hỗ trợ, nguồn mâu thuẫn hoặc chưa đủ bằng chứng. Một đường dẫn đúng không chứng minh mọi chi tiết đúng. Khi tài liệu thiếu, hệ thống nên nói rõ giới hạn thay vì tự điền thông tin.",
+    "code": "claims=[True,True,False]; print(sum(claims),len(claims))",
+    "output": "2 3",
+    "walkthrough": "claims = [True, True, False] là ba kết quả do người đánh giá đã đối chiếu với nguồn. Trong phép cộng Python, True được tính là 1 và False là 0. sum(claims) = 1 + 1 + 0 = 2, còn len(claims) = 3. Chương trình in 2 3: hai trong ba khẳng định được hỗ trợ. Phép đếm không tự đọc tài liệu hay đánh giá ngữ nghĩa.",
+    "front": "Vì sao câu trả lời dài thường cần kiểm tra nhiều hơn?",
+    "back": "Vì nó có thể chứa nhiều khẳng định độc lập. Mỗi con số, điều kiện hoặc kết luận thêm vào đều có thể cần đối chiếu nguồn riêng.",
+    "lab": "L034",
+    "editorialRevision": 4,
+    "teaching": {
+      "prerequisite": "Khẳng định: Một ý cụ thể có thể kiểm tra đúng hoặc sai, như “phí là 30.000 đồng”. Bằng chứng: Thông tin trong nguồn hỗ trợ hoặc bác bỏ một khẳng định.",
+      "concept": "Tách câu trả lời thành các khẳng định có thể kiểm tra, như giá, ngày hoặc điều kiện. Với mỗi khẳng định, đối chiếu đúng đoạn được trích rồi ghi: nguồn hỗ trợ, nguồn mâu thuẫn hoặc chưa đủ bằng chứng. Một đường dẫn đúng không chứng minh mọi chi tiết đúng. Khi tài liệu thiếu, hệ thống nên nói rõ giới hạn thay vì tự điền thông tin.",
+      "steps": [
+        "claims = [True, True, False] là ba kết quả do người đánh giá đã đối chiếu với nguồn.",
+        "Trong phép cộng Python, True được tính là 1 và False là 0.",
+        "sum(claims) = 1 + 1 + 0 = 2, còn len(claims) = 3.",
+        "Chương trình in 2 3: hai trong ba khẳng định được hỗ trợ. Phép đếm không tự đọc tài liệu hay đánh giá ngữ nghĩa."
+      ],
+      "terms": [
+        {
+          "term": "Khẳng định",
+          "definition": "Một ý cụ thể có thể kiểm tra đúng hoặc sai, như “phí là 30.000 đồng”."
+        },
+        {
+          "term": "Bằng chứng",
+          "definition": "Thông tin trong nguồn hỗ trợ hoặc bác bỏ một khẳng định."
+        },
+        {
+          "term": "Trích dẫn",
+          "definition": "Chỉ ra đúng nguồn hoặc đoạn dùng để làm căn cứ."
+        },
+        {
+          "term": "Boolean",
+          "definition": "Kiểu dữ liệu chỉ có True và False, tương ứng đúng và sai."
+        }
+      ],
+      "workedExample": "Nguồn ghi phí 30.000 đồng, hiệu lực từ 1/6. Trả lời “30.000 đồng từ 1/7” có một ý đúng và một ý sai; không thể đánh dấu toàn bộ là có căn cứ.",
+      "commonMistake": "Gán nhãn toàn bộ câu trả lời đúng chỉ vì tên tài liệu hoặc đường dẫn có thật."
+    }
+  },
+  {
+    "track": "RAG",
+    "title": "RAG: kiểm tra bước tìm trước bước trả lời",
+    "topic": "RAG",
+    "case": "Trợ lý không tìm thấy quy định đúng trong những đoạn sẽ gửi cho mô hình. Có thể kết luận ngay rằng mô hình viết câu trả lời kém không?",
+    "theory": "Quy trình RAG thường gồm chia tài liệu, lập chỉ mục tìm kiếm, tìm ứng viên, chọn đoạn và viết câu trả lời dựa trên nguồn. Hãy kiểm tra bước đầu tiên thiếu bằng chứng. Dùng bộ câu hỏi có tài liệu liên quan đã xác nhận để đo tìm kiếm. Khi nguồn đúng đã được gửi mà câu trả lời vẫn sai, mới tách ra đánh giá cách mô hình diễn giải và dùng nguồn.",
+    "code": "rank=['D2','D3','D1']; print('D1' in rank[:2])",
+    "output": "False",
+    "walkthrough": "rank = ['D2', 'D3', 'D1'] là danh sách kết quả theo thứ tự, trong đó D1 là tài liệu đúng. rank[:2] lấy hai phần tử đầu: ['D2', 'D3']. Kiểm tra 'D1' in rank[:2] trả False vì D1 đang đứng thứ ba. Nếu chỉ gửi hai đoạn đầu, bước trả lời không nhận được nguồn đúng. Cần kiểm tra tìm kiếm hoặc sắp thứ tự trước khi trách bước sinh.",
+    "front": "Hit@k khác với câu trả lời đúng như thế nào?",
+    "back": "Hit@k chỉ cho biết tìm được tài liệu liên quan trong k kết quả đầu. Mô hình vẫn có thể đọc sai, trích sai hoặc đưa ra kết luận không được nguồn hỗ trợ.",
+    "lab": "L035",
+    "editorialRevision": 4,
+    "teaching": {
+      "prerequisite": "RAG: Cách tìm tài liệu và đưa vào ngữ cảnh để mô hình viết câu trả lời. Retrieval: Bước tìm và lấy tài liệu liên quan.",
+      "concept": "Quy trình RAG thường gồm chia tài liệu, lập chỉ mục tìm kiếm, tìm ứng viên, chọn đoạn và viết câu trả lời dựa trên nguồn. Hãy kiểm tra bước đầu tiên thiếu bằng chứng. Dùng bộ câu hỏi có tài liệu liên quan đã xác nhận để đo tìm kiếm. Khi nguồn đúng đã được gửi mà câu trả lời vẫn sai, mới tách ra đánh giá cách mô hình diễn giải và dùng nguồn.",
+      "steps": [
+        "rank = ['D2', 'D3', 'D1'] là danh sách kết quả theo thứ tự, trong đó D1 là tài liệu đúng.",
+        "rank[:2] lấy hai phần tử đầu: ['D2', 'D3'].",
+        "Kiểm tra 'D1' in rank[:2] trả False vì D1 đang đứng thứ ba.",
+        "Nếu chỉ gửi hai đoạn đầu, bước trả lời không nhận được nguồn đúng. Cần kiểm tra tìm kiếm hoặc sắp thứ tự trước khi trách bước sinh."
+      ],
+      "terms": [
+        {
+          "term": "RAG",
+          "definition": "Cách tìm tài liệu và đưa vào ngữ cảnh để mô hình viết câu trả lời."
+        },
+        {
+          "term": "Retrieval",
+          "definition": "Bước tìm và lấy tài liệu liên quan."
+        },
+        {
+          "term": "Generation",
+          "definition": "Bước mô hình tạo phần trả lời."
+        },
+        {
+          "term": "Top-k",
+          "definition": "k kết quả đứng đầu danh sách đã sắp."
+        },
+        {
+          "term": "Hit@k",
+          "definition": "Cho biết trong k kết quả đầu có ít nhất một tài liệu liên quan hay không; khi lấy trung bình là tỷ lệ truy vấn tìm trúng."
+        },
+        {
+          "term": "Chỉ mục",
+          "definition": "Cấu trúc giúp hệ thống tìm tài liệu trong kho."
+        }
+      ],
+      "workedExample": "Với thứ tự [D2,D1,D3], tài liệu đúng D1 không nằm trong top-1 nhưng nằm trong top-2. Tìm trúng nguồn vẫn chưa bảo đảm câu trả lời dùng nguồn đúng.",
+      "commonMistake": "Đổi lời nhắc hoặc mô hình sinh trước khi kiểm tra tài liệu đúng đã thực sự được cung cấp chưa."
+    }
+  },
+  {
+    "track": "AI Agents",
+    "title": "Gọi công cụ: đúng dữ liệu, đúng quyền, đúng kết quả",
+    "topic": "Agent",
+    "case": "Trợ lý có thể tra thông tin hoặc sửa đơn hàng. Trước khi cho công cụ chạy, hệ thống cần xác định điều gì và sau khi chạy cần xác nhận ra sao?",
+    "theory": "Mô hình có thể đề xuất tên công cụ và đối số, nhưng phía thực thi phải kiểm tra dữ liệu, phạm vi quyền và đối tượng bị tác động. Tham số đúng kiểu không đồng nghĩa được phép sửa bản ghi đó. Nếu yêu cầu còn mơ hồ hoặc vượt quyền đã cấp, cần làm rõ trước khi hành động. Sau khi chạy, dùng kết quả thực tế của công cụ để báo trạng thái; không coi việc đã gửi lệnh là bằng chứng thành công.",
+    "code": "allowed={'lookup'}; request={'tool':'update'}; print(request['tool'] in allowed)",
+    "output": "False",
+    "walkthrough": "allowed = {'lookup'} chỉ cho phép công cụ tra cứu. request yêu cầu công cụ 'update', tức cập nhật dữ liệu. Kiểm tra 'update' in allowed cho False vì tên đó không nằm trong tập cho phép. Kết quả này chặn tên công cụ chưa được phép. Khi công cụ được phép, vẫn cần kiểm tra quyền trên đúng bản ghi và giá trị đầu vào.",
+    "front": "Nếu gửi lại một lệnh có thể tạo thêm tác động, cần gì?",
+    "back": "Dùng khóa ổn định cho cùng ý định và cơ chế lưu, kiểm tra kết quả tại nơi thực thi. Ví dụ lệnh tạo lịch gửi lại phải trả lịch đã có thay vì tạo lịch thứ hai.",
+    "lab": "L029",
+    "editorialRevision": 4,
+    "teaching": {
+      "prerequisite": "Agent: Trợ lý phần mềm có thể chọn bước làm và gọi công cụ. Đối số: Các giá trị gửi cho hàm hoặc công cụ, như mã đơn và địa chỉ mới.",
+      "concept": "Mô hình có thể đề xuất tên công cụ và đối số, nhưng phía thực thi phải kiểm tra dữ liệu, phạm vi quyền và đối tượng bị tác động. Tham số đúng kiểu không đồng nghĩa được phép sửa bản ghi đó. Nếu yêu cầu còn mơ hồ hoặc vượt quyền đã cấp, cần làm rõ trước khi hành động. Sau khi chạy, dùng kết quả thực tế của công cụ để báo trạng thái; không coi việc đã gửi lệnh là bằng chứng thành công.",
+      "steps": [
+        "allowed = {'lookup'} chỉ cho phép công cụ tra cứu.",
+        "request yêu cầu công cụ 'update', tức cập nhật dữ liệu.",
+        "Kiểm tra 'update' in allowed cho False vì tên đó không nằm trong tập cho phép.",
+        "Kết quả này chặn tên công cụ chưa được phép. Khi công cụ được phép, vẫn cần kiểm tra quyền trên đúng bản ghi và giá trị đầu vào."
+      ],
+      "terms": [
+        {
+          "term": "Agent",
+          "definition": "Trợ lý phần mềm có thể chọn bước làm và gọi công cụ."
+        },
+        {
+          "term": "Đối số",
+          "definition": "Các giá trị gửi cho hàm hoặc công cụ, như mã đơn và địa chỉ mới."
+        },
+        {
+          "term": "Schema",
+          "definition": "Quy định các trường và kiểu dữ liệu hợp lệ."
+        },
+        {
+          "term": "Phân quyền",
+          "definition": "Kiểm tra ai được thực hiện hành động nào trên đối tượng nào."
+        },
+        {
+          "term": "Idempotency",
+          "definition": "Cơ chế để thực hiện lại cùng ý định không làm tác động bị lặp."
+        }
+      ],
+      "workedExample": "Quyền đọc hồ sơ không bao gồm quyền sửa. Dù mã khách đúng, công cụ cập nhật vẫn phải từ chối nếu phiên chỉ được đọc.",
+      "commonMistake": "Báo “đã cập nhật” ngay khi mô hình tạo lời gọi công cụ, hoặc cho rằng có công cụ trong danh sách là được phép dùng cho mọi đối tượng."
+    }
+  },
+  {
+    "track": "AI Engineering",
+    "title": "Độ trễ: đo cả quãng đường của một yêu cầu",
+    "topic": "Hiệu năng",
+    "case": "Lời gọi mô hình trả nhanh nhưng người dùng vẫn phải chờ lâu. Làm sao biết thời gian mất ở hàng đợi, tìm tài liệu, chạy mô hình hay xử lý kết quả?",
+    "theory": "Một yêu cầu thường đi qua nhiều bước. Ghi thời điểm bắt đầu và kết thúc của từng bước bằng cùng mã yêu cầu để biết phần nào gây chậm. Với các bước nối tiếp không chồng lấn, có thể cộng thời gian của chính yêu cầu đó. Không cộng p95 của các bước để suy ra p95 toàn bộ vì các mốc phân vị có thể thuộc những yêu cầu khác nhau. Hãy đo tổng thời gian từng yêu cầu rồi tính phân vị trên nhiều yêu cầu.",
+    "code": "stages=[12,45,180,8]; print(sum(stages))",
+    "output": "245",
+    "walkthrough": "stages chứa thời gian của bốn bước nối tiếp của cùng một yêu cầu: 12, 45, 180 và 8 mili giây. Cộng lần lượt: 12 + 45 = 57; 57 + 180 = 237; 237 + 8 = 245. Chương trình in 245, tức 245 mili giây cho yêu cầu này theo giả định các bước không chồng lấn. Muốn tính p95, cần thu tổng thời gian của nhiều yêu cầu rồi tìm mốc mà khoảng 95% yêu cầu không chậm hơn.",
+    "front": "Vì sao cần tách thời gian chờ khỏi thời gian tính?",
+    "back": "Chờ lâu thường liên quan tải, hàng đợi hoặc tài nguyên; tính lâu liên quan công việc bên trong bước xử lý. Đo riêng giúp sửa đúng nguyên nhân.",
+    "lab": "L025",
+    "editorialRevision": 4,
+    "teaching": {
+      "prerequisite": "Độ trễ (latency): Khoảng thời gian từ lúc gửi yêu cầu đến khi nhận kết quả theo mốc đo đã chọn. Hàng đợi: Nơi yêu cầu chờ trước khi có tài nguyên xử lý.",
+      "concept": "Một yêu cầu thường đi qua nhiều bước. Ghi thời điểm bắt đầu và kết thúc của từng bước bằng cùng mã yêu cầu để biết phần nào gây chậm. Với các bước nối tiếp không chồng lấn, có thể cộng thời gian của chính yêu cầu đó. Không cộng p95 của các bước để suy ra p95 toàn bộ vì các mốc phân vị có thể thuộc những yêu cầu khác nhau. Hãy đo tổng thời gian từng yêu cầu rồi tính phân vị trên nhiều yêu cầu.",
+      "steps": [
+        "stages chứa thời gian của bốn bước nối tiếp của cùng một yêu cầu: 12, 45, 180 và 8 mili giây.",
+        "Cộng lần lượt: 12 + 45 = 57; 57 + 180 = 237; 237 + 8 = 245.",
+        "Chương trình in 245, tức 245 mili giây cho yêu cầu này theo giả định các bước không chồng lấn.",
+        "Muốn tính p95, cần thu tổng thời gian của nhiều yêu cầu rồi tìm mốc mà khoảng 95% yêu cầu không chậm hơn."
+      ],
+      "terms": [
+        {
+          "term": "Độ trễ (latency)",
+          "definition": "Khoảng thời gian từ lúc gửi yêu cầu đến khi nhận kết quả theo mốc đo đã chọn."
+        },
+        {
+          "term": "Hàng đợi",
+          "definition": "Nơi yêu cầu chờ trước khi có tài nguyên xử lý."
+        },
+        {
+          "term": "Trace",
+          "definition": "Bản theo dõi các bước của cùng một yêu cầu."
+        },
+        {
+          "term": "Timestamp",
+          "definition": "Mốc thời gian ghi lại khi một sự kiện xảy ra."
+        },
+        {
+          "term": "p95",
+          "definition": "Mốc thời gian mà khoảng 95% yêu cầu không vượt quá."
+        },
+        {
+          "term": "Mili giây (ms)",
+          "definition": "Một phần nghìn giây."
+        }
+      ],
+      "workedExample": "Yêu cầu A chờ 100 ms rồi tính 20 ms; yêu cầu B chờ 5 ms rồi tính 80 ms. Hai nguyên nhân chậm khác nhau cần cách sửa khác nhau.",
+      "commonMistake": "Cộng các phân vị của từng bước hoặc cộng thời gian các bước chạy song song như thể chúng nối tiếp hoàn toàn."
+    }
+  },
+  {
+    "track": "Deployment",
+    "title": "Thử một phần lưu lượng và chuẩn bị quay lại",
+    "topic": "Triển khai",
+    "case": "Mô hình mới tốt trên bộ dữ liệu thử, nhưng có thể chậm khi chạy trên máy thật. Làm sao kiểm tra trong sử dụng thực mà vẫn giới hạn phạm vi ảnh hưởng?",
+    "theory": "Đóng gói đúng cặp mô hình và các bước xử lý đầu vào. Cho một phần nhỏ yêu cầu dùng bản mới, theo dõi chất lượng, lỗi và thời gian phản hồi theo các chỉ số đã định trước. Chuẩn bị bản ổn định và điều kiện quay lại trước khi thử. Chỉ mở rộng khi đã có đủ quan sát và các điều kiện quan trọng được đáp ứng; một ví dụ tính tay chỉ minh họa quy tắc, chưa thay được kế hoạch vận hành.",
+    "code": "latency=185; limit=150; print('rollback' if latency>limit else 'continue')",
+    "output": "rollback",
+    "walkthrough": "Ví dụ gán độ trễ latency = 185 và giới hạn limit = 150, giả sử cùng đơn vị mili giây. Điều kiện latency > limit tương đương 185 > 150 nên đúng. Biểu thức điều kiện chọn chuỗi 'rollback', và chương trình in rollback. Trong hệ thống thật, phải xác định chỉ số, cửa sổ đo và ngưỡng đủ dữ liệu; không mặc định một số đo đơn lẻ là toàn bộ quy tắc phục hồi.",
+    "front": "Vì sao phải quản lý phiên bản của cả bước xử lý đầu vào?",
+    "back": "Vì cùng trọng số nhưng nhận dữ liệu được mã hóa hoặc chuẩn hóa khác cách đã học có thể cho kết quả sai. Cần giữ đúng bộ thành phần tương thích.",
+    "lab": "L069",
+    "editorialRevision": 4,
+    "teaching": {
+      "prerequisite": "Canary: Đưa phiên bản mới tới một phần nhỏ lưu lượng trước khi mở rộng. Rollback: Quay về phiên bản đã biết hoạt động ổn định.",
+      "concept": "Đóng gói đúng cặp mô hình và các bước xử lý đầu vào. Cho một phần nhỏ yêu cầu dùng bản mới, theo dõi chất lượng, lỗi và thời gian phản hồi theo các chỉ số đã định trước. Chuẩn bị bản ổn định và điều kiện quay lại trước khi thử. Chỉ mở rộng khi đã có đủ quan sát và các điều kiện quan trọng được đáp ứng; một ví dụ tính tay chỉ minh họa quy tắc, chưa thay được kế hoạch vận hành.",
+      "steps": [
+        "Ví dụ gán độ trễ latency = 185 và giới hạn limit = 150, giả sử cùng đơn vị mili giây.",
+        "Điều kiện latency > limit tương đương 185 > 150 nên đúng.",
+        "Biểu thức điều kiện chọn chuỗi 'rollback', và chương trình in rollback.",
+        "Trong hệ thống thật, phải xác định chỉ số, cửa sổ đo và ngưỡng đủ dữ liệu; không mặc định một số đo đơn lẻ là toàn bộ quy tắc phục hồi."
+      ],
+      "terms": [
+        {
+          "term": "Canary",
+          "definition": "Đưa phiên bản mới tới một phần nhỏ lưu lượng trước khi mở rộng."
+        },
+        {
+          "term": "Rollback",
+          "definition": "Quay về phiên bản đã biết hoạt động ổn định."
+        },
+        {
+          "term": "Offline",
+          "definition": "Đánh giá trên dữ liệu có sẵn ngoài đường phục vụ thật."
+        },
+        {
+          "term": "Tiền xử lý",
+          "definition": "Các bước biến đổi đầu vào trước khi mô hình nhận dữ liệu."
+        },
+        {
+          "term": "Versioning",
+          "definition": "Quản lý các phiên bản để biết chính xác bộ thành phần đang được dùng."
+        }
+      ],
+      "workedExample": "Cho 5% yêu cầu dùng bản mới. Nếu tỷ lệ lỗi vượt ngưỡng đã quy định trong cửa sổ đo đủ mẫu, chuyển phần đó về bản cũ và điều tra.",
+      "commonMistake": "Chỉ thay trọng số mà giữ nhầm bộ mã hóa hoặc bộ chuẩn hóa cũ, hoặc mở rộng dựa trên quá ít lượt thử."
+    }
+  },
+  {
+    "track": "MLOps",
+    "title": "Theo dõi đầu vào khi chưa có đáp án thật",
+    "topic": "Giám sát",
+    "case": "Phải chờ 30 ngày mới biết kết quả thật của giao dịch. Trong thời gian chờ, có thể theo dõi những dấu hiệu nào mà không kết luận quá sớm về độ chính xác?",
+    "theory": "Có thể kiểm tra cấu trúc dữ liệu, tỷ lệ ô thiếu, phân bố các cột và điểm dự đoán ngay khi yêu cầu đến. Các thay đổi này là tín hiệu để điều tra, chưa tự chứng minh mô hình dự đoán kém hơn. Khi nhãn thật xuất hiện, ghép đúng dự đoán và phiên bản đã chạy để tính chất lượng. Xem riêng từng nhóm sử dụng để số trung bình không che khuất vấn đề.",
+    "code": "baseline=.02; current=.10; print(round(current-baseline,2))",
+    "output": "0.08",
+    "walkthrough": "Tỷ lệ thiếu trước đây baseline = 0,02, tức 2%; hiện tại current = 0,10, tức 10%. Hiệu current − baseline = 0,10 − 0,02 = 0,08. round(..., 2) giữ hai chữ số thập phân, nên chương trình in 0.08. 0,08 tương ứng tăng 8 điểm phần trăm. Đây không phải “tăng 8%”; mức tăng tương đối là 0,08/0,02 = 400%.",
+    "front": "Vì sao lưu phiên bản mô hình cùng từng dự đoán?",
+    "back": "Vì khi nhãn xuất hiện muộn, cần biết đúng bản nào đã tạo kết quả để đánh giá, so sánh hoặc điều tra; địa chỉ dịch vụ có thể không đổi dù mô hình đã đổi.",
+    "lab": "L083",
+    "editorialRevision": 4,
+    "teaching": {
+      "prerequisite": "Nhãn thật: Kết quả đúng đã quan sát để đối chiếu dự đoán. Drift: Thay đổi dữ liệu hoặc chất lượng theo thời gian cần được điều tra.",
+      "concept": "Có thể kiểm tra cấu trúc dữ liệu, tỷ lệ ô thiếu, phân bố các cột và điểm dự đoán ngay khi yêu cầu đến. Các thay đổi này là tín hiệu để điều tra, chưa tự chứng minh mô hình dự đoán kém hơn. Khi nhãn thật xuất hiện, ghép đúng dự đoán và phiên bản đã chạy để tính chất lượng. Xem riêng từng nhóm sử dụng để số trung bình không che khuất vấn đề.",
+      "steps": [
+        "Tỷ lệ thiếu trước đây baseline = 0,02, tức 2%; hiện tại current = 0,10, tức 10%.",
+        "Hiệu current − baseline = 0,10 − 0,02 = 0,08.",
+        "round(..., 2) giữ hai chữ số thập phân, nên chương trình in 0.08.",
+        "0,08 tương ứng tăng 8 điểm phần trăm. Đây không phải “tăng 8%”; mức tăng tương đối là 0,08/0,02 = 400%."
+      ],
+      "terms": [
+        {
+          "term": "Nhãn thật",
+          "definition": "Kết quả đúng đã quan sát để đối chiếu dự đoán."
+        },
+        {
+          "term": "Drift",
+          "definition": "Thay đổi dữ liệu hoặc chất lượng theo thời gian cần được điều tra."
+        },
+        {
+          "term": "Điểm phần trăm",
+          "definition": "Đơn vị dùng khi lấy hiệu hai tỷ lệ phần trăm: 10% − 2% = 8 điểm phần trăm."
+        },
+        {
+          "term": "Schema",
+          "definition": "Cấu trúc dữ liệu như tên cột, kiểu giá trị và trường bắt buộc."
+        },
+        {
+          "term": "Phiên bản mô hình",
+          "definition": "Định danh chính xác bản trọng số và bộ thành phần đã tạo dự đoán."
+        }
+      ],
+      "workedExample": "Tỷ lệ thiếu địa chỉ tăng mạnh sau khi sửa biểu mẫu. Hãy kiểm tra biểu mẫu ngay; chờ nhãn để xác nhận ảnh hưởng lên dự đoán.",
+      "commonMistake": "Đánh đồng sự thay đổi của đầu vào với bằng chứng chắc chắn rằng accuracy giảm, hoặc nhầm điểm phần trăm với phần trăm tăng tương đối."
+    }
+  },
+  {
+    "track": "AI Product",
+    "title": "Đo giá trị của cả quy trình",
+    "topic": "Sản phẩm",
+    "case": "Công cụ tóm tắt giúp viết nhanh hơn nhưng nhân viên phải đọc và sửa thêm. Làm sao biết quy trình thật sự tiết kiệm công sức hay chỉ chuyển công việc sang bước khác?",
+    "theory": "Bắt đầu từ công việc hoàn chỉnh mà người dùng cần làm và đo cách hiện tại. Theo dõi tổng thời gian đến khi xử lý xong, số lần phải mở lại, chất lượng và phản hồi người dùng. Tính cả công kiểm tra, sửa lỗi, phí chạy mô hình và hạ tầng. Mọi lợi ích được hứa hẹn cần chuyển thành chỉ số có thể đo và điều kiện đủ để quyết định thử tiếp hoặc dừng.",
+    "code": "saved=40; extra_review=50; print(saved-extra_review)",
+    "output": "-10",
+    "walkthrough": "Thời gian tiết kiệm ở bước viết là saved = 40 giây. Thời gian kiểm tra phát sinh là extra_review = 50 giây. Tiết kiệm ròng = 40 − 50 = −10 giây, nên chương trình in -10. Dấu âm nghĩa là tốn thêm 10 giây theo các phần đã đo. Cần xét cả chất lượng và các chi phí khác trước khi quyết định mở rộng.",
+    "front": "Vì sao tốc độ mô hình tạo chữ chưa đủ để chứng minh sản phẩm có ích?",
+    "back": "Người dùng cần kết quả cuối dùng được. Tạo chữ nhanh vẫn có thể dẫn đến nhiều thời gian đọc, sửa, kiểm tra hoặc xử lý hậu quả hơn.",
+    "lab": "L039",
+    "editorialRevision": 4,
+    "teaching": {
+      "prerequisite": "Product metric: Chỉ số phản ánh kết quả có ích cho người dùng hoặc mục tiêu sản phẩm. Baseline: Cách làm trước khi đổi, dùng làm mốc đo.",
+      "concept": "Bắt đầu từ công việc hoàn chỉnh mà người dùng cần làm và đo cách hiện tại. Theo dõi tổng thời gian đến khi xử lý xong, số lần phải mở lại, chất lượng và phản hồi người dùng. Tính cả công kiểm tra, sửa lỗi, phí chạy mô hình và hạ tầng. Mọi lợi ích được hứa hẹn cần chuyển thành chỉ số có thể đo và điều kiện đủ để quyết định thử tiếp hoặc dừng.",
+      "steps": [
+        "Thời gian tiết kiệm ở bước viết là saved = 40 giây.",
+        "Thời gian kiểm tra phát sinh là extra_review = 50 giây.",
+        "Tiết kiệm ròng = 40 − 50 = −10 giây, nên chương trình in -10.",
+        "Dấu âm nghĩa là tốn thêm 10 giây theo các phần đã đo. Cần xét cả chất lượng và các chi phí khác trước khi quyết định mở rộng."
+      ],
+      "terms": [
+        {
+          "term": "Product metric",
+          "definition": "Chỉ số phản ánh kết quả có ích cho người dùng hoặc mục tiêu sản phẩm."
+        },
+        {
+          "term": "Baseline",
+          "definition": "Cách làm trước khi đổi, dùng làm mốc đo."
+        },
+        {
+          "term": "Chi phí đầu cuối",
+          "definition": "Toàn bộ chi phí của một tác vụ hoàn chỉnh, gồm cả kiểm tra và sửa."
+        },
+        {
+          "term": "Lợi ích ròng",
+          "definition": "Lợi ích còn lại sau khi trừ các khoản phát sinh đã xác định."
+        }
+      ],
+      "workedExample": "Thủ công mất 120 giây. AI giảm viết xuống 80 giây nhưng thêm 50 giây duyệt: tổng 130 giây, chậm hơn 10 giây. Nếu chất lượng cải thiện, lợi ích đó cần được đo riêng.",
+      "commonMistake": "Chỉ công bố tốc độ sinh hoặc số giây tiết kiệm ở một bước, bỏ qua phần công việc tăng ở các bước còn lại."
+    }
+  }
 ]
