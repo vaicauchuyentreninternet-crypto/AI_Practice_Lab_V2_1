@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: ${LOCAL_DB_PASSWORD:?Set LOCAL_DB_PASSWORD}
+    volumes:
+      - ./supabase:/pilot-migrations:ro
+      - practice-db:/var/lib/postgresql/data
+      - ./supabase/007_public_practice.sql:/docker-entrypoint-initdb.d/007.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U postgres"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://practice_reader:${LOCAL_READER_PASSWORD:?Set LOCAL_READER_PASSWORD}@db/postgres
+      BIND_ADDR: 0.0.0.0:3100
+    volumes:
+      - ./infrastructure/rust-config.js:/app/site/rust-config.js:ro
+    ports: ["127.0.0.1:3100:3100"]
+volumes:
+  practice-db:

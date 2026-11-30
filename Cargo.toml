@@ -1,0 +1,19 @@
+[package]
+name = "practice-lab"
+version = "0.1.0"
+edition = "2021"
+default-run = "practice-lab"
+
+[dependencies]
+practice-domain = { path = "domain" }
+axum = "0.8"
+tokio = { version = "1", features = ["macros","rt-multi-thread","signal","net"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio","postgres","json","tls-rustls"] }
+tower-http = { version = "0.6", features = ["fs","timeout","request-id"] }
+unicode-normalization = "0.1"
+jsonwebtoken = { version = "10.3", features = ["rust_crypto"] }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
