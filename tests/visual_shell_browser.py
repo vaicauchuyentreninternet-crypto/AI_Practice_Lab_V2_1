@@ -20,7 +20,9 @@ try:
             errors=[]
             page.on("pageerror", lambda e:errors.append(str(e)))
             page.goto(base)
-            expect(page.locator("h1")).to_have_text("Học AI qua bài tập")
+            expect(page.locator("h1")).to_contain_text("Học về AI,")
+            expect(page.locator(".hero-art img")).to_be_visible()
+            assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--wine').trim()")=="#7d1840"
             logo=page.locator("header .brand img")
             expect(logo).to_be_visible()
             assert logo.get_attribute("src")=="./assets/mark-v2.svg"

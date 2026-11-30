@@ -6,6 +6,7 @@ from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
 import json
+import re
 
 root = Path(__file__).resolve().parents[1]
 server = ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, directory=str(root)))
@@ -20,7 +21,7 @@ try:
         for width in (1440,768,390):
             page.set_viewport_size({'width':width,'height':850})
             routes = {
-                'home': 'Học AI qua bài tập', 'career': 'Từ người học đến kỹ sư AI',
+                'home': re.compile(r'^Học về AI,'), 'career': 'Từ người học đến kỹ sư AI',
                 'bank': 'Ngân hàng câu hỏi', 'exam': 'Luyện thi AI', 'learn': 'Lộ trình học',
                 'lab': 'Phòng lập trình', 'dataset': 'Phòng dữ liệu', 'review': 'Ôn tập hôm nay',
                 'analytics': 'Tiến độ học tập', 'plan': 'Kế hoạch học', 'settings': 'Cài đặt dữ liệu',
