@@ -1,0 +1,8 @@
+[
+ {"case":"boundary","mastered":800,"lessons":18,"labs":80,"final":80,"eligible":true},
+ {"case":"pending","mastered":800,"lessons":18,"labs":100,"final":null,"eligible":false},
+ {"case":"one_question_short","mastered":799,"lessons":18,"labs":100,"final":100,"eligible":false},
+ {"case":"one_lesson_short","mastered":800,"lessons":17,"labs":100,"final":100,"eligible":false},
+ {"case":"one_lab_short","mastered":800,"lessons":18,"labs":79,"final":100,"eligible":false},
+ {"case":"exam_below_threshold","mastered":800,"lessons":18,"labs":80,"final":79.99,"eligible":false}
+]
