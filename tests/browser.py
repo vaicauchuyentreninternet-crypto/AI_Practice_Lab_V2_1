@@ -19,10 +19,19 @@ try:
         page.on('pageerror',lambda e: errors.append(str(e)))
         for width in (1440,768,390):
             page.set_viewport_size({'width':width,'height':850})
-            for route in ('home','career','bank','exam','learn','lab','dataset','review','analytics','plan','settings','inquiry','essay'):
+            routes = {
+                'home': 'Học AI qua bài tập', 'career': 'Từ người học đến kỹ sư AI',
+                'bank': 'Ngân hàng câu hỏi', 'exam': 'Luyện thi AI', 'learn': 'Lộ trình học',
+                'lab': 'Phòng lập trình', 'dataset': 'Phòng dữ liệu', 'review': 'Ôn tập hôm nay',
+                'analytics': 'Tiến độ học tập', 'plan': 'Kế hoạch học', 'settings': 'Cài đặt dữ liệu',
+                'inquiry': 'Hỏi học liệu', 'essay': 'Luyện tự luận',
+            }
+            for route, heading in routes.items():
                 page.goto(base+'#'+route)
-                expect(page.locator('h1')).to_be_visible()
-                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width,route)
+                # Hash navigation can still show the previous screen while fetching route data.
+                expect(page.locator('main h1')).to_have_text(heading)
+                sizes = page.evaluate('({actual:document.documentElement.scrollWidth, viewport:innerWidth})')
+                assert sizes['actual'] <= sizes['viewport'], (width,route,sizes)
         page.goto(base+'#career')
         expect(page.locator('h1')).to_contain_text('Từ người học đến kỹ sư AI')
         expect(page.locator('.career-level')).to_have_count(5)
