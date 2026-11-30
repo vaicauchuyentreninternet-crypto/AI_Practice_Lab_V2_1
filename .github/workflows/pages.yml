@@ -2,6 +2,8 @@ name: Verify and deploy AI Practice Lab
 on:
   push:
     branches: [master, main]
+  pull_request:
+    branches: [master, main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -40,6 +42,7 @@ jobs:
         with:
           path: site
   deploy:
+    if: github.event_name != 'pull_request'
     needs: verify
     runs-on: ubuntu-latest
     permissions:
