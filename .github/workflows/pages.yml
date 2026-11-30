@@ -31,9 +31,11 @@ jobs:
       - run: python tests/bank_quality.py
       - run: python tests/knowledge.py
       - run: python site/projects/projects_test.py
-      - run: node --test tests/engine.test.mjs tests/cloud.test.mjs
+      - run: npm run test:all
       - run: python tests/browser.py
       - run: python tests/corrections_browser.py
+      - run: python tests/teaching_browser.py
+      - run: python tests/guided_browser.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
