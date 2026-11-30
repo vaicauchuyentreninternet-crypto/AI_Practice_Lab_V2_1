@@ -22,6 +22,7 @@ pub fn validate_graph(nodes:&BTreeSet<String>,edges:&[(&str,&str)])->Result<(),E
     if visited==nodes.len(){Ok(())}else{Err(Error::Cycle)}
 }
 
+#[derive(Clone)]
 pub struct ReviewedLink{
     pub question:String,pub revision:u32,pub wrong_option:String,pub hypothesis:String,
     pub lesson:String,pub followup:String
