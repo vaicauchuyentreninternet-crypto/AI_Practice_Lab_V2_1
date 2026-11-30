@@ -1,3 +1,4 @@
+import os
 """Exercise the real submit, saved review, filtering and drill-down on Chromium."""
 import json
 from functools import partial
@@ -17,7 +18,7 @@ srv = ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, di
 Thread(target=srv.serve_forever, daemon=True).start()
 try:
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(executable_path=os.environ.get('PLAYWRIGHT_CHROMIUM_EXECUTABLE'))
         pg = browser.new_page()
         errors = []
         pg.on('pageerror', lambda e: errors.append(str(e)))
@@ -69,6 +70,29 @@ try:
         expect(pg.get_by_text('Lịch sử cũ chưa lưu thông tin đánh dấu.')).to_be_visible()
         pg.locator('[data-filter=flag]').click()
         expect(pg.locator('#correction-count')).to_contain_text('Không có câu')
+        # The extra hint uses the actual chosen option, even with a shuffled paper.
+        pg.evaluate("""async () => {
+          const {state,save}=await import('./core.js');
+          state.session={bankRevision:5,mode:'practice',ids:['C017','C067'],
+            orders:[[2,3,1,0],[0,1,2,3]],answers:[-1,-1],flags:[false,false],times:[0,0],
+            checked:{},weights:{},idx:0,start:Date.now(),deadline:0,opened:0};
+          await save();location.hash='session';
+        }""")
+        pg.locator('[data-choice="1"]').click()
+        pg.locator('#submit').click()
+        pg.locator('#finish').click()
+        expect(cards).to_have_count(2)
+        cards.first.locator('summary').first.click()
+        expect(cards.first.get_by_text('Cách làm lần sau')).to_be_visible()
+        expect(cards.first.get_by_text('8 cảnh báo đã gửi', exact=False)).to_be_visible()
+        cards.last.locator('summary').first.click()
+        expect(cards.last.get_by_text('Cách làm lần sau')).to_have_count(0)
+        pg.reload()
+        cards.first.locator('summary').first.click()
+        cards.first.get_by_role('link', name='Xem câu tương tự · A003').click()
+        expect(pg.locator('#query')).to_have_value('A003')
+        expect(pg.locator('#matches')).to_contain_text('1.000 mẫu')
+        print('PASS revision-5 cue, selection shuffle, blank exclusion, reload and linked question')
         assert not errors, errors
         browser.close()
         print('PASS corrections end to end')

@@ -1,3 +1,4 @@
+import os
 """Exercise the packaged site below a project subpath, as on GitHub Pages."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -12,16 +13,19 @@ Thread(target=server.serve_forever, daemon=True).start()
 base = f'http://127.0.0.1:{server.server_port}/site/'
 try:
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        browser = pw.chromium.launch(executable_path=os.environ.get('PLAYWRIGHT_CHROMIUM_EXECUTABLE'))
         page = browser.new_page()
         errors = []
         page.on('pageerror',lambda e: errors.append(str(e)))
         for width in (1440,768,390):
             page.set_viewport_size({'width':width,'height':850})
-            for route in ('home','bank','exam','learn','lab','dataset','review','analytics','plan','settings','inquiry','essay'):
+            for route in ('home','career','bank','exam','learn','lab','dataset','review','analytics','plan','settings','inquiry','essay'):
                 page.goto(base+'#'+route)
                 expect(page.locator('h1')).to_be_visible()
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width,route)
+        page.goto(base+'#career')
+        expect(page.locator('h1')).to_contain_text('Từ người học đến kỹ sư AI')
+        expect(page.locator('.career-level')).to_have_count(5)
         page.goto(base+'#exam/mock')
         page.locator('#count').fill('1')
         page.locator('#setup button').click()

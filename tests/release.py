@@ -39,7 +39,7 @@ check('02 schemas, duplicates and 200 exercise cases',lambda:run(sys.executable,
 check('03 math, Python outputs and lesson examples',lambda:run(sys.executable,'tests/knowledge.py'))
 check('04 seven project integrations',lambda:run(sys.executable,'site/projects/projects_test.py'))
 check('05 JS module graph and syntax',module_graph)
-check('06 grading, selection, storage schema and CSV edge cases',lambda:run('node','--test','tests/engine.test.mjs','tests/cloud.test.mjs'))
+check('06 grading, selection, storage schema and CSV edge cases',lambda:run('node','--test','tests/engine.test.mjs','tests/cloud.test.mjs','tests/teaching.test.mjs'))
 check('07 curriculum references and shell assets',links)
 check('08 HTTP project subdirectory',subpath)
 check('09 Pages deployment dependencies',deployment)
@@ -51,3 +51,10 @@ def packaged():
                 if f.is_file() and '__pycache__' not in f.parts:z.write(f,f.relative_to(root))
         with zipfile.ZipFile(p) as z:assert z.testzip() is None and 'site/index.html' in z.namelist()
 check('10 packaged site integrity',packaged)
+
+def career_policy():
+    domain=(root/'domain/career-levels.json').read_bytes()
+    site_copy=(site/'data/career-levels.json').read_bytes()
+    assert domain==site_copy
+    run('node','--test','tests/career.test.mjs')
+check('11 Career Path policy and frontend contract',career_policy)
