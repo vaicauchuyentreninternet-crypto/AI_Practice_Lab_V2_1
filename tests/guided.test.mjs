@@ -7,6 +7,8 @@ import {blank,validateImport} from '../site/core.js';
 test('five stages have ten unique questions, four options and per-option feedback',()=>{
   assert.equal(stages.length,5);
   const ids=new Set();
+  assert.equal(stages.reduce((count,stage)=>count+stage.example.length,0),12);
+  assert.ok(stages[0].example.join(" ").includes("12 khách"));
   for(const stage of stages)for(const [i,q] of stage.questions.entries()){
     const id=questionId(stage,i);assert.ok(!ids.has(id));ids.add(id);
     assert.equal(new Set(q.options).size,4);assert.equal(q.notes.length,4);
@@ -24,7 +26,7 @@ test('threshold example recomputes both percentages and misses; empty denominato
 
 test('retry does not rewrite first answer or erase an already solved question',()=>{
   const first=respond({},'groups-1',0);
-  assert.equal(first.correct,false);assert.match(first.note,/15 sản phẩm/);
+  assert.equal(first.correct,false);assert.match(first.note,/75%.*không phải cảnh báo/);
   assert.equal(respond(first.progress,'groups-99',0),null);
   assert.equal(respond(first.progress,'groups-1',4),null);
   const second=respond(first.progress,'groups-1',1),third=respond(second.progress,'groups-1',0);
