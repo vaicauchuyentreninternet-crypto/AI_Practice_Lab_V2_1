@@ -1,0 +1,10 @@
+{
+  "description": "Ngân hàng trước biên tập tiếng Việt; giữ nguyên các câu đã chuyển sang bốn lựa chọn.",
+  "files": {
+    "A.json": "1e1f28f593f47711e3d45604cdcab5541a5a2130e30566a6e6d4add9c8535b14",
+    "B.json": "1dcedc577b3392ee6ebbec8bbcc2d23814f5d35b2eb8d591824cdd48830dc2a7",
+    "C.json": "5148883a27ae72c0373b5645498e1fe6e851916667145955591ae1948b999f24",
+    "D.json": "a9f46a3a06fdd865e6e7f1490a24f9597e2fdfe5d98d1a11e8b784b543948ed8",
+    "extra-objectives.js": "861a0eba613d05a3b82591d44ccc5694189b197d8ceadcc8020109cc9381ce73"
+  }
+}
