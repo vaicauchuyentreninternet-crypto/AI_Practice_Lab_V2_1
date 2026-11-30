@@ -127,7 +127,8 @@ mod tests {
     fn rejects_unknown_duplicate_or_mismatched_question_order() {
         let pack = official_pack();
         let ids = vec!["A001".to_string()];
-        assert_eq!(build_exam(&pack, &["MISSING".into()], &ids, BTreeMap::from([('A',100)]), 100, 90, 4), Err(Error::Missing));
+        let missing = vec!["MISSING".to_string()];
+        assert_eq!(build_exam(&pack, &missing, &missing, BTreeMap::from([('A',100)]), 100, 90, 4), Err(Error::Missing));
         assert_eq!(build_exam(&pack, &["A001".into(),"A001".into()], &ids, BTreeMap::from([('A',100)]), 100, 90, 4), Err(Error::Invalid));
         assert_eq!(build_exam(&pack, &ids, &["A002".into()], BTreeMap::from([('A',100)]), 100, 90, 4), Err(Error::Invalid));
     }
