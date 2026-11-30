@@ -40,3 +40,8 @@ main{max-width:1280px}
 html[data-theme=dark] .primary{background:#bfd4b9;border-color:#bfd4b9;color:#19231e}
 html[data-theme=dark] .primary:hover{background:#d3e1ca}
 @media(max-width:760px){.home-intro{grid-template-columns:minmax(0,1fr);gap:12px}.brand{font-size:1rem;gap:5px}.mark{width:30px;height:30px}#menu,#theme{width:38px;height:38px}.intro-copy .actions{margin-bottom:12px}}
+
+/* Native file inputs have a browser-dependent intrinsic width. */
+.actions,.filters,.scroll{min-inline-size:0;max-inline-size:100%}
+label:has(input[type=file]),input[type=file]{min-inline-size:0;max-inline-size:100%}
+input[type=file]{inline-size:100%}
