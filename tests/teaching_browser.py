@@ -166,7 +166,8 @@ try:
         expect(pg.locator('h1')).to_have_text('Kết quả của bạn')
         expect(pg.locator('#correction-list > details')).to_have_count(1)
         pg.locator('#correction-list > details > summary').click()
-        expect(pg.locator('.solution-steps li')).to_have_text(q['teaching']['steps'])
+        # The essay report also has an independent .solution-steps list.
+        expect(pg.locator('#correction-list .solution-steps li')).to_have_text(q['teaching']['steps'])
         pg.get_by_text('Đối chiếu các lựa chọn', exact=True).click()
         reviewed_options = pg.locator('#correction-list details').filter(has=pg.get_by_text('Đối chiếu các lựa chọn', exact=True)).last
         assert reviewed_options.locator('p > b').all_text_contents() == [
