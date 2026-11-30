@@ -1,5 +1,29 @@
 import {esc,written} from './core.js';
 
+const normalize = value => String(value || '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('vi');
+
+export function termDefinitions(terms = []) {
+ if (!terms.length) return '';
+ return '<dl class="term-list">' + terms.map(t => '<div><dt>' + esc(t.term) + '</dt><dd>' +
+  esc(t.definition) + (t.example ? '<p class="small">Ví dụ: ' + esc(t.example) + '</p>' : '') +
+  '</dd></div>').join('') + '</dl>';
+}
+
+export function teachingGuide(teaching, question = null) {
+ if (!teaching) return '';
+ const reasons = question?.reasons || [];
+ const conceptRepeatsAnswer = reasons.some(reason => normalize(reason) === normalize(teaching.concept));
+ const exampleRepeatsTerm = (teaching.terms || []).some(term => term.example && normalize(term.example) === normalize(teaching.workedExample));
+ return '<section class="teaching-guide stack" aria-label="Lời giải từng bước và thuật ngữ">' +
+  '<h3>1. Kiến thức nền · bắt đầu từ đâu?</h3>' +
+  '<details class="prerequisite" open><summary>Đọc phần này nếu bạn mới học chủ đề</summary><p>' + esc(teaching.prerequisite) + '</p></details>' +
+  '<details class="terms" open><summary>2. Giải thích thuật ngữ trong bài</summary>' + termDefinitions(teaching.terms) + '</details>' +
+  (conceptRepeatsAnswer ? '' : '<h3>3. Ý chính cần nắm</h3><p>' + esc(teaching.concept) + '</p>') +
+  '<h3>4. Cách suy luận · giải từng bước</h3><ol class="solution-steps">' + teaching.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' +
+  (exampleRepeatsTerm ? '' : '<h3>5. Ví dụ áp dụng</h3><p>' + esc(teaching.workedExample) + '</p>') +
+  '<h3>6. Lỗi thường gặp</h3><p>' + esc(teaching.commonMistake) + '</p></section>';
+}
+
 // Each family shares the prerequisite and an independent worked example.
 const lessons=[
  ['tỷ lệ|bayes|xác suất|độc lập|lấy mẫu|ước lượng|kích thước mẫu','Một tỷ lệ là số trường hợp quan tâm chia cho số trường hợp đủ điều kiện. Khi thêm điều kiện, tập được đếm ở mẫu số có thể đổi.','Khoanh nhóm được hỏi, ghi tử và mẫu số, rồi kiểm tra các nhóm có giao nhau không.','Trong 20 đơn được kiểm tra có 4 đơn sai. Tỷ lệ sai trong nhóm được kiểm là 4/20 = 20%.','Dùng toàn bộ dân số làm mẫu số khi câu hỏi chỉ xét một nhóm.'],
@@ -18,6 +42,7 @@ const fallback={
  D:['Bằng chứng cho một quyết định có phạm vi áp dụng. Cần phân biệt quan sát, giả định và nguyên nhân.','Liệt kê dữ kiện trực tiếp, rồi thử một cách giải thích khác trước khi kết luận.','Doanh số tăng đúng tuần đổi banner và giảm giá. Cần thiết kế phép so sánh để tách hai tác động.','Coi hai sự kiện xảy ra cùng lúc là bằng chứng nhân quả.']
 };
 export function studyGuide(q){
+ if (q.teaching) return teachingGuide(q.teaching, q);
  const lesson=lessons.find(([terms])=>new RegExp(terms,'iu').test(q.topic));
  const [base,steps,example,pitfall]=lesson?lesson.slice(1):fallback[q.module]||fallback.C;
  const reason=written(q)?q.reasons[0]:String(q.key).split(',').map(i=>q.reasons[i]).join(' ');
