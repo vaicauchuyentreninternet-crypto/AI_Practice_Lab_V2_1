@@ -17,8 +17,8 @@ export function guidedPage(main,storage,route=''){
     const next=stages.find(s=>counts(progress,s).solved<s.questions.length);
     main.innerHTML=heading('Đọc cảnh báo của mô hình AI','5 chặng · 10 câu · Không cần biết code')+
       '<p class="note" id="guided-progress">'+refresh(progress)+'</p>'+
-      '<p>'+(!route?'Học bằng ví dụ, thử đổi ngưỡng và tự trả lời. Quay lại trên cùng trình duyệt để tiếp tục.':'Không tìm thấy chặng này. Chọn một chặng dưới đây.')+'</p>'+
-      '<p>'+nav(next?.id??stages[0].id,next?'Vào chặng chưa xong đầu tiên':'Ôn lại từ đầu',true)+'</p>'+
+      '<p>'+(!route?'Khi AI báo có lỗi, làm sao biết nó báo đúng bao nhiêu lần và bỏ sót bao nhiêu lỗi? Thử đổi cách AI báo rồi tự so sánh kết quả.':'Không tìm thấy chặng này. Chọn một chặng dưới đây.')+'</p>'+
+      '<p>'+nav(next?.id??stages[0].id,next?(counts(progress).attempted?'Tiếp tục học':'Bắt đầu học'):'Ôn lại từ đầu',true)+'</p>'+
       '<ol class="guided-stages">'+stages.map(s=>{
         const p=counts(progress,s);
         return '<li><a href="#guided/'+s.id+'">'+html(s.title)+'</a><span>'+p.solved+' / '+p.total+' đúng</span></li>';
@@ -29,8 +29,8 @@ export function guidedPage(main,storage,route=''){
   const index=stages.indexOf(stage);
   main.innerHTML='<nav class="actions" aria-label="Điều hướng bài học">'+nav('','Tất cả 5 chặng')+'</nav>'+
     heading(stage.title,'Chặng '+(index+1)+' / '+stages.length)+
-    '<section class="panel stack"><h2>'+(stage.id==='transfer'?'Trước khi làm':'Xem một ví dụ')+'</h2><p>'+html(stage.example)+'</p><p class="small">'+html(stage.term)+'</p>'+
-    (stage.demo?'<fieldset id="threshold-demo" class="guided-options"><legend>Thử trên cùng dữ liệu</legend><label><input type="radio" name="threshold" value="low" checked> Ngưỡng thấp</label><label><input type="radio" name="threshold" value="high"> Ngưỡng cao</label></fieldset><p id="threshold-result" class="note" role="status"></p>':'')+'</section>'+
+    '<section class="panel stack"><h2>'+(stage.id==='transfer'?'Trước khi làm':'Xem một ví dụ')+'</h2>'+stage.example.map(paragraph=>'<p>'+html(paragraph)+'</p>').join('')+'<p class="small">'+html(stage.term)+'</p>'+
+    (stage.demo?'<fieldset id="threshold-demo" class="guided-options"><legend>Cùng một nhóm đơn hàng, hai cách báo</legend><label><input type="radio" name="threshold" value="low" checked> Dễ bật cảnh báo</label><label><input type="radio" name="threshold" value="high"> Khó bật cảnh báo</label></fieldset><p id="threshold-result" class="note" role="status"></p>':'')+'</section>'+
     '<section class="section stack"><h2>Tự làm</h2>'+
     stage.questions.map((q,i)=>{
       const id=questionId(stage,i),last=progress[id]?.last;
