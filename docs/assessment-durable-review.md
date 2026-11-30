@@ -1,0 +1,21 @@
+# Assessment pilot · storage and access review
+
+This checkpoint implements the planned PostgreSQL and JWT paths, not a production rollout. It leaves the existing Revision5 scoring authority and all published data unchanged.
+
+| Part | Predicted failure | Review and implementation | Evidence still needed |
+| --- | --- | --- | --- |
+| Start | An interrupted response or two workers create two papers for one user action. A restart then loads a revised bank. | Unique (owner, request ID), read again after a concurrent insert, and store both the displayed paper and separate private marking data. Retry returns the first paper. | Run two independent PostgreSQL pools and restart case. |
+| Save draft | Stale tab overwrites newer answers or a request waits until after time runs out. | Lock the session row, read current DB time **after** lock acquisition, validate pinned options and enforce expected version. Retry of the latest accepted identical draft acknowledges without rewriting. | Run PostgreSQL concurrency and deadline edge tests. Test user-visible 409 behavior when UI is integrated. |
+| Submit | A double click or retry gives two results. After review, retry can change the original receipt. | One locked finalization, immutable initial receipt, current reviewed result stored separately. No new saves after submit. | Run simultaneous submit plus retry after review and reopen. |
+| Review | An authenticated but unassigned person can grade; a repeated update replaces the first mark. | Require DB assignment and lock both it and the session; prevent review by owner. Audit actor/time with result in one transaction. Same rubric can retry; different rubric must not overwrite. | Run unassigned/assigned/wrong reviewer and concurrent assignment-change checks. |
+| JWT and HTTP | Request claims some other learner, accepts token from wrong project, or proxy caches exam data. | ES256 only; trust only configured keys and matching key IDs; verify issuer, audience and expiry; reject anonymous users and non-canonical subjects. Reject extra request fields and duplicates of the Authorization header. Do not return internal DB errors or cache personalized responses. Router not mounted. | Compile, execute synthetic auth vectors, test target project keys/rotation, two-user endpoint and no-cache tests. |
+| Release | Pilot content accidentally becomes real official scoring while answers are public. | Keep router unmounted and JS official path unchanged. Practice bank is not a private exam bank. Do not use pilot scores as career-award evidence. | Separate private pool, narrow DB role, parity/migration/rollback, verified progress evidence; then enable one flow in staging. |
+
+## Run in order
+
+1. `cargo test --manifest-path domain/Cargo.toml --offline` then `cargo test`. The latter includes assessment service, auth and router cases. Resolve pinned lockfile in an approved Rust environment; no Rust or SQL result in this archive is labeled PASS.
+2. Run `tests/migrations-ci.sh` on the disposable PostgreSQL CI cluster for fresh/upgrade. Separately create an empty database with a name beginning `apl_test_`, provision the local test roles `anon` and `authenticated`, apply `supabase/009_assessment_pilot.sql` and set `APL_TEST_DB_URL` only in the shell. Run `cargo test --test assessment_postgres -- --ignored`. Never use production URLs.
+3. Configure issuer and current/previous public keys from your trusted Supabase project. Rotation, operational alerting, log redaction, explicit CORS, rate limiting and key revocation must be covered before mounting. Local JWT verification does not provide immediate user-logout/revocation by itself. Use `is_anonymous` and a canonical subject from this issuer; tokens lacking these required fields are rejected.
+4. Only after persistent/tested Progress evidence exists, connect Career eligibility to trusted server records. Keep Knowledge labels scoped to a reviewed pilot and Workshop until later. Do not create awards or attribute competencies from current mock exams.
+
+References: [Supabase signing keys](https://supabase.com/docs/guides/auth/signing-keys) and [jsonwebtoken validation](https://docs.rs/jsonwebtoken/latest/jsonwebtoken/struct.Validation.html).
