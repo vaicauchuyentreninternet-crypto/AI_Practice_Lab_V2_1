@@ -1,0 +1,33 @@
+{
+  "revision": 4,
+  "description": "Ngân hàng tiếng Việt revision 4 trước lượt rà soát thân thiện người mới; giữ nguyên để phục hồi bài đã làm.",
+  "files": {
+    "A.json": {
+      "sha256": "ee5e487cf187b73622b9aa3b56f822bd3e4a632634b58168825c9e438b74a138",
+      "bytes": 350956
+    },
+    "B.json": {
+      "sha256": "7e1b4e4a1b23ae0e222c031d716fb585048de4c2fbf5704b64e7f5f6a66953ed",
+      "bytes": 649341
+    },
+    "C.json": {
+      "sha256": "c2d238fe15335023517b482157284707fd92d3dd320f87f75f654fd4b6858e15",
+      "bytes": 997558
+    },
+    "D.json": {
+      "sha256": "f4bb7306b80ca6b32a1cc89a263dc9ac24340ac0aaf1ab0b145e5914eb39507b",
+      "bytes": 769346
+    },
+    "extra-objectives.js": {
+      "sha256": "bcff783815294c93cc65216af657ecfe8b28c4e1577d28688035a8d9b46a7729",
+      "bytes": 7669
+    }
+  },
+  "questionCounts": {
+    "A": 160,
+    "B": 240,
+    "C": 220,
+    "D": 180
+  },
+  "coreTotal": 800
+}
