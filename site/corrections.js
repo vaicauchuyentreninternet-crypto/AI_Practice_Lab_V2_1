@@ -23,7 +23,7 @@ function correction(row, q, index, cue) {
     (written(q) ? '' : '<details><summary>Đối chiếu các lựa chọn</summary>' + (Array.isArray(row.order)&&row.order.length===q.options.length?row.order:q.options.map((_,i)=>i)).map((i,position) =>
       '<p><b>' + String.fromCharCode(65+position)+'. '+esc(q.options[i]) + '</b> — ' + esc(q.reasons[i]) + '</p>').join('') + '</details>') +
     (cue ? '<aside class="note"><b>Cách làm lần sau</b><p>' + esc(cue.cue) + '</p>' + button('bank/' + cue.followup, 'Xem câu tương tự · ' + cue.followup) + '</aside>' : '') +
-    studyGuide(q) + (!q.teaching ? '<p class="small">Bài cũ giữ nội dung lúc làm. Bạn có thể mở bản giải thích tiếng Việt hiện tại để học lại.</p>' : '') + '<p class="actions">' + (!q.teaching ? button('bank/' + q.id, 'Xem lời giải tiếng Việt mới') : '') + practice + (q.source ? '<a href="' + esc(q.source) + '" target="_blank" rel="noopener">Tài liệu tham khảo ↗</a>' : '') + '</p></details>';
+    studyGuide(q) + (!q.teaching ? '<p class="small">Bài cũ giữ nội dung lúc làm. Bạn có thể mở bản giải thích tiếng Việt hiện tại để học lại.</p>' : '') + '<p class="actions">' + (!q.teaching ? button('bank/' + q.id, 'Xem lời giải tiếng Việt mới') : '') + practice + (q.source ? '<a href="' + esc(q.source) + '" target="_blank" rel="noopener">Tài liệu tham khảo</a>' : '') + '</p></details>';
 }
 
 export function mountCorrections(rows, byId, revision) {

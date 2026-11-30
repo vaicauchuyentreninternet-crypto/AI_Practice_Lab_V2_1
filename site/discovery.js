@@ -7,7 +7,7 @@ const projects=[
 ];
 const article=['PyTorch 2.5','Bài đọc lưu trữ · 17/10/2024','https://pytorch.org/blog/pytorch2-5/'];
 function link([name,detail,url]){
- return '<a class="row" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><div><strong>'+esc(name)+'</strong><small>'+esc(detail)+'</small></div><span aria-hidden="true">↗</span></a>';
+ return '<a class="row" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><div><strong>'+esc(name)+'</strong><small>'+esc(detail)+'</small></div><span class="chevron" aria-hidden="true"></span></a>';
 }
 export function releaseCard(repo,data){
  if(!data||!data.tag_name||data.draft||data.prerelease||!Number.isFinite(Date.parse(data.published_at)))return null;

@@ -32,7 +32,7 @@ export async function careerPage(){
     const current=level.id==='intern';
     const targets=level.targets;
     return `<article class="card career-level ${available?'is-available':'is-planned'}">
-      <div class="section-head"><span class="eyebrow">LEVEL ${String(index+1).padStart(2,'0')} · ${esc(level.group)}</span><span class="chip">${available?'Có học liệu':'Đang xây dựng'}</span></div>
+      <div class="section-head"><span class="eyebrow">CẤP ${String(index+1).padStart(2,'0')} · ${esc(level.group)}</span><span class="chip">${available?'Có học liệu':'Đang xây dựng'}</span></div>
       <h2>${esc(level.title)}</h2><p>${esc(level.summary)}</p>
       <p class="small muted">Mục tiêu quy mô: ${esc(targetLine(targets))}</p>
       <details><summary>Năng lực cần đạt</summary><ul>${level.competencies.map(item=>`<li>${esc(item)}</li>`).join('')}</ul></details>
@@ -49,7 +49,7 @@ export async function careerPage(){
       <div class="stat"><b>${number(labs.length)}</b>Bài thực hành hiện có</div>
     </section>
     <section class="section">
-      <div class="section-head"><h2>Hành trình phát triển</h2><span class="eyebrow">FOUNDATION → ARCHITECTURE</span></div>
+      <div class="section-head"><h2>Hành trình phát triển</h2></div>
       <div class="grid career-grid">${levelCards}</div>
     </section>
     <section class="section panel stack">
