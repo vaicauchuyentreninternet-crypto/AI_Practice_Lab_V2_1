@@ -28,7 +28,7 @@ main{max-width:1280px}
 .home-intro{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);align-items:center;gap:clamp(20px,5vw,70px);padding-block:clamp(14px,2vw,28px) clamp(22px,4vw,44px);border-bottom:1px solid var(--line)}
 .intro-copy{min-width:0}
 .intro-copy>p:not(.eyebrow),.home-start>p:not(.eyebrow){color:var(--muted);max-width:47ch}
-.intro-copy h1{font-size:clamp(40px,6vw,78px);max-inline-size:13ch}
+.intro-copy h1{font-size:clamp(40px,6vw,78px);max-inline-size:17ch;text-wrap:balance}
 .home-start{border-top:3px solid var(--wine);padding:clamp(15px,3vw,32px);background:var(--panel)}
 .home-start h2{margin-block:7px 9px;font-size:clamp(22px,2.4vw,31px)}
 .home-start ol{padding-inline-start:1.3rem;margin-block:12px 14px;color:var(--muted)}
