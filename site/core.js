@@ -6,7 +6,7 @@ export const names={A:'Toán học & định lượng',B:'Lập trình & dữ li
 export const links={home:'Tổng quan',exam:'Luyện thi',bank:'Ngân hàng câu hỏi',learn:'Lộ trình học',lab:'Phòng lập trình',dataset:'Phòng dữ liệu',review:'Ôn tập hôm nay',analytics:'Phân tích kết quả',plan:'Kế hoạch học',settings:'Cài đặt'};
 export const el=id=>document.getElementById(id);
 export const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export const ink=v=>esc(v);
+export const ink=v=>'<span data-ink>'+esc(v).split(' ').map(w=>'<span class="ink-word">'+w+'</span>').join(' ')+'</span>';
 export const title=(a,b,c='')=>'<div class="eyebrow">'+esc(a)+'</div><h1>'+ink(b)+'</h1>'+(c?'<p class="lead">'+esc(c)+'</p>':'');
 export const row=(href,a,b,meta='')=>'<a class="row" href="#'+esc(href)+'"><div><strong>'+esc(a)+'</strong><small>'+esc(b)+'</small></div>'+(meta?'<span class="row-meta">'+esc(meta)+'</span>':'<span class="chevron" aria-hidden="true"></span>')+'</a>';
 export const button=(href,label,primary=false)=>'<a class="btn '+(primary?'primary':'')+'" href="#'+esc(href)+'">'+esc(label)+'</a>';
