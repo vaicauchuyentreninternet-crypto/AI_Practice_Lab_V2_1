@@ -15,7 +15,7 @@ pub fn build_exam(
     objective_share: u8,
     rubric_size: usize,
 ) -> Result<Exam, Error> {
-    if pack["schemaVersion"].as_u64()!=Some(1) || pack["packId"].as_str().map_or(true,str::is_empty) || pack["title"].as_str().map_or(true,str::is_empty) {
+    if pack["schemaVersion"].as_u64()!=Some(1) || pack["packId"].as_str().is_none_or(str::is_empty) || pack["title"].as_str().is_none_or(str::is_empty) {
         return Err(Error::Invalid);
     }
     let revision = pack["version"].as_str()
