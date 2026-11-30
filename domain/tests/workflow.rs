@@ -173,7 +173,7 @@ fn reviewed_hypotheses_are_deduplicated(){
 
 #[test]
 fn review_schedule_rejects_overflowing_timestamp_and_streak(){
-    use knowledge::review_due;
+    use practice_domain::knowledge::review_due;
     assert_eq!(review_due(0,true,u64::MAX),Err(Error::Invalid));
     assert_eq!(review_due(u64::MAX,true,1_800_000_000),Err(Error::Invalid));
 }
