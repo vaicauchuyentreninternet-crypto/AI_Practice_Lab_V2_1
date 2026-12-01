@@ -1,3 +1,13 @@
+# CURRENT CHECKPOINT — CI Rust pilot diagnostics + Node 24 actions · 01/12/2026
+
+- Sửa `.github/workflows/rust-pilot.yml`: đổi `actions/checkout` sang v7; tách khối kiểm thử Docker/Rust/PostgreSQL/trình duyệt thành từng bước có tên; sinh mật khẩu dùng một lần bằng `openssl rand`, đưa qua `GITHUB_ENV` và che log; thêm thu thập `docker compose ps/logs` khi thất bại. Giữ nguyên các lệnh kiểm thử và thứ tự nghiệp vụ, không đổi logic chấm điểm hoặc dữ liệu.
+- Sửa `.github/workflows/pages.yml`: cập nhật checkout/setup-node/setup-python và Pages artifact/deploy actions sang các phiên bản Node.js 24 hiện hành; bổ sung quyền `actions: read` cho bước deploy Pages.
+- Lưu ý về bằng chứng: ảnh GitHub chỉ ghi tên của khối `run` theo dòng lệnh đầu tiên, không cho biết lệnh con nào trong khối đã exit 1. Không kết luận `openssl` là nguyên nhân. Các bước tách riêng sẽ xác định chính xác điểm lỗi ở lần chạy CI kế tiếp.
+- Kiểm tra trong môi trường chỉnh sửa: YAML của hai workflow parse được; toàn bộ shell block trong workflow và `tools/local-start.sh` qua `bash -n`/`sh -n`; bước sinh credential tạo hai chuỗi hex 256-bit khác nhau và không in giá trị. `npm run test:all` **105/105 PASS**; `tests/content.py` 800 câu/100 labs/200 reference cases; `bank_quality.py` 800 records; `knowledge.py` 216 code outputs/144 numerical keys/18 lesson snippets; project checks **7/7 PASS**; Career policy **6 fixture PASS**; release **11/11 PASS**. Converter, contract fixtures và history fingerprints chạy lại, không làm thay đổi dữ liệu.
+- Browser checkpoint đã thử chạy với Chromium thật nhưng môi trường chặn localhost (`ERR_BLOCKED_BY_ADMINISTRATOR`); Browser E2E **NOT VERIFIED**. Môi trường không có `cargo`, `rustc`, `docker` hoặc `psql`, nên Rust build, Compose, PostgreSQL, `rust-smoke.py` và `library_browser.py` **NOT VERIFIED**. Cần chạy workflow trên GitHub để xác nhận runtime sau chỉnh sửa.
+
+---
+
 # CURRENT CHECKPOINT — Guided learning demo · 30/11/2026
 
 - Luồng học mới `#guided`: 5 chặng, 10 câu, 4 phương án với phản hồi riêng và thử đổi ngưỡng ngay trong bài. Tách đúng ngay lần đầu với đúng sau khi sửa. Có HTML độc lập dùng cùng nội dung và trình chấm.
