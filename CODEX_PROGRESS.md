@@ -1,3 +1,13 @@
+# CURRENT CHECKPOINT — AI20K Practice Test companion · 01/12/2026
+
+- Trong Luyện thi AI → Bài kiểm tra luyện tập: mở AI20K gốc ở tab mới, xem lộ trình ôn đến 14/02/2027 (mốc giả định) và 12 câu do Lab tự soạn (8 nền, 4 nâng cao) có lời giải mở theo yêu cầu. Không nhúng trang, không sao chép đề, không thu tên hoặc đồng bộ điểm từ AI20K. Ngân hàng, chấm điểm và lịch sử của Lab giữ nguyên.
+- Đối chiếu trang gốc và repo công khai https://github.com/hieubui2409/ai20k-exam-prep tại commit 85b785b43800d32e0b04e257ea95eef5e330142b. Phân tích dữ liệu tĩnh: 18 đề, 720 bản ghi, 100 điểm mỗi đề, không trùng ID hoặc nguyên văn câu hỏi sau chuẩn hóa khoảng trắng; 579 trắc nghiệm, 67 điền số, 29 đọc kết quả, 31 tự luận và 14 viết mã. 720/720 có lời giải ngắn và chi tiết; các bài mở có tiêu chí chấm và đáp án mẫu. Kiểm chứng độc lập 30 đáp án mẫu (18 câu đầu và 12 câu số/kết quả mã), không phải rà 720 đáp án. Repo không có file giấy phép ở revision đã xem.
+- Lộ trình 6 ngày × 3 tiếng, thêm một ngày ôn nhẹ; dùng AI20K để đo nền và luyện giờ, tăng độ khó bằng bài nhiều bước và lấy 90/100 trên đề mới làm mốc luyện, không suy đoán cấu trúc đề thật. Chế độ Luyện kiến thức hiện phản hồi sớm; Luyện đề xem chữa sau khi nộp, đúng như hướng dẫn của nguồn.
+- Kiểm tra: npm run test:all, python tests/release.py, tests/ai20k_source_browser.py (Chromium 360/390/1440; đích ngoài được giả lập để CI không phụ thuộc mạng), và dấu vân tay dữ liệu lịch sử. Không thay đổi hay xác nhận runtime Rust trong phạm vi này.
+- Bước tiếp theo cho việc học: làm một đề tổng hợp chưa xem và ghi điểm A–D cùng ba câu mất nhiều thời gian nhất để cá nhân hóa tuần tiếp theo.
+
+---
+
 # CURRENT CHECKPOINT — Guided learning demo · 30/11/2026
 
 - Luồng học mới `#guided`: 5 chặng, 10 câu, 4 phương án với phản hồi riêng và thử đổi ngưỡng ngay trong bài. Tách đúng ngay lần đầu với đúng sau khi sửa. Có HTML độc lập dùng cùng nội dung và trình chấm.

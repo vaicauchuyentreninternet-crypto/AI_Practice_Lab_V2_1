@@ -38,6 +38,7 @@ jobs:
       - run: python tests/corrections_browser.py
       - run: python tests/teaching_browser.py
       - run: python tests/guided_browser.py
+      - run: python tests/ai20k_source_browser.py
       - run: python tests/visual_shell_browser.py
       - uses: actions/upload-pages-artifact@v3
         with:
