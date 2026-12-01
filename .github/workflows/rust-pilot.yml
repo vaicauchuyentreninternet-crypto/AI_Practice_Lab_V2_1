@@ -5,28 +5,89 @@ permissions:
 jobs:
   pilot:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - run: cargo test --manifest-path domain/Cargo.toml --offline
-      - run: cargo run --bin career-check
-      - run: cargo clippy --all-targets -- -D warnings
-      - run: cargo test
-      - run: node tools/convert.mjs && git diff --exit-code -- content/official
-      - run: node tools/history-fingerprints.mjs | diff fixtures/history-sha256.json -
-      - run: node tools/contract-fixtures.mjs && git diff --exit-code -- fixtures/personal-contract-cases.json
-      - run: node --test tests/*.test.mjs
-      - run: sudo systemctl start postgresql && sh tests/migrations-ci.sh
-      - run: pip install playwright && python -m playwright install --with-deps chromium
-      - run: python3 tests/local_checkpoint_browser.py
-      - run: |
-          export LOCAL_DB_PASSWORD=$(openssl rand -hex 20)
-          export LOCAL_READER_PASSWORD=$(openssl rand -hex 20)
-          sh tools/local-start.sh
-          curl --retry 10 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:3100/readyz
+      - uses: actions/checkout@v7
+
+      - name: Test domain crate offline
+        run: cargo test --manifest-path domain/Cargo.toml --offline
+
+      - name: Check career policy
+        run: cargo run --bin career-check
+
+      - name: Run Rust clippy
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Run Rust workspace tests
+        run: cargo test
+
+      - name: Verify official content projection
+        run: node tools/convert.mjs && git diff --exit-code -- content/official
+
+      - name: Verify history fingerprints
+        run: node tools/history-fingerprints.mjs | diff fixtures/history-sha256.json -
+
+      - name: Verify contract fixtures are reproducible
+        run: node tools/contract-fixtures.mjs && git diff --exit-code -- fixtures/personal-contract-cases.json
+
+      - name: Run JavaScript tests
+        run: node --test tests/*.test.mjs
+
+      - name: Verify PostgreSQL migrations
+        run: sudo systemctl start postgresql && sh tests/migrations-ci.sh
+
+      - name: Install Playwright and Chromium
+        run: pip install playwright && python -m playwright install --with-deps chromium
+
+      - name: Verify local browser checkpoint
+        run: python3 tests/local_checkpoint_browser.py
+
+      - name: Generate disposable local database credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          db_password="$(openssl rand -hex 32)"
+          reader_password="$(openssl rand -hex 32)"
+          printf 'LOCAL_DB_PASSWORD=%s\n' "$db_password" >> "$GITHUB_ENV"
+          printf 'LOCAL_READER_PASSWORD=%s\n' "$reader_password" >> "$GITHUB_ENV"
+          echo "::add-mask::$db_password"
+          echo "::add-mask::$reader_password"
+
+      - name: Start local PostgreSQL and Rust API
+        run: sh tools/local-start.sh
+        timeout-minutes: 15
+
+      - name: Verify seeded Rust API and catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --retry 10 --retry-all-errors --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:3100/readyz
           python3 tests/rust-smoke.py
-          sh tools/local-start.sh
+
+      - name: Verify local startup is idempotent
+        run: sh tools/local-start.sh
+        timeout-minutes: 15
+
+      - name: Restart PostgreSQL and wait until healthy
+        shell: bash
+        run: |
+          set -euo pipefail
           docker compose restart db
           docker compose up -d --wait db
-          curl --retry 10 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:3100/readyz
+
+      - name: Verify Rust API after PostgreSQL restart
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --retry 10 --retry-all-errors --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:3100/readyz
           python3 tests/rust-smoke.py
-          python3 tests/library_browser.py
+
+      - name: Verify Personal Lab browser against Rust API
+        run: python3 tests/library_browser.py
+
+      - name: Collect local pilot diagnostics on failure
+        if: failure()
+        shell: bash
+        run: |
+          docker compose ps -a || true
+          docker compose logs --no-color --tail=120 db api || true
