@@ -45,10 +45,12 @@ function center(pilot, progress) {
     external(plan.baseline.url, 'ĐGNL-01 của AI20K') + ' là mốc 100% nội bộ từ đề mentor soạn (54 trắc nghiệm, 4 tự luận, 2 viết mã).</p>' +
     Object.entries(plan.matrix).map(([module, topics]) => '<details><summary>' + module + ' · ' + esc(names[module]) +
       '</summary><ul>' + topics.map(topic => '<li>' + esc(topic) + '</li>').join('') + '</ul></details>').join('') + '</section>' +
-    '<section class="section stack"><h2>Kế hoạch đề đầy đủ</h2><p>Mỗi đề tổng hợp ' + summary.minutes +
+    '<section class="section stack"><h2>Bốn đề chuyên đề · 120 câu</h2><p>Mỗi đề 30 câu, 45 phút, thang luyện 90/10.</p><p>' +
+    button('vinuni-topics', 'Làm chuyên đề VinUni', true) + '</p></section>' +
+    '<section class="section stack"><h2>Kế hoạch đề tổng hợp</h2><p>Mỗi đề tổng hợp ' + summary.minutes +
     ' phút, phân bố ' + Object.entries(summary.modules).map(([module, n]) => module + ' ' + n).join(' · ') +
     '. Thiết kế nội bộ gồm ' + summary.objective + ' trắc nghiệm và ' + summary.essay + ' tự luận. Các đề dưới đây đang chờ biên soạn.</p>' +
-    '<ul>' + plan.planned.map(paper => '<li>' + esc(paper.title) + ' · ' + paper.questions + ' câu · mục tiêu ' + paper.index +
+    '<ul>' + plan.planned.filter(paper => paper.title.startsWith('Advanced ')).map(paper => '<li>' + esc(paper.title) + ' · ' + paper.questions + ' câu · mục tiêu ' + paper.index +
       '%</li>').join('') + '</ul></section>';
 }
 

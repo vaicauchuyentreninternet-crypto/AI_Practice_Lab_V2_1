@@ -1,3 +1,11 @@
+# Chất lượng bốn chuyên đề VinUni · 02/12/2026
+
+- Có đủ 120 ID và đề bài khác nhau sau chuẩn hóa trong A–D, mỗi đề 30 câu. Bản này bổ sung 90 câu và tái sử dụng 30 câu pilot. Cả 116 câu trắc nghiệm đều có 4 lựa chọn và giải thích từng lựa chọn. Bốn bài tự luận có rubric và bài mẫu.
+- Node 121/121 khi nạp snapshot nguồn AI20K, release 11/11. Mười đáp án định lượng được tính đối chiếu độc lập trong test mới. Browser kiểm tra mở bốn đề, làm đề có đủ 30 vị trí, nộp và mở lại. Hai phần trắc nghiệm và tự luận có đúng mức 90/10 trên cả bốn đề.
+- Chưa có dữ liệu người học để hiệu chuẩn độ khó hoặc xác nhận độc lập từng lời giải mới. Thang điểm nguồn AI20K và lộ trình 70 ngày vẫn giữ nguyên.
+
+---
+
 # Chất lượng lộ trình AI20K 95–100 · 02/12/2026
 
 - Kiểm tra đúng 70 ngày từ 02/12/2026 đến hết 09/02/2027 và mỗi đề E01–E06/T01–T12 được xếp đúng một lần. Thời gian từng ngày bằng tổng các phần đã liệt kê.

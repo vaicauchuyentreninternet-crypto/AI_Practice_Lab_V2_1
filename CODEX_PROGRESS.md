@@ -1,3 +1,11 @@
+# CURRENT CHECKPOINT — 120 câu chuyên đề VinUni và lộ trình AI20K · 02/12/2026
+
+- Hoàn thiện bốn đề A–D ở `#vinuni-topics`: 30 câu/đề, 45 phút, 29 trắc nghiệm và 1 tự luận theo thang 90/10. Tổng 120 ID và đề bài khác nhau sau chuẩn hóa. Tái sử dụng nguyên 30 câu pilot, thêm 90 câu gồm VT-A01–A23, VT-B01–B21, VT-C01–C20, VT-D01–D25 và VT-D-E01.
+- Dùng chung luồng bấm giờ, đảo đáp án, nộp và sửa bài. Lịch sử bốn chuyên đề lưu riêng với AI20K và pilot. Giữ nguyên ngân hàng 800 câu, các bản revision và dấu vân tay lịch sử. Bảy đề tổng hợp VinUni ngoài pilot vẫn đang chờ biên soạn.
+- Node 121/121 với snapshot AI20K, release 11/11, Chromium qua bốn đề chuyên đề, nộp và mở lại kết quả. Xác nhận lộ trình 70 ngày, bộ đề AI20K từ nguồn thật, và luồng pilot cũ.
+
+---
+
 # CURRENT CHECKPOINT — Lộ trình AI20K 95–100 hằng ngày · 02/12/2026
 
 - Mở `#ai20k/plan` từ Luyện thi → Bài kiểm tra luyện tập hoặc danh mục AI20K. Lịch 70 ngày từ 02/12/2026 đến hết 09/02/2027 có 6 đề tổng hợp, 12 đề chuyên đề, 52 buổi luyện/ôn và thời lượng chi tiết cho từng việc. Tổng dự kiến 7.105 phút. Đề tổng hợp 145 phút gồm chữa; chuyên đề 105 phút gồm chữa; buổi còn lại 40–110 phút.
