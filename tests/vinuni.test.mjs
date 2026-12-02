@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {blank, validateImport} from '../site/core.js';
-import {blankVinuni, validatePilot, validVinuni} from '../site/vinuni-contract.js';
+import {blankVinuni, restoreVinuniDraft, validatePilot, validVinuni} from '../site/vinuni-contract.js';
 import {finishPilot, focusedReview, pilotGaps, pilotScore, startPilot} from '../site/vinuni-engine.js';
 
 const read = name => JSON.parse(readFileSync(new URL('../site/data/' + name + '.json', import.meta.url), 'utf8'));
@@ -12,6 +12,18 @@ const pilot = validatePilot(pack, plan);
 const now = Date.UTC(2027, 1, 1);
 const begin = (id = 'test-id') => startPilot(pilot, now, id, () => 0);
 const normalize = prompt => prompt.normalize('NFC').toLocaleLowerCase('vi').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+test('reload restores the latest tab draft without reviving another or a submitted attempt', () => {
+  const saved = {active: begin(), history: []};
+  const draft = structuredClone(saved.active);
+  const q = pack.questions[0];
+  draft.answers[q.id] = q.correctOptionIds[0];
+  assert.equal(restoreVinuniDraft(saved, draft).active.answers[q.id], q.correctOptionIds[0]);
+  assert.strictEqual(restoreVinuniDraft(saved, {...draft, id: 'other'}), saved);
+  const submitted = finishPilot(saved, now + 60_000);
+  assert.strictEqual(restoreVinuniDraft(submitted, draft), submitted);
+  assert.strictEqual(restoreVinuniDraft(saved, {...draft, deadline: draft.deadline + 1}), saved);
+});
 
 test('pilot follows the separate versioned blueprint and keeps the 800-item bank out of the pack', () => {
   const core = [...'ABCD'].flatMap(read);

@@ -3,6 +3,7 @@
 - Hoàn thiện bốn đề A–D ở `#vinuni-topics`: 30 câu/đề, 45 phút, 29 trắc nghiệm và 1 tự luận theo thang 90/10. Tổng 120 ID và đề bài khác nhau sau chuẩn hóa. Tái sử dụng nguyên 30 câu pilot, thêm 90 câu gồm VT-A01–A23, VT-B01–B21, VT-C01–C20, VT-D01–D25 và VT-D-E01.
 - Dùng chung luồng bấm giờ, đảo đáp án, nộp và sửa bài. Lịch sử bốn chuyên đề lưu riêng với AI20K và pilot. Giữ nguyên ngân hàng 800 câu, các bản revision và dấu vân tay lịch sử. Bảy đề tổng hợp VinUni ngoài pilot vẫn đang chờ biên soạn.
 - Node 121/121 với snapshot AI20K, release 11/11, Chromium qua bốn đề chuyên đề, nộp và mở lại kết quả. Xác nhận lộ trình 70 ngày, bộ đề AI20K từ nguồn thật, và luồng pilot cũ.
+- Khi phát hành Pages, runner phát hiện một lần tải lại ngay sau khi chọn đáp án pilot làm mất lựa chọn chưa kịp ghi IndexedDB. Đã bổ sung nhật ký bản nháp theo tab và kiểm thử giả lập ghi trễ. Node 122/122, release 11/11, Chromium 390/1440 px qua hồi quy.
 
 ---
 

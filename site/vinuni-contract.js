@@ -15,6 +15,13 @@ const optionId = (key, value) => typeof value === 'string' && ['a', 'b', 'c', 'd
 
 export const blankVinuni = () => ({...empty, history: []});
 
+export function restoreVinuniDraft(profile, draft) {
+  const saved = profile?.active;
+  if (!saved || !validWork(draft) || draft.id !== saved.id ||
+      draft.start !== saved.start || draft.deadline !== saved.deadline) return profile;
+  return {...profile, active: draft};
+}
+
 function validWork(value) {
   if (!object(value) || value.paperId !== paperId || typeof value.id !== 'string' ||
       !/^[a-z\d-]{1,70}$/.test(value.id) || !time(value.start) || !time(value.deadline) ||

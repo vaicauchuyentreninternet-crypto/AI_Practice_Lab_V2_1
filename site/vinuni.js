@@ -66,14 +66,13 @@ function begin(pilot, progress) {
   };
 }
 
-function submit(progress) {
-  if (!progress.active) return;
+async function submit(progress) {
+  if (!progress.active || state.vinuniV1 !== progress) return;
   const id = progress.active.id;
   stopVinuni();
   state.vinuniV1 = finishPilot(progress, Date.now());
-  const saving = save();
+  await save();
   location.replace('#vinuni/result/' + id);
-  return saving;
 }
 
 function exam(pilot, progress) {

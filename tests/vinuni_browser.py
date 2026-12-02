@@ -42,6 +42,18 @@ try:
             options = page.locator('[data-vinuni-option]')
             expect(options).to_have_count(4)
             order = options.evaluate_all('options => options.map(o => o.dataset.vinuniOption)')
+            if width == 390:
+                # Simulate refreshing before IndexedDB makes the selection durable.
+                page.evaluate("""() => {
+                  const put = IDBObjectStore.prototype.put;
+                  IDBObjectStore.prototype.put = function (value, ...keys) {
+                    if (Object.keys(value.vinuniV1?.active?.answers ?? {}).length) {
+                      IDBObjectStore.prototype.put = put;
+                      return this.get(keys[0]);
+                    }
+                    return put.call(this, value, ...keys);
+                  };
+                }""")
             options.first.click()
             expect(page.locator('#vinuni-count')).to_have_text('1/30 câu đã trả lời')
             expect(page.get_by_text('Đáp án đúng', exact=True)).to_have_count(0)
