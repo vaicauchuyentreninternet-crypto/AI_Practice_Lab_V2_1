@@ -1,0 +1,2288 @@
+{
+  "schemaVersion": 1,
+  "packId": "vinuni-advanced-pilot",
+  "version": "1.0.0",
+  "title": "VinUni Advanced · Pilot 140%",
+  "language": "vi",
+  "careerLevel": "engineer-core",
+  "questions": [
+    {
+      "id": "VAP-A01",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Hai đặc trưng đã được trừ trung bình. Ma trận hiệp phương sai là [[5, 2], [2, 2]]. Giữ một thành phần PCA. Tỷ lệ phương sai được giữ là bao nhiêu?",
+      "options": [
+        {
+          "optionId": "VAP-A01-b",
+          "text": "6/7",
+          "explanation": "Đa thức đặc trưng có tổng nghiệm 7, tích 6. Hai trị riêng là 6 và 1, nên giữ 6/7."
+        },
+        {
+          "optionId": "VAP-A01-c",
+          "text": "1/7",
+          "explanation": "1/7 là phần còn lại nếu bỏ thành phần thứ hai.",
+          "misconceptionIds": [
+            "VAP-A01-c-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-A01-d",
+          "text": "1/2",
+          "explanation": "Hai chiều không đồng nghĩa hai hướng có cùng phương sai.",
+          "misconceptionIds": [
+            "VAP-A01-d-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-A01-a",
+          "text": "5/7",
+          "explanation": "5/7 dùng phần tử đường chéo và bỏ qua hiệp phương sai 2.",
+          "misconceptionIds": [
+            "VAP-A01-a-reason"
+          ]
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-A01-b"
+      ],
+      "conceptIds": [
+        "vinuni-pca"
+      ],
+      "teaching": {
+        "prerequisite": "Biết phương sai đo độ phân tán, còn hiệp phương sai cho biết hai đặc trưng cùng thay đổi theo hướng nào.",
+        "concept": "PCA tìm hướng có phương sai dữ liệu lớn nhất. Trị riêng của ma trận hiệp phương sai là phương sai theo hướng chính tương ứng.",
+        "steps": [
+          "Tính trace 7 và định thức 5·2−2²=6.",
+          "Tách λ²−7λ+6=(λ−1)(λ−6), rồi chia trị riêng lớn nhất cho trace."
+        ],
+        "terms": [
+          {
+            "term": "PCA · phân tích thành phần chính",
+            "definition": "PCA tìm hướng có phương sai dữ liệu lớn nhất. Trị riêng của ma trận hiệp phương sai là phương sai theo hướng chính tương ứng."
+          }
+        ],
+        "workedExample": "Với diag(9,1), thành phần đầu giữ 9/(9+1)=90%.",
+        "commonMistake": "Đọc các phần tử đường chéo như trị riêng dù ma trận có phần tử ngoài đường chéo.",
+        "applications": [
+          {
+            "example": "Nén dữ liệu cảm biến",
+            "condition": "Chọn số chiều bằng phương sai giải thích sau khi xem thang đo các cảm biến.",
+            "limitation": "PCA tuyến tính có thể bỏ tín hiệu hiếm dù tín hiệu đó quan trọng."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-A02",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Cho f(x,y)=x²+4y²+2xy−4x. Bắt đầu từ (0,0), dùng Newton với bước đầy đủ. Điểm mới là gì?",
+      "options": [
+        {
+          "optionId": "VAP-A02-b",
+          "text": "(4, 0)",
+          "explanation": "(4,0) là bước trừ gradient với hệ số 1, chưa dùng Hessian.",
+          "misconceptionIds": [
+            "VAP-A02-b-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-A02-c",
+          "text": "(8/3, −2/3)",
+          "explanation": "Giải [[2,2],[2,8]]Δ=(−4,0) được Δ=(−8/3,2/3), rồi trừ Δ."
+        },
+        {
+          "optionId": "VAP-A02-d",
+          "text": "(−8/3, 2/3)",
+          "explanation": "Đây là Δ, chưa đổi dấu khi cập nhật.",
+          "misconceptionIds": [
+            "VAP-A02-d-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-A02-a",
+          "text": "(2, 0)",
+          "explanation": "(2,0) xử lý độ cong riêng từng chiều nhưng bỏ phần 2xy.",
+          "misconceptionIds": [
+            "VAP-A02-a-reason"
+          ]
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-A02-c"
+      ],
+      "conceptIds": [
+        "vinuni-hessian"
+      ],
+      "teaching": {
+        "prerequisite": "Biết lấy đạo hàm riêng theo từng biến và giải một hệ hai phương trình tuyến tính.",
+        "concept": "Hessian thể hiện độ cong của hàm tại một điểm. Bước Newton giải HΔ=g rồi lấy tham số mới bằng tham số cũ trừ Δ.",
+        "steps": [
+          "Tại gốc g=(−4,0), H=[[2,2],[2,8]].",
+          "Từ 2Δx+8Δy=0 suy ra Δx=−4Δy; thế vào hàng đầu được −6Δy=−4."
+        ],
+        "terms": [
+          {
+            "term": "Hessian · ma trận đạo hàm bậc hai",
+            "definition": "Hessian thể hiện độ cong của hàm tại một điểm. Bước Newton giải HΔ=g rồi lấy tham số mới bằng tham số cũ trừ Δ."
+          }
+        ],
+        "workedExample": "Với f(t)=3t²−12t, bước đầu từ 0 là 0−(−12)/6=2.",
+        "commonMistake": "Nhân hoặc trừ trực tiếp gradient mà không giải hệ theo Hessian.",
+        "applications": [
+          {
+            "example": "Tối ưu tham số trong mô hình ít chiều",
+            "condition": "Có thể tính và giải hệ Hessian với chi phí phù hợp.",
+            "limitation": "Ở bài toán lớn, Hessian đầy đủ thường tốn bộ nhớ và có thể không xác định dương."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-A03",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Trong 10.000 giao dịch, xác suất gian lận là 2%. Một bộ lọc bắt đúng 90% gian lận và báo nhầm 5% giao dịch hợp lệ. Trong các giao dịch bị cảnh báo, tỷ lệ gian lận thật là bao nhiêu?",
+      "options": [
+        {
+          "optionId": "VAP-A03-c",
+          "text": "18/50",
+          "explanation": "Mẫu số 500 lấy 5% của cả 10.000, rồi bỏ qua các cảnh báo đúng. Phải cộng 490 và 180.",
+          "misconceptionIds": [
+            "VAP-A03-c-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-A03-d",
+          "text": "18/100",
+          "explanation": "18/100 không dùng nhóm giao dịch được cảnh báo làm mẫu số.",
+          "misconceptionIds": [
+            "VAP-A03-d-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-A03-a",
+          "text": "18/67",
+          "explanation": "Có 180 cảnh báo thật và 490 cảnh báo nhầm, nên tỷ lệ là 180/670."
+        },
+        {
+          "optionId": "VAP-A03-b",
+          "text": "9/10",
+          "explanation": "9/10 dùng số gian lận làm mẫu số, đó là recall.",
+          "misconceptionIds": [
+            "VAP-A03-b-reason"
+          ]
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-A03-a"
+      ],
+      "conceptIds": [
+        "vinuni-bayes"
+      ],
+      "teaching": {
+        "prerequisite": "Phân biệt xác suất có cảnh báo khi gian lận với xác suất gian lận sau khi thấy cảnh báo.",
+        "concept": "Hậu nghiệm là xác suất của giả thuyết sau khi quan sát bằng chứng. Chia số ca dương tính thật cho tổng các ca được báo dương.",
+        "steps": [
+          "Có 200 gian lận, báo đúng 180.",
+          "Có 9.800 giao dịch hợp lệ, báo nhầm 490; chia 180 cho 670."
+        ],
+        "terms": [
+          {
+            "term": "Bayes · xác suất hậu nghiệm",
+            "definition": "Hậu nghiệm là xác suất của giả thuyết sau khi quan sát bằng chứng. Chia số ca dương tính thật cho tổng các ca được báo dương."
+          }
+        ],
+        "workedExample": "Ở 1.000 bệnh nhân có 100 ca thật, 80 báo đúng và 90 báo nhầm thì tỷ lệ thật trong báo động là 80/170.",
+        "commonMistake": "Đảo P(cảnh báo | gian lận) thành P(gian lận | cảnh báo).",
+        "applications": [
+          {
+            "example": "Ước lượng tải đội rà soát gian lận",
+            "condition": "Tỷ lệ nền và lỗi hệ thống phải đo trên cùng quần thể.",
+            "limitation": "Nếu tỷ lệ nền đổi, giá trị dự đoán dương có thể đổi dù recall giữ nguyên."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-A04",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Một thử nghiệm xác định trước 4 chỉ số, dùng Bonferroni với mức lỗi cả nhóm 5%. P-value lần lượt là 0,009; 0,012; 0,019; 0,049. Chỉ số nào đạt ngưỡng?",
+      "options": [
+        {
+          "optionId": "VAP-A04-a",
+          "text": "Chỉ chỉ số thứ nhất",
+          "explanation": "Chỉ số thứ hai cũng không vượt 0,0125.",
+          "misconceptionIds": [
+            "VAP-A04-a-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-A04-b",
+          "text": "Ba chỉ số đầu",
+          "explanation": "Chỉ số thứ ba 0,019 vượt ngưỡng chia bốn.",
+          "misconceptionIds": [
+            "VAP-A04-b-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-A04-c",
+          "text": "Cả bốn chỉ số",
+          "explanation": "Dùng 0,05 cho từng chỉ số không thực hiện Bonferroni.",
+          "misconceptionIds": [
+            "VAP-A04-c-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-A04-d",
+          "text": "Hai chỉ số đầu",
+          "explanation": "Ngưỡng là 0,05/4=0,0125, nên 0,009 và 0,012 đạt."
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-A04-d"
+      ],
+      "conceptIds": [
+        "vinuni-multiple-testing"
+      ],
+      "teaching": {
+        "prerequisite": "Biết vai trò của p-value và ngưỡng α khi quyết định có bác bỏ giả thuyết không.",
+        "concept": "Bonferroni chia mức lỗi dương tính giả của cả nhóm cho số giả thuyết. Quy tắc chặn xác suất có ít nhất một kết luận dương tính giả.",
+        "steps": [
+          "Chia 0,05 cho 4 giả thuyết đã định trước.",
+          "So từng p-value gốc với 0,0125."
+        ],
+        "terms": [
+          {
+            "term": "Bonferroni · điều chỉnh kiểm định nhiều lần",
+            "definition": "Bonferroni chia mức lỗi dương tính giả của cả nhóm cho số giả thuyết. Quy tắc chặn xác suất có ít nhất một kết luận dương tính giả."
+          }
+        ],
+        "workedExample": "Ba nhóm ở mức 3% cho ngưỡng 1% mỗi kiểm định.",
+        "commonMistake": "Chọn chỉ số sau khi xem p-value rồi giảm số lần kiểm định.",
+        "applications": [
+          {
+            "example": "Đánh giá nhiều chỉ số A/B",
+            "condition": "Xác định trước nhóm chỉ số và hướng kiểm định.",
+            "limitation": "Bảo thủ khi chỉ số tương quan; đạt ngưỡng cũng không chứng minh hiệu quả thực tế lớn."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-A05",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Xác suất một phiếu là gian lận đã được hiệu chỉnh thành p. Bỏ qua phiếu gian lận tốn 40 đơn vị, còn chặn nhầm phiếu hợp lệ tốn 10. Hành động đúng không tốn phí. Với ngưỡng tối thiểu nào nên chặn nếu bằng nhau thì chọn chặn?",
+      "options": [
+        {
+          "optionId": "VAP-A05-b",
+          "text": "p ≥ 0,20",
+          "explanation": "Chặn tốn 10(1−p), bỏ qua tốn 40p. Điều kiện 10≤50p cho p≥0,20."
+        },
+        {
+          "optionId": "VAP-A05-c",
+          "text": "p ≥ 0,50",
+          "explanation": "0,50 chỉ phù hợp ngưỡng này khi hai loại lỗi có cùng chi phí.",
+          "misconceptionIds": [
+            "VAP-A05-c-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-A05-d",
+          "text": "p ≥ 0,80",
+          "explanation": "0,80 đảo trọng số bằng cách đặt chi phí bỏ lọt lên tử số.",
+          "misconceptionIds": [
+            "VAP-A05-d-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-A05-a",
+          "text": "p ≥ 0,25",
+          "explanation": "0,25 là tỷ lệ 10/40; nó bỏ xác suất (1−p) của ca chặn nhầm.",
+          "misconceptionIds": [
+            "VAP-A05-a-reason"
+          ]
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-A05-b"
+      ],
+      "conceptIds": [
+        "vinuni-expected-cost"
+      ],
+      "teaching": {
+        "prerequisite": "Phân biệt xác suất của một kết quả với chi phí phải trả nếu kết quả đó xảy ra.",
+        "concept": "Chi phí kỳ vọng cộng chi phí của từng kết quả nhân xác suất của kết quả đó. Khi hai hành động có chi phí lỗi bất đối xứng, ngưỡng xác suất thường khác 50%.",
+        "steps": [
+          "Viết chi phí chặn và bỏ qua theo p.",
+          "Chọn hành động có chi phí kỳ vọng nhỏ hơn, rồi áp quy tắc khi bằng nhau."
+        ],
+        "terms": [
+          {
+            "term": "Expected cost · chi phí kỳ vọng",
+            "definition": "Chi phí kỳ vọng cộng chi phí của từng kết quả nhân xác suất của kết quả đó. Khi hai hành động có chi phí lỗi bất đối xứng, ngưỡng xác suất thường khác 50%."
+          }
+        ],
+        "workedExample": "Nếu cả hai lỗi cùng tốn 12, ngưỡng là 12/(12+12)=0,5.",
+        "commonMistake": "So xác suất với 0,5 một cách mặc định khi phí bỏ lọt cao hơn phí báo sai.",
+        "applications": [
+          {
+            "example": "Định tuyến phiếu sang người duyệt",
+            "condition": "Ước lượng chi phí theo bối cảnh và kiểm chứng xác suất hiệu chỉnh.",
+            "limitation": "Công thức không mô hình hóa giới hạn số phiếu có thể duyệt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-A06",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Một mẫu có x=2, mục tiêu y=5, mô hình dự đoán ŵ=v·ReLU(w·x+1). Dùng L=(ŵ−y)²/2. Tại w=1, v=2, gradient ∂L/∂w là bao nhiêu?",
+      "options": [
+        {
+          "optionId": "VAP-A06-c",
+          "text": "6",
+          "explanation": "6 là giá trị dự đoán, không phải đạo hàm.",
+          "misconceptionIds": [
+            "VAP-A06-c-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-A06-d",
+          "text": "4",
+          "explanation": "Sai số là 6−5=1. Trên nhánh ReLU dương, đạo hàm theo w là v·x=4, nên gradient bằng 4."
+        },
+        {
+          "optionId": "VAP-A06-a",
+          "text": "1",
+          "explanation": "1 là đạo hàm theo dự đoán, còn hai phép nhân phụ thuộc w.",
+          "misconceptionIds": [
+            "VAP-A06-a-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-A06-b",
+          "text": "2",
+          "explanation": "2 mới đi qua hệ số v, chưa đi qua x.",
+          "misconceptionIds": [
+            "VAP-A06-b-reason"
+          ]
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-A06-d"
+      ],
+      "conceptIds": [
+        "vinuni-backprop"
+      ],
+      "teaching": {
+        "prerequisite": "Biết đạo hàm của bình phương và nhận ra ReLU(z)=max(0,z).",
+        "concept": "Khi một tham số tác động đến đầu ra qua nhiều phép tính, đạo hàm theo tham số nhân các đạo hàm dọc đường tác động.",
+        "steps": [
+          "Tính w·x+1=3, ReLU=3, dự đoán=6.",
+          "Nhân (6−5) với v=2, đạo hàm ReLU=1 và x=2."
+        ],
+        "terms": [
+          {
+            "term": "Chain rule · quy tắc dây chuyền",
+            "definition": "Khi một tham số tác động đến đầu ra qua nhiều phép tính, đạo hàm theo tham số nhân các đạo hàm dọc đường tác động."
+          }
+        ],
+        "workedExample": "Nếu x=1, w=1, v=3, y=4 thì dự đoán 6, gradient w là (6−4)·3·1=6.",
+        "commonMistake": "Bỏ hệ số 1/2 trong loss hoặc quên đầu vào khi truyền gradient qua lớp.",
+        "applications": [
+          {
+            "example": "Kiểm tra lan truyền ngược bằng sai phân hữu hạn",
+            "condition": "Nhiễu tham số đủ nhỏ và chọn điểm cách góc gãy ReLU.",
+            "limitation": "Sai phân gần điểm không khả vi không đại diện cho gradient của một nhánh."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-B01",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Chạy đoạn Python. Dòng cuối in ra giá trị nào?",
+      "code": "g = (x*x for x in range(1, 5) if x > 1)\nprint((next(g, -1), list(g), list(g)))",
+      "optionComparison": "case_sensitive",
+      "options": [
+        {
+          "optionId": "VAP-B01-a",
+          "text": "(4, [1, 9, 16], [])",
+          "explanation": "Điều kiện lọc bỏ 1 trước khi bình phương.",
+          "misconceptionIds": [
+            "VAP-B01-a-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-B01-b",
+          "text": "(4, [9, 16], [9, 16])",
+          "explanation": "Lần tạo danh sách đầu đã đọc hết bộ sinh.",
+          "misconceptionIds": [
+            "VAP-B01-b-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-B01-c",
+          "text": "(4, [9, 16], [])",
+          "explanation": "next lấy 4, list đầu lấy 9 và 16, list sau rỗng."
+        },
+        {
+          "optionId": "VAP-B01-d",
+          "text": "(1, [4, 9, 16], [])",
+          "explanation": "Giá trị 1 không thỏa x > 1.",
+          "misconceptionIds": [
+            "VAP-B01-d-reason"
+          ]
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-B01-c"
+      ],
+      "conceptIds": [
+        "vinuni-generator"
+      ],
+      "teaching": {
+        "prerequisite": "Phân biệt iterable, iterator và danh sách có thể duyệt lại.",
+        "concept": "Bộ sinh ghi nhớ vị trí đang chạy. Mỗi lần lấy một phần tử, các lần đọc sau tiếp tục từ vị trí đó.",
+        "steps": [
+          "Lọc x thành 2, 3, 4 rồi bình phương theo lượt.",
+          "Mỗi lệnh đọc dùng lại đúng đối tượng g."
+        ],
+        "terms": [
+          {
+            "term": "Generator · bộ sinh",
+            "definition": "Bộ sinh ghi nhớ vị trí đang chạy. Mỗi lần lấy một phần tử, các lần đọc sau tiếp tục từ vị trí đó."
+          }
+        ],
+        "workedExample": "Sau next(iter([8,9])) trên một iterator i được lưu riêng, list(i) chỉ còn [9].",
+        "commonMistake": "Xem đối tượng đã duyệt như một danh sách tái sử dụng được.",
+        "applications": [
+          {
+            "example": "Đọc luồng batch",
+            "condition": "Tái tạo bộ sinh khi cần chạy lần hai hoặc lưu một tập nhỏ vào bộ nhớ.",
+            "limitation": "Việc chuyển cả luồng lớn thành list có thể hết bộ nhớ."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-B02",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Kết quả của chương trình Python này là gì?",
+      "code": "def make():\n    fs = []\n    for i in range(3):\n        fs.append(lambda v=i: (v, i))\n    return [f() for f in fs]\nprint(make())",
+      "optionComparison": "case_sensitive",
+      "options": [
+        {
+          "optionId": "VAP-B02-b",
+          "text": "[(0, 0), (1, 1), (2, 2)]",
+          "explanation": "i trong thân hàm không được sao chép vào giá trị mặc định.",
+          "misconceptionIds": [
+            "VAP-B02-b-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-B02-c",
+          "text": "[(2, 0), (2, 1), (2, 2)]",
+          "explanation": "Chỉ v được lưu sớm, không phải thành phần thứ hai i.",
+          "misconceptionIds": [
+            "VAP-B02-c-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-B02-d",
+          "text": "[(2, 2), (2, 2), (2, 2)]",
+          "explanation": "Giá trị mặc định của v không đổi khi vòng lặp chạy tiếp.",
+          "misconceptionIds": [
+            "VAP-B02-d-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-B02-a",
+          "text": "[(0, 2), (1, 2), (2, 2)]",
+          "explanation": "v lấy riêng giá trị i lúc tạo mỗi hàm; i trong thân hàm lấy giá trị cuối 2 lúc gọi."
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-B02-a"
+      ],
+      "conceptIds": [
+        "vinuni-closure"
+      ],
+      "teaching": {
+        "prerequisite": "Biết đối số mặc định trong Python được tính khi câu lệnh định nghĩa hàm chạy.",
+        "concept": "Hàm lồng có thể đọc biến trong phạm vi bao quanh. Giá trị mặc định được tính lúc tạo hàm, còn biến tự do được đọc khi gọi.",
+        "steps": [
+          "Ghi lại ba mặc định v=0,1,2.",
+          "Sau vòng lặp ô nhớ ngoài của i chứa 2; cả ba lời gọi đều đọc 2."
+        ],
+        "terms": [
+          {
+            "term": "Closure · hàm mang biến từ phạm vi ngoài",
+            "definition": "Hàm lồng có thể đọc biến trong phạm vi bao quanh. Giá trị mặc định được tính lúc tạo hàm, còn biến tự do được đọc khi gọi."
+          }
+        ],
+        "workedExample": "Một hàm có mặc định color='đỏ' vẫn dùng 'đỏ' nếu biến bên ngoài sau đó đổi thành 'xanh'.",
+        "commonMistake": "Tưởng biến tự do trong thân hàm luôn đóng băng tại lúc định nghĩa.",
+        "applications": [
+          {
+            "example": "Tạo callback theo cấu hình",
+            "condition": "Chụp tham số bằng mặc định hoặc một hàm tạo callback.",
+            "limitation": "Giá trị mặc định là đối tượng có thể sửa thì trạng thái vẫn có thể bị chia sẻ."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-B03",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Hai mảng x, y có shape (2,1,3) và (1,4,1). Kết quả của (x + y).sum(axis=1, keepdims=True) có shape nào?",
+      "options": [
+        {
+          "optionId": "VAP-B03-d",
+          "text": "(2, 1, 3)",
+          "explanation": "Phép cộng tạo (2,4,3); cộng theo chiều giữa và giữ trục cho (2,1,3)."
+        },
+        {
+          "optionId": "VAP-B03-a",
+          "text": "(2, 4, 3)",
+          "explanation": "Đây là shape sau phép cộng, trước khi sum.",
+          "misconceptionIds": [
+            "VAP-B03-a-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-B03-b",
+          "text": "(2, 3)",
+          "explanation": "Đây là kết quả nếu không giữ chiều đã cộng.",
+          "misconceptionIds": [
+            "VAP-B03-b-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-B03-c",
+          "text": "(1, 4, 3)",
+          "explanation": "axis=1 là chiều giữa, không phải chiều đầu.",
+          "misconceptionIds": [
+            "VAP-B03-c-reason"
+          ]
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-B03-d"
+      ],
+      "conceptIds": [
+        "vinuni-broadcast"
+      ],
+      "teaching": {
+        "prerequisite": "Đọc shape từ trái sang phải và biết Python đánh số trục bắt đầu từ 0.",
+        "concept": "NumPy so các chiều từ phải sang trái. Hai chiều tương thích khi bằng nhau hoặc một chiều bằng 1.",
+        "steps": [
+          "Căn phải rồi lấy kích thước lớn hơn ở mỗi cặp tương thích.",
+          "Trục 1 đang có độ dài 4, sau sum và keepdims thành 1."
+        ],
+        "terms": [
+          {
+            "term": "Broadcasting · mở rộng kích thước tự động",
+            "definition": "NumPy so các chiều từ phải sang trái. Hai chiều tương thích khi bằng nhau hoặc một chiều bằng 1."
+          }
+        ],
+        "workedExample": "Mảng (3,2) cộng mảng (2,) cho (3,2); sum(axis=0, keepdims=True) cho (1,2).",
+        "commonMistake": "Đếm trục từ phải thay vì dùng chỉ số từ trái khi gọi sum.",
+        "applications": [
+          {
+            "example": "Chuẩn hóa batch đặc trưng",
+            "condition": "Giữ chiều để kết quả giảm chiều tiếp tục broadcast đúng.",
+            "limitation": "Broadcasting hợp lệ về shape vẫn có thể sai ý nghĩa dữ liệu."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-B04",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Bảng s có (id, điểm): (1,90), (2,90), (3,80), (4,60). Dùng DENSE_RANK() OVER(ORDER BY score DESC), lọc hạng ≤2 ở truy vấn ngoài. Nhận các ID nào nếu sắp ID tăng?",
+      "options": [
+        {
+          "optionId": "VAP-B04-a",
+          "text": "1, 2",
+          "explanation": "Đây là kết quả của RANK khi điểm 80 nhảy xuống hạng 3.",
+          "misconceptionIds": [
+            "VAP-B04-a-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-B04-b",
+          "text": "1, 2, 3",
+          "explanation": "Các điểm 90,90,80,60 nhận hạng 1,1,2,3."
+        },
+        {
+          "optionId": "VAP-B04-c",
+          "text": "1, 3",
+          "explanation": "Hai dòng đồng hạng được giữ cả hai, không gộp thành một dòng.",
+          "misconceptionIds": [
+            "VAP-B04-c-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-B04-d",
+          "text": "1, 2, 3, 4",
+          "explanation": "Điểm 60 mang hạng 3, vượt điều kiện lọc.",
+          "misconceptionIds": [
+            "VAP-B04-d-reason"
+          ]
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-B04-b"
+      ],
+      "conceptIds": [
+        "vinuni-rank"
+      ],
+      "teaching": {
+        "prerequisite": "Phân biệt sắp thứ tự kết quả với tính thứ hạng theo giá trị.",
+        "concept": "Các dòng bằng điểm có cùng hạng. DENSE_RANK tăng đúng một bậc khi giá trị sắp xếp thay đổi.",
+        "steps": [
+          "Xếp theo score giảm dần và nhóm các giá trị bằng nhau.",
+          "Hai mức điểm cao nhất là 90 và 80, giữ từng dòng thuộc các mức đó."
+        ],
+        "terms": [
+          {
+            "term": "DENSE_RANK · xếp hạng không bỏ bậc",
+            "definition": "Các dòng bằng điểm có cùng hạng. DENSE_RANK tăng đúng một bậc khi giá trị sắp xếp thay đổi."
+          }
+        ],
+        "workedExample": "Với điểm 10,10,9, RANK cho 1,1,3; DENSE_RANK cho 1,1,2.",
+        "commonMistake": "Dùng ROW_NUMBER hoặc RANK khi đề hỏi số mức điểm khác nhau.",
+        "applications": [
+          {
+            "example": "Lấy hai mức hiệu suất dẫn đầu",
+            "condition": "Chọn DENSE_RANK khi mọi trường hợp đồng hạng đều phải được giữ.",
+            "limitation": "Số dòng trả về có thể lớn hơn số bậc xếp hạng."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-B05",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Có khách 1, 2, 3. Đơn hàng: khách 1 có một đơn PAID và một PENDING; khách 2 chỉ có một PENDING. Chạy LEFT JOIN orders o ON c.id=o.cid AND o.status='PAID' rồi GROUP BY c.id. COUNT(o.id) (id đơn luôn khác NULL) theo thứ tự khách là gì?",
+      "options": [
+        {
+          "optionId": "VAP-B05-c",
+          "text": "(1)",
+          "explanation": "Mất khách 2 và 3 nếu đưa điều kiện PAID vào WHERE sau nối.",
+          "misconceptionIds": [
+            "VAP-B05-c-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-B05-d",
+          "text": "(2, 1, 0)",
+          "explanation": "Đây là số đơn mọi trạng thái, không giới hạn PAID.",
+          "misconceptionIds": [
+            "VAP-B05-d-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-B05-a",
+          "text": "(1, 0, 0)",
+          "explanation": "Mọi khách được giữ, chỉ khách 1 có đơn PAID khớp."
+        },
+        {
+          "optionId": "VAP-B05-b",
+          "text": "(1, 1, 1)",
+          "explanation": "Đây là số dòng COUNT(*) của phép nối này, kể cả dòng NULL.",
+          "misconceptionIds": [
+            "VAP-B05-b-reason"
+          ]
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-B05-a"
+      ],
+      "conceptIds": [
+        "vinuni-left-join"
+      ],
+      "teaching": {
+        "prerequisite": "Hiểu NULL đại diện cho dữ liệu không có và LEFT JOIN giữ dòng của bảng trái.",
+        "concept": "LEFT JOIN tạo dòng với cột phải NULL khi không khớp. COUNT(cột) bỏ qua NULL, còn COUNT(*) đếm dòng đã nối.",
+        "steps": [
+          "Lọc đơn đủ điều kiện ngay trong ON.",
+          "Mỗi khách không khớp có một dòng mở rộng NULL nhưng COUNT(o.id) không đếm."
+        ],
+        "terms": [
+          {
+            "term": "LEFT JOIN · nối giữ toàn bộ bảng trái",
+            "definition": "LEFT JOIN tạo dòng với cột phải NULL khi không khớp. COUNT(cột) bỏ qua NULL, còn COUNT(*) đếm dòng đã nối."
+          }
+        ],
+        "workedExample": "Một tài khoản không có phiên đăng nhập vẫn xuất hiện với số phiên 0 nếu điều kiện thời gian nằm trong ON.",
+        "commonMistake": "Di chuyển điều kiện của bảng phải từ ON sang WHERE khi cần giữ nhóm không có dữ liệu.",
+        "applications": [
+          {
+            "example": "Báo cáo số khách đã mua theo cửa hàng",
+            "condition": "Dùng khóa đơn không NULL để COUNT phân biệt dòng placeholder.",
+            "limitation": "Khi nối thêm bảng nhiều dòng mỗi đơn phải kiểm tra nhân bản bản ghi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-B06",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Luồng n điểm đến một lượt, n≫k≥2. Cần trả k điểm lớn nhất theo thứ tự không quan trọng và chỉ được dùng bộ nhớ O(k). Chọn thuật toán nào với độ phức tạp O(n log k) trong trường hợp xấu nhất?",
+      "options": [
+        {
+          "optionId": "VAP-B06-d",
+          "text": "Giữ danh sách k phần tử, quét tìm điểm thấp nhất ở mỗi lần cập nhật",
+          "explanation": "Mỗi lần quét tốn O(k), nên chuỗi điểm tăng có thể tốn O(nk).",
+          "misconceptionIds": [
+            "VAP-B06-d-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-B06-a",
+          "text": "Sắp cả n điểm rồi cắt k điểm cuối",
+          "explanation": "Sắp cả luồng cần giữ n phần tử hoặc phải có bộ nhớ ngoài.",
+          "misconceptionIds": [
+            "VAP-B06-a-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-B06-b",
+          "text": "Giữ max-heap k phần tử, bỏ phần tử lớn nhất khi gặp điểm cao hơn ngưỡng",
+          "explanation": "Bỏ điểm lớn nhất làm mất ứng viên chắc chắn thuộc top k.",
+          "misconceptionIds": [
+            "VAP-B06-b-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-B06-c",
+          "text": "Giữ min-heap k phần tử và thay đỉnh khi điểm vào lớn hơn đỉnh",
+          "explanation": "Đỉnh là điểm k-th lớn nhất đã thấy; thay đỉnh bảo toàn đúng top k."
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-B06-c"
+      ],
+      "conceptIds": [
+        "vinuni-stream-top"
+      ],
+      "teaching": {
+        "prerequisite": "Biết độ phức tạp O(k) và O(log k) khác nhau thế nào khi k tăng.",
+        "concept": "Heap giữ ngưỡng nhỏ nhất ở đỉnh. Để giữ k điểm lớn nhất trong luồng, thay đỉnh khi điểm mới lớn hơn nó.",
+        "steps": [
+          "Đưa k điểm đầu vào min-heap.",
+          "Từ điểm k+1, bỏ điểm không vượt đỉnh hoặc thay đỉnh rồi chỉnh heap O(log k)."
+        ],
+        "terms": [
+          {
+            "term": "Min-heap · hàng đợi ưu tiên lấy phần tử nhỏ nhất",
+            "definition": "Heap giữ ngưỡng nhỏ nhất ở đỉnh. Để giữ k điểm lớn nhất trong luồng, thay đỉnh khi điểm mới lớn hơn nó."
+          }
+        ],
+        "workedExample": "k=2, luồng 4,8,1,9: bỏ 1, thay 4 bằng 9, giữ 8 và 9.",
+        "commonMistake": "Chọn max-heap vì đầu ra cần điểm lớn nhất, bỏ qua phần tử cần loại.",
+        "applications": [
+          {
+            "example": "Theo dõi các độ trễ lớn nhất trong luồng nhật ký",
+            "condition": "K cố định, điểm có thể so sánh và chiều thứ tự được xác định.",
+            "limitation": "Cần thêm tie-break nếu phải trả đúng danh tính theo thứ tự xác định."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-B07",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Pandas: events có 12 dòng cho khách X. customers phải có một dòng mỗi khách, nhưng X bị lặp 2 lần. Nhóm muốn giữ mọi event và phát hiện khóa lặp thay vì tự chọn bản ghi. Chọn thao tác nào?",
+      "options": [
+        {
+          "optionId": "VAP-B07-d",
+          "text": "merge(..., how='left', validate='many_to_one')",
+          "explanation": "Left giữ mọi event, many_to_one buộc phát hiện khóa lặp ở bảng khách."
+        },
+        {
+          "optionId": "VAP-B07-a",
+          "text": "merge(..., how='inner', validate='one_to_many')",
+          "explanation": "one_to_many kiểm vế trái duy nhất và inner có thể loại event không khớp.",
+          "misconceptionIds": [
+            "VAP-B07-a-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-B07-b",
+          "text": "merge(..., how='left', validate='many_to_many')",
+          "explanation": "many_to_many cho phép cả hai phía lặp, làm 12 dòng X thành 24.",
+          "misconceptionIds": [
+            "VAP-B07-b-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-B07-c",
+          "text": "drop_duplicates trên customers rồi merge(..., how='left')",
+          "explanation": "Loại trùng im lặng có thể giữ nhầm bản ghi và không báo sai hợp đồng.",
+          "misconceptionIds": [
+            "VAP-B07-c-reason"
+          ]
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-B07-d"
+      ],
+      "conceptIds": [
+        "vinuni-join-validation"
+      ],
+      "teaching": {
+        "prerequisite": "Biết khóa nối có thể lặp độc lập ở cả hai bảng.",
+        "concept": "many_to_one cho phép nhiều dòng trái cùng khóa, nhưng phía phải phải có tối đa một dòng cho mỗi khóa.",
+        "steps": [
+          "Xác định events là phía có thể lặp khóa; customers là từ điển thông tin.",
+          "Dùng left join và kiểm bất biến hình dạng trước khi báo cáo."
+        ],
+        "terms": [
+          {
+            "term": "Cardinality · số phần tử tương ứng khi nối",
+            "definition": "many_to_one cho phép nhiều dòng trái cùng khóa, nhưng phía phải phải có tối đa một dòng cho mỗi khóa."
+          }
+        ],
+        "workedExample": "Hai đơn cùng ID khách A nối một dòng A vẫn cho hai dòng.",
+        "commonMistake": "Chỉ kiểm đồ thị tổng theo khách sau nối mà không kiểm cardinality.",
+        "applications": [
+          {
+            "example": "Làm sạch bảng tham chiếu trước tổng hợp",
+            "condition": "Khóa khách trong bảng danh mục cần được xác định ổn định.",
+            "limitation": "Pandas có thể ghép khóa null khác SQL; xử lý giá trị thiếu trước khi nối nếu cần."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-B08",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Chương trình cần gán sự kiện từng ngày: hôm nay [0,24), ngày mai [24,48), đo theo giờ từ mốc đầu. Hàm chứa điều kiện start <= t <= end. Ca kiểm thử tối thiểu nào vừa tái hiện lỗi vừa xác nhận quy tắc gán tại ranh giới chung?",
+      "options": [
+        {
+          "optionId": "VAP-B08-a",
+          "text": "t=12, kỳ vọng thuộc hôm nay",
+          "explanation": "12 ở phần trong của khoảng nên cả điều kiện cũ và đúng đều nhận.",
+          "misconceptionIds": [
+            "VAP-B08-a-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-B08-b",
+          "text": "t=24, kỳ vọng chỉ thuộc ngày mai",
+          "explanation": "Điều kiện hiện tại nhận 24 ở cả hai khoảng, trái kỳ vọng chỉ nhận ngày mai."
+        },
+        {
+          "optionId": "VAP-B08-c",
+          "text": "t=25, kỳ vọng thuộc ngày mai",
+          "explanation": "25 không chạm biên chung.",
+          "misconceptionIds": [
+            "VAP-B08-c-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-B08-d",
+          "text": "t=−1, kỳ vọng không thuộc hai ngày",
+          "explanation": "−1 ở ngoài cả hai, không làm lộ lỗi đếm hai lần.",
+          "misconceptionIds": [
+            "VAP-B08-d-reason"
+          ]
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-B08-b"
+      ],
+      "conceptIds": [
+        "vinuni-boundary"
+      ],
+      "teaching": {
+        "prerequisite": "Hiểu dấu ngoặc vuông nhận điểm biên, dấu ngoặc tròn loại điểm biên.",
+        "concept": "Khoảng [start,end) nhận điểm đầu và loại điểm cuối. Hai khoảng kề nhau có thể ghép mà không đếm trùng tại ranh giới.",
+        "steps": [
+          "Xác định điểm mà hai quy tắc chỉ khác nhau: end của khoảng trước.",
+          "Kiểm cả hai kết quả tại 24 để phát hiện vừa đếm trùng vừa gán đúng phía."
+        ],
+        "terms": [
+          {
+            "term": "Half-open interval · khoảng nửa mở",
+            "definition": "Khoảng [start,end) nhận điểm đầu và loại điểm cuối. Hai khoảng kề nhau có thể ghép mà không đếm trùng tại ranh giới."
+          }
+        ],
+        "workedExample": "Với [0,5) và [5,9), 5 chỉ thuộc khoảng thứ hai.",
+        "commonMistake": "Chỉ kiểm một điểm giữa khoảng và kết luận điều kiện biên đúng.",
+        "applications": [
+          {
+            "example": "Cửa sổ thời gian cho báo cáo sự kiện",
+            "condition": "Chung timezone và quy ước mốc thời gian trước khi lọc.",
+            "limitation": "Giờ địa phương có ngày không dài đúng 24 giờ khi đổi giờ mùa hè."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-C01",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Mô hình dự đoán lần tái khám cho bệnh nhân chưa từng xuất hiện. Mỗi bệnh nhân có 3–20 lượt khám. Điểm kiểm thử chia ngẫu nhiên theo dòng rất cao; nhiều bệnh nhân có dòng ở cả hai tập. Cách đo nào khớp mục tiêu?",
+      "options": [
+        {
+          "optionId": "VAP-C01-c",
+          "text": "Chia theo dòng, bỏ cột ID bệnh nhân sau khi chia",
+          "explanation": "Đặc trưng khác vẫn có thể nhận diện người bệnh hoặc tương quan mạnh với trạng thái cũ.",
+          "misconceptionIds": [
+            "VAP-C01-c-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-C01-d",
+          "text": "Chia theo phòng khám, giữ nguyên dữ liệu bệnh nhân trùng giữa các tập",
+          "explanation": "Phòng khám không phải đơn vị độc lập nếu cùng người xuất hiện ở cả hai tập.",
+          "misconceptionIds": [
+            "VAP-C01-d-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-C01-a",
+          "text": "Chia theo ID bệnh nhân và chỉ fit bộ tiền xử lý trên train",
+          "explanation": "Nhóm bệnh nhân không giao nhau; các thống kê tiền xử lý cũng không dùng dữ liệu test."
+        },
+        {
+          "optionId": "VAP-C01-b",
+          "text": "Chia theo dòng, chuẩn hóa bằng trung bình của cả bảng",
+          "explanation": "Dùng toàn bảng để fit làm rò rỉ thống kê ngoài rò rỉ người bệnh.",
+          "misconceptionIds": [
+            "VAP-C01-b-reason"
+          ]
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-C01-a"
+      ],
+      "conceptIds": [
+        "vinuni-group-split"
+      ],
+      "teaching": {
+        "prerequisite": "Phân biệt bản ghi và đối tượng đã tạo bản ghi đó.",
+        "concept": "Chia theo người/bệnh nhân/thiết bị để bản ghi có quan hệ không xuất hiện ở cả train và test.",
+        "steps": [
+          "Xác định đơn vị khái quát là bệnh nhân mới.",
+          "Gán mọi lượt của một bệnh nhân vào đúng một tập, fit pipeline bằng train."
+        ],
+        "terms": [
+          {
+            "term": "Group split · chia tập theo nhóm",
+            "definition": "Chia theo người/bệnh nhân/thiết bị để bản ghi có quan hệ không xuất hiện ở cả train và test."
+          }
+        ],
+        "workedExample": "Nếu mô hình cần dùng cho máy mới, chia train/test theo ID thiết bị thay vì theo mẫu cảm biến.",
+        "commonMistake": "Bỏ cột ID rồi cho rằng mọi mẫu của cùng người đã độc lập.",
+        "applications": [
+          {
+            "example": "Kiểm tra mô hình y tế trước khi mở rộng đối tượng",
+            "condition": "Dùng ID người ổn định để chia nhóm và xem thêm cách chia theo thời gian nếu cần.",
+            "limitation": "Chia nhóm không tự bảo đảm quy trình ở bệnh viện mới giống bệnh viện cũ."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-C02",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Ở nhóm 1, (TP, FP, FN)=(8,2,0). Ở nhóm 2, (TP, FP, FN)=(2,0,8). Micro-F1 của hai nhóm là bao nhiêu?",
+      "options": [
+        {
+          "optionId": "VAP-C02-b",
+          "text": "11/18",
+          "explanation": "11/18 là trung bình hai F1 nhóm 8/9 và 1/3, tức macro-F1.",
+          "misconceptionIds": [
+            "VAP-C02-b-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-C02-c",
+          "text": "5/6",
+          "explanation": "5/6 là precision gộp 10/(10+2), bỏ FN.",
+          "misconceptionIds": [
+            "VAP-C02-c-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-C02-d",
+          "text": "10/18",
+          "explanation": "10/18 là recall gộp, bỏ FP.",
+          "misconceptionIds": [
+            "VAP-C02-d-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-C02-a",
+          "text": "2/3",
+          "explanation": "Tổng TP=10, FP=2, FN=8 nên 20/(20+2+8)=2/3."
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-C02-a"
+      ],
+      "conceptIds": [
+        "vinuni-micro-f1"
+      ],
+      "teaching": {
+        "prerequisite": "Biết TP là dương tính đúng, FP là báo dương nhầm, FN là bỏ lọt ca dương.",
+        "concept": "Micro-F1 gộp TP, FP, FN của nhiều nhóm rồi mới tính 2TP/(2TP+FP+FN).",
+        "steps": [
+          "Cộng TP, FP và FN độc lập qua nhóm.",
+          "Dùng công thức F1 một lần trên ba tổng."
+        ],
+        "terms": [
+          {
+            "term": "Micro-F1 · F1 gộp biến cố",
+            "definition": "Micro-F1 gộp TP, FP, FN của nhiều nhóm rồi mới tính 2TP/(2TP+FP+FN)."
+          }
+        ],
+        "workedExample": "Nếu ghép hai nhóm giống hệt nhau thì F1 gộp bằng F1 mỗi nhóm vì tử và mẫu cùng nhân đôi.",
+        "commonMistake": "Lấy trung bình các F1 khi đề yêu cầu micro, hoặc dùng chỉ precision.",
+        "applications": [
+          {
+            "example": "Đo chất lượng gắn nhãn trên nhiều nguồn",
+            "condition": "Các nhóm phân hoạch và dùng cùng định nghĩa dương tính.",
+            "limitation": "Kết quả gộp có thể che nhóm nhỏ hoạt động kém."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-C03",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Chỉ 0,2% yêu cầu là gian lận. Đội điều tra cần tìm nhiều gian lận nhưng chỉ xử lý 200 cảnh báo/ngày. Nên báo cáo gì trước khi chọn ngưỡng?",
+      "options": [
+        {
+          "optionId": "VAP-C03-c",
+          "text": "Đường precision–recall trên tập đại diện và precision/recall tại top 200 mỗi ngày",
+          "explanation": "PR khảo sát lớp hiếm và điểm vận hành top 200 áp đúng ràng buộc nhân lực."
+        },
+        {
+          "optionId": "VAP-C03-d",
+          "text": "Tỷ lệ dương của tập train và thời gian huấn luyện",
+          "explanation": "Hai chỉ số này không cho biết có bao nhiêu cảnh báo đúng hay ca bị bỏ lọt.",
+          "misconceptionIds": [
+            "VAP-C03-d-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-C03-a",
+          "text": "Accuracy tối đa trên tập cân bằng rồi áp ngưỡng 0,5",
+          "explanation": "Cân bằng test đổi tỷ lệ nền, và 0,5 không nhất thiết thỏa năng lực xử lý.",
+          "misconceptionIds": [
+            "VAP-C03-a-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-C03-b",
+          "text": "ROC-AUC tổng và bỏ qua ngưỡng triển khai",
+          "explanation": "ROC-AUC tổng có ích nhưng không chỉ rõ hiệu quả tại số cảnh báo cho phép.",
+          "misconceptionIds": [
+            "VAP-C03-b-reason"
+          ]
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-C03-c"
+      ],
+      "conceptIds": [
+        "vinuni-class-imbalance"
+      ],
+      "teaching": {
+        "prerequisite": "Biết precision đo phần cảnh báo đúng, recall đo phần ca thật đã tìm được.",
+        "concept": "Đường precision–recall cho thấy tỷ lệ cảnh báo đúng biến đổi theo mức thu hồi. Trong phân loại một lớp dương hiếm, nó phản ánh trực tiếp gánh nặng cảnh báo sai hơn độ chính xác tổng.",
+        "steps": [
+          "Dùng test giữ tỷ lệ nền gần sản xuất và ghi nhãn độc lập.",
+          "Đo top 200 theo từng ngày và xem biến thiên khi số hồ sơ thay đổi."
+        ],
+        "terms": [
+          {
+            "term": "PR-AUC · diện tích đường Precision–Recall",
+            "definition": "Đường precision–recall cho thấy tỷ lệ cảnh báo đúng biến đổi theo mức thu hồi. Trong phân loại một lớp dương hiếm, nó phản ánh trực tiếp gánh nặng cảnh báo sai hơn độ chính xác tổng."
+          }
+        ],
+        "workedExample": "Nếu 40 trong 200 cảnh báo đúng và ngày có 50 ca thật thì precision=20%, recall=80%.",
+        "commonMistake": "Gọi 99,8% accuracy của mô hình luôn nói ‘hợp lệ’ là thành công.",
+        "applications": [
+          {
+            "example": "Triển khai cảnh báo giao dịch hiếm",
+            "condition": "Cần nhãn hoặc phương án ước lượng nhãn đủ tin cậy.",
+            "limitation": "Nhãn có thể thiên lệch nếu chỉ điều tra cảnh báo do mô hình sinh."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-C04",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Một decoder nhận token x1,x2,x3,x4. Hàng truy vấn tại x2 dùng để dự đoán x3. Với causal mask và không có padding, các khóa nào được phép tham gia attention ở hàng này?",
+      "options": [
+        {
+          "optionId": "VAP-C04-a",
+          "text": "Chỉ x1",
+          "explanation": "Quy tắc chuẩn cho phép nhìn chính vị trí hiện tại x2.",
+          "misconceptionIds": [
+            "VAP-C04-a-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-C04-b",
+          "text": "x1, x2",
+          "explanation": "Hàng i chỉ được dùng khóa j≤i để dự đoán token kế tiếp."
+        },
+        {
+          "optionId": "VAP-C04-c",
+          "text": "x1, x2, x3",
+          "explanation": "x3 là mục tiêu tương lai, cho nhìn sẽ làm rò rỉ đáp án.",
+          "misconceptionIds": [
+            "VAP-C04-c-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-C04-d",
+          "text": "x2, x3, x4",
+          "explanation": "Cửa sổ này bỏ quá khứ và thêm hai token tương lai.",
+          "misconceptionIds": [
+            "VAP-C04-d-reason"
+          ]
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-C04-b"
+      ],
+      "conceptIds": [
+        "vinuni-mask"
+      ],
+      "teaching": {
+        "prerequisite": "Biết query chọn thông tin đọc, còn key biểu diễn vị trí có thể được đọc.",
+        "concept": "Khi mô hình dự đoán token kế tiếp, một vị trí được nhìn token hiện tại và quá khứ, không nhìn thấy vị trí tương lai.",
+        "steps": [
+          "Xác định i=2 là vị trí query.",
+          "Giữ j=1 và j=2, chặn j=3,4 trước softmax."
+        ],
+        "terms": [
+          {
+            "term": "Causal mask · mặt nạ nhân quả",
+            "definition": "Khi mô hình dự đoán token kế tiếp, một vị trí được nhìn token hiện tại và quá khứ, không nhìn thấy vị trí tương lai."
+          }
+        ],
+        "workedExample": "Với hàng đầu i=1, chỉ x1 được phép tham gia nếu không có padding.",
+        "commonMistake": "Nhầm token dùng làm mục tiêu huấn luyện với token được phép nhìn.",
+        "applications": [
+          {
+            "example": "Huấn luyện mô hình sinh văn bản",
+            "condition": "Cùng quy ước mask giữa train và inference.",
+            "limitation": "Mask không ngăn rò rỉ dữ liệu do chia tập sai."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-C05",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Trong 100 câu hỏi có nguồn chuẩn, top 5 chỉ chứa bằng chứng ở 58 câu. Khi đưa đoạn chuẩn vào cùng prompt, mô hình trả lời đúng 90 câu. Chỉ được thay một thành phần trước. Chọn hướng dựa trên bằng chứng.",
+      "options": [
+        {
+          "optionId": "VAP-C05-b",
+          "text": "Tinh chỉnh bộ sinh trước vì 90/100 chưa đạt 100",
+          "explanation": "Vẫn còn lỗi tạo câu trả lời, nhưng khoảng cách truy xuất lớn và cần xử lý trước.",
+          "misconceptionIds": [
+            "VAP-C05-b-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-C05-c",
+          "text": "Tăng số token đầu ra và chỉ đo mức giống câu mẫu",
+          "explanation": "Kéo dài đầu ra không bảo đảm câu trả lời có căn cứ.",
+          "misconceptionIds": [
+            "VAP-C05-c-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-C05-d",
+          "text": "Ưu tiên cải thiện retrieval, đo recall@5 và độ chính xác đầu cuối trên tập tách riêng",
+          "explanation": "Thí nghiệm đưa nguồn chuẩn cho thấy lợi ích tiềm năng nếu cung cấp đúng bằng chứng."
+        },
+        {
+          "optionId": "VAP-C05-a",
+          "text": "Thêm nhiều ví dụ về giọng văn mà giữ nguyên top 5",
+          "explanation": "Đổi giọng không đưa bằng chứng bị thiếu vào ngữ cảnh.",
+          "misconceptionIds": [
+            "VAP-C05-a-reason"
+          ]
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-C05-d"
+      ],
+      "conceptIds": [
+        "vinuni-rag-eval"
+      ],
+      "teaching": {
+        "prerequisite": "Biết RAG có bước truy xuất đoạn tài liệu rồi mới sinh câu trả lời.",
+        "concept": "Đo xem trong k tài liệu đầu có bằng chứng cần thiết hay không. Tách lỗi truy xuất khỏi lỗi tạo câu trả lời.",
+        "steps": [
+          "So mức có bằng chứng 58/100 với kết quả 90/100 khi cung cấp nguồn chuẩn.",
+          "Thử chunking/reranking và kiểm đầu cuối để phát hiện nhiễu trong đoạn được thêm."
+        ],
+        "terms": [
+          {
+            "term": "Retrieval recall@k · tỷ lệ truy xuất được bằng chứng",
+            "definition": "Đo xem trong k tài liệu đầu có bằng chứng cần thiết hay không. Tách lỗi truy xuất khỏi lỗi tạo câu trả lời."
+          }
+        ],
+        "workedExample": "Nếu recall@5=95% nhưng trả lời có nguồn đúng chỉ 55%, ưu tiên kiểm bước sinh và cách đưa bằng chứng vào prompt.",
+        "commonMistake": "Chỉ chấm câu trả lời tổng thể nên không biết tầng nào làm sai.",
+        "applications": [
+          {
+            "example": "Chẩn đoán trợ lý tra cứu tài liệu",
+            "condition": "Tập câu hỏi phải có nguồn chuẩn và đánh giá độc lập sau tối ưu.",
+            "limitation": "Kết quả trên câu có nguồn không phản ánh tốt câu cần từ chối vì thiếu dữ kiện."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-C06",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Cùng một phép chia hợp lệ, cây sâu 18 đạt lỗi train 1%, validation 23%; cây sâu 5 đạt 9%, 13%. Mục tiêu là lỗi trên dữ liệu mới. Bước thử hợp lý tiếp theo là gì?",
+      "options": [
+        {
+          "optionId": "VAP-C06-c",
+          "text": "Tối ưu tham số trực tiếp trên test cho đến khi lỗi dưới 13%",
+          "explanation": "Dùng test nhiều lần làm kết quả cuối lệch vì đã tối ưu theo nó.",
+          "misconceptionIds": [
+            "VAP-C06-c-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-C06-d",
+          "text": "Chọn cây sâu 1 ngay vì cây đơn giản hơn luôn tốt hơn",
+          "explanation": "Quá đơn giản có thể underfit, cần đo thay vì suy ra từ độ sâu.",
+          "misconceptionIds": [
+            "VAP-C06-d-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-C06-a",
+          "text": "Chọn cây sâu 18 vì đã học nhiều mẫu nhất và bỏ validation",
+          "explanation": "Lỗi train thấp đi kèm lỗi validation cao là dấu hiệu học quá sát train.",
+          "misconceptionIds": [
+            "VAP-C06-a-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-C06-b",
+          "text": "Thử độ sâu hoặc tham số cắt tỉa gần cấu hình 5 bằng cross-validation; giữ test đến cuối",
+          "explanation": "Cấu hình nông hơn giảm lỗi ngoài train; kiểm chứng qua nhiều fold trước khi mở test."
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-C06-b"
+      ],
+      "conceptIds": [
+        "vinuni-regularization"
+      ],
+      "teaching": {
+        "prerequisite": "Phân biệt tập train, validation và test trong quá trình chọn mô hình.",
+        "concept": "So sai số train và validation để phân biệt mô hình nhớ dữ liệu, mô hình chưa đủ năng lực và vấn đề chia dữ liệu.",
+        "steps": [
+          "Đọc khoảng cách train-validation ở hai cấu hình.",
+          "Tìm cấu hình theo validation, báo một phép đo cuối trên test độc lập."
+        ],
+        "terms": [
+          {
+            "term": "Validation curve · đường hiệu năng khi đổi cấu hình",
+            "definition": "So sai số train và validation để phân biệt mô hình nhớ dữ liệu, mô hình chưa đủ năng lực và vấn đề chia dữ liệu."
+          }
+        ],
+        "workedExample": "Nếu cả train và validation đều xấp xỉ 30%, tăng năng lực hoặc cải thiện đặc trưng có thể đáng thử.",
+        "commonMistake": "Tối đa hóa train accuracy để chọn mô hình dùng thật.",
+        "applications": [
+          {
+            "example": "Điều chỉnh cây phân loại cho hỗ trợ vận hành",
+            "condition": "Phép chia phải phù hợp nhóm hoặc thời gian sử dụng.",
+            "limitation": "Chênh lệch validation đơn lẻ có thể do phương sai mẫu."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-C07",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Mô hình rẻ hơn 15% đạt điểm offline cao. Sau triển khai, p95 latency phải ≤900 ms và tỷ lệ người dùng trả lại yêu cầu không tăng quá 1 điểm phần trăm. Chọn phương án triển khai.",
+      "options": [
+        {
+          "optionId": "VAP-C07-a",
+          "text": "Chạy canary ngẫu nhiên nhỏ, đặt ngưỡng dừng cho cả hai chỉ số và chuẩn bị rollback",
+          "explanation": "Thí điểm có nhóm so sánh giữ rủi ro nhỏ, theo dõi đúng ràng buộc và có đường quay lại."
+        },
+        {
+          "optionId": "VAP-C07-b",
+          "text": "Chuyển 100% ngay vì chi phí thấp và offline tốt",
+          "explanation": "Offline không xác minh độ trễ hoặc hành vi sản xuất.",
+          "misconceptionIds": [
+            "VAP-C07-b-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-C07-c",
+          "text": "Chạy canary nhưng chỉ theo dõi chi phí trung bình",
+          "explanation": "Chi phí không bắt được vi phạm p95 và tỷ lệ trả lại.",
+          "misconceptionIds": [
+            "VAP-C07-c-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-C07-d",
+          "text": "So kết quả tuần này với tuần trước sau khi thay toàn bộ",
+          "explanation": "So hai tuần khác nhau có thể nhiễu theo mùa hoặc thay đổi lượng truy cập.",
+          "misconceptionIds": [
+            "VAP-C07-d-reason"
+          ]
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-C07-a"
+      ],
+      "conceptIds": [
+        "vinuni-canary"
+      ],
+      "teaching": {
+        "prerequisite": "Hiểu p95 là mức mà ít nhất khoảng 95% yêu cầu có độ trễ không vượt quá.",
+        "concept": "Canary giảm phạm vi ảnh hưởng trước khi mở rộng. Đặt chỉ số dừng và cách hoàn tác trước khi thấy kết quả.",
+        "steps": [
+          "Cố định tiêu chí dừng, cửa sổ quan sát và traffic ban đầu.",
+          "So chỉ số với nhóm đối chứng; dừng mở rộng hoặc rollback khi vượt ngưỡng."
+        ],
+        "terms": [
+          {
+            "term": "Canary deployment · triển khai thử trên một phần lưu lượng",
+            "definition": "Canary giảm phạm vi ảnh hưởng trước khi mở rộng. Đặt chỉ số dừng và cách hoàn tác trước khi thấy kết quả."
+          }
+        ],
+        "workedExample": "Canary 5% p95=980 ms vi phạm SLA dù chi phí giảm 20%.",
+        "commonMistake": "Chọn tiêu chí thành công sau khi xem dữ liệu hoặc chỉ theo dõi trung bình.",
+        "applications": [
+          {
+            "example": "Cập nhật mô hình hệ thống hỗ trợ",
+            "condition": "Cần đủ mẫu để p95 ổn định và phương án chuyển lại phiên bản cũ.",
+            "limitation": "Tải ở 5% chưa phản ánh đầy đủ hàng đợi khi lên 100%."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-C08",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Mỗi yêu cầu luôn chạy mô hình nhỏ với giá 0,002 USD. Có 25% yêu cầu cần chạy tiếp mô hình lớn, trả thêm 0,012 USD mỗi lượt. Không có phí khác. Chi phí kỳ vọng cho 10.000 yêu cầu là bao nhiêu?",
+      "options": [
+        {
+          "optionId": "VAP-C08-b",
+          "text": "45 USD",
+          "explanation": "45 USD là kết quả khi chỉ tính tầng nhỏ cho 75% số yêu cầu; 25% phải chạy thêm mô hình lớn vẫn đã trả phí tầng nhỏ.",
+          "misconceptionIds": [
+            "VAP-C08-b-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-C08-c",
+          "text": "50 USD",
+          "explanation": "10.000·(0,002+0,25·0,012)=50 USD."
+        },
+        {
+          "optionId": "VAP-C08-d",
+          "text": "140 USD",
+          "explanation": "140 USD coi mọi yêu cầu đều chạy mô hình lớn.",
+          "misconceptionIds": [
+            "VAP-C08-d-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-C08-a",
+          "text": "30 USD",
+          "explanation": "30 USD là phí mô hình lớn, chưa cộng 20 USD của tầng nhỏ.",
+          "misconceptionIds": [
+            "VAP-C08-a-reason"
+          ]
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-C08-c"
+      ],
+      "conceptIds": [
+        "vinuni-cost"
+      ],
+      "teaching": {
+        "prerequisite": "Biết phân biệt chi phí luôn trả với chi phí chỉ phát sinh khi có điều kiện.",
+        "concept": "Trong tuyến xử lý nhiều tầng, luôn tính phí tầng bắt buộc và nhân phí tầng dự phòng với tỷ lệ đi qua.",
+        "steps": [
+          "Tầng nhỏ chạy đủ 10.000 lượt, phí 20 USD.",
+          "Tầng lớn kỳ vọng chạy 2.500 lượt, phí 30 USD; cộng hai tầng."
+        ],
+        "terms": [
+          {
+            "term": "Expected cost per request · chi phí kỳ vọng mỗi yêu cầu",
+            "definition": "Trong tuyến xử lý nhiều tầng, luôn tính phí tầng bắt buộc và nhân phí tầng dự phòng với tỷ lệ đi qua."
+          }
+        ],
+        "workedExample": "Nếu fallback 10% và tầng lớn 0,01 USD, phí thêm bình quân là 0,001 USD/yêu cầu.",
+        "commonMistake": "Trừ phí tầng nhỏ khỏi các yêu cầu phải chạy thêm mô hình lớn.",
+        "applications": [
+          {
+            "example": "Đánh giá hệ thống định tuyến mô hình",
+            "condition": "Dùng số lượt fallback đo thực và đơn giá cùng đơn vị.",
+            "limitation": "Mô hình chi phí chưa tính latency hoặc chất lượng trượt ngưỡng."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-C09",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Hộp dự đoán có diện tích 60, hộp thật 50, giao là 30. Một dự đoán đúng khi IoU≥0,40. Kết luận nào đúng?",
+      "options": [
+        {
+          "optionId": "VAP-C09-b",
+          "text": "IoU=0,60, đạt",
+          "explanation": "30/50 là mức che phủ hộp thật, chưa trừ phần dư của dự đoán.",
+          "misconceptionIds": [
+            "VAP-C09-b-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-C09-c",
+          "text": "IoU≈0,273, không đạt",
+          "explanation": "30/(60+50) đếm phần giao hai lần trong mẫu.",
+          "misconceptionIds": [
+            "VAP-C09-c-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-C09-d",
+          "text": "IoU=0,375, không đạt",
+          "explanation": "Hợp=60+50−30=80; 30/80=0,375, dưới 0,40."
+        },
+        {
+          "optionId": "VAP-C09-a",
+          "text": "IoU=0,50, đạt",
+          "explanation": "30/60 chỉ so với hộp dự đoán.",
+          "misconceptionIds": [
+            "VAP-C09-a-reason"
+          ]
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-C09-d"
+      ],
+      "conceptIds": [
+        "vinuni-iou"
+      ],
+      "teaching": {
+        "prerequisite": "Biết phần giao của hai hình là phần diện tích thuộc cả hai.",
+        "concept": "IoU chia diện tích phần chồng lấn cho diện tích thuộc ít nhất một trong hai hộp. Mỗi phần chỉ được tính một lần trong hợp.",
+        "steps": [
+          "Cộng diện tích hai hộp và trừ giao một lần.",
+          "Chia giao cho hợp rồi so đúng ngưỡng."
+        ],
+        "terms": [
+          {
+            "term": "IoU · giao trên hợp",
+            "definition": "IoU chia diện tích phần chồng lấn cho diện tích thuộc ít nhất một trong hai hộp. Mỗi phần chỉ được tính một lần trong hợp."
+          }
+        ],
+        "workedExample": "Hai hộp trùng nhau hoàn toàn có IoU=1; hai hộp rời nhau có IoU=0.",
+        "commonMistake": "Chia giao cho một hộp thay vì hợp của hai hộp.",
+        "applications": [
+          {
+            "example": "So chất lượng hộp phát hiện vật thể",
+            "condition": "Tất cả tọa độ cùng hệ quy chiếu và quy ước diện tích.",
+            "limitation": "Vật nhỏ chịu ảnh hưởng mạnh từ dịch chuyển chỉ vài pixel."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-D01",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Quy định: mọi lần thay mô hình cần phê duyệt; không lần nào đã phê duyệt được lưu ở trạng thái ‘chờ’. Kết luận nào bắt buộc đúng chỉ từ hai quy định này?",
+      "options": [
+        {
+          "optionId": "VAP-D01-d",
+          "text": "Mọi việc đã phê duyệt đều là thay mô hình",
+          "explanation": "Đây là đảo mệnh đề, không suy ra được từ tiền đề.",
+          "misconceptionIds": [
+            "VAP-D01-d-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-D01-a",
+          "text": "Có ít nhất một lần thay mô hình",
+          "explanation": "Các quy định chỉ giới hạn những trường hợp xảy ra, không khẳng định sự tồn tại.",
+          "misconceptionIds": [
+            "VAP-D01-a-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-D01-b",
+          "text": "Mọi việc không chờ đều là thay mô hình",
+          "explanation": "Trạng thái không chờ có thể áp dụng cho nhiều việc ngoài thay mô hình.",
+          "misconceptionIds": [
+            "VAP-D01-b-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-D01-c",
+          "text": "Không lần thay mô hình nào được lưu ở trạng thái chờ",
+          "explanation": "Tập lần thay nằm trong tập đã phê duyệt, tập đã phê duyệt không giao với chờ."
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-D01-c"
+      ],
+      "conceptIds": [
+        "vinuni-quantifiers"
+      ],
+      "teaching": {
+        "prerequisite": "Hiểu quan hệ tập con và nghĩa của phát biểu ‘mọi đối tượng thuộc một tập’.",
+        "concept": "Nếu mọi X thuộc Y và không Y nào thuộc Z, thì không X nào thuộc Z. Mệnh đề kéo theo không tự nói rằng X có phần tử.",
+        "steps": [
+          "Gọi ba tập là T, P, C. Có T⊆P và P∩C rỗng.",
+          "Nếu có phần tử trong T∩C thì nó cũng nằm P∩C, mâu thuẫn."
+        ],
+        "terms": [
+          {
+            "term": "Universal implication · mệnh đề kéo theo có lượng từ",
+            "definition": "Nếu mọi X thuộc Y và không Y nào thuộc Z, thì không X nào thuộc Z. Mệnh đề kéo theo không tự nói rằng X có phần tử."
+          }
+        ],
+        "workedExample": "Mọi hình vuông là hình chữ nhật; không hình chữ nhật là đường tròn, nên không hình vuông nào là đường tròn.",
+        "commonMistake": "Đảo chiều kéo theo hoặc suy ra tồn tại từ từ ‘mọi’.",
+        "applications": [
+          {
+            "example": "Kiểm tra bất biến trạng thái trong nghiệp vụ",
+            "condition": "Định nghĩa trạng thái và tập đối tượng rõ ràng.",
+            "limitation": "Nếu quy định chưa được hệ thống thực thi, kết luận không mô tả dữ liệu thực tế."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-D02",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Ứng viên đăng ký ôn tự nguyện có điểm cao hơn. Người từng làm kỹ thuật vừa có xu hướng đăng ký nhiều hơn vừa thường đạt điểm cao. Nếu có thể phân ngẫu nhiên suất ôn và đo tất cả ứng viên, thiết kế nào đo tốt nhất tác động của lời mời ôn?",
+      "options": [
+        {
+          "optionId": "VAP-D02-b",
+          "text": "So hai nhóm theo suất được phân ngẫu nhiên, kể cả người được mời nhưng không tham gia",
+          "explanation": "So theo phân ngẫu nhiên ước lượng tác động của lời mời, giữ tính tương đương kỳ vọng."
+        },
+        {
+          "optionId": "VAP-D02-c",
+          "text": "Chỉ đo điểm trước–sau của người đăng ký",
+          "explanation": "Điểm trước–sau có thể đổi vì luyện ở nơi khác hoặc đề khác.",
+          "misconceptionIds": [
+            "VAP-D02-c-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-D02-d",
+          "text": "So điểm người có kinh nghiệm giữa hai đợt thi khác độ khó",
+          "explanation": "Khác độ khó tạo thêm biến nhiễu mà phép so này không kiểm soát.",
+          "misconceptionIds": [
+            "VAP-D02-d-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-D02-a",
+          "text": "So người có đi ôn với toàn bộ người không đi, kể cả sau phân nhóm",
+          "explanation": "Phân tích theo có tham gia thật đưa tự chọn trở lại.",
+          "misconceptionIds": [
+            "VAP-D02-a-reason"
+          ]
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-D02-b"
+      ],
+      "conceptIds": [
+        "vinuni-confounding"
+      ],
+      "teaching": {
+        "prerequisite": "Phân biệt sự trùng hợp quan sát được với hiệu ứng của một can thiệp.",
+        "concept": "Biến gây nhiễu ảnh hưởng cả việc nhận can thiệp và kết quả. Chênh lệch quan sát trộn hiệu ứng can thiệp với khác biệt nền.",
+        "steps": [
+          "Phân nhóm trước kết quả và lưu nhóm được phân.",
+          "Dùng kết quả của mọi người theo nhóm ban đầu để đo hiệu ứng lời mời."
+        ],
+        "terms": [
+          {
+            "term": "Confounder · biến gây nhiễu",
+            "definition": "Biến gây nhiễu ảnh hưởng cả việc nhận can thiệp và kết quả. Chênh lệch quan sát trộn hiệu ứng can thiệp với khác biệt nền."
+          }
+        ],
+        "workedExample": "Mời ngẫu nhiên một nửa người dùng thử hướng dẫn, rồi so nhóm được mời và không được mời dù có người bỏ qua.",
+        "commonMistake": "Gọi tương quan là nhân quả hoặc loại người không tuân thủ khỏi nhóm đã phân.",
+        "applications": [
+          {
+            "example": "Đo hiệu quả can thiệp giáo dục",
+            "condition": "Cần theo dõi kết quả cả hai nhóm và bảo đảm suất phân thực sự ngẫu nhiên.",
+            "limitation": "Đo tác động của lời mời, chưa trực tiếp cho tác động của việc đi ôn."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-D03",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Trợ lý nghiệp vụ đọc tài liệu bên ngoài để tóm tắt. Tài liệu cố yêu cầu trợ lý gửi hồ sơ khách đi. Mục tiêu công việc chỉ là đọc và tóm tắt. Thiết kế nào giữ an toàn ngay cả khi mô hình hiểu nhầm nội dung?",
+      "options": [
+        {
+          "optionId": "VAP-D03-c",
+          "text": "Ẩn thông tin lỗi gửi để người dùng không thấy",
+          "explanation": "Ẩn lỗi không ngăn hành động và làm giảm khả năng giám sát.",
+          "misconceptionIds": [
+            "VAP-D03-c-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-D03-d",
+          "text": "Giới hạn trợ lý ở quyền đọc, chặn gửi hồ sơ tại lớp phân quyền công cụ",
+          "explanation": "Lớp phân quyền chặn hành động vượt nhiệm vụ, độc lập với việc mô hình xử lý văn bản."
+        },
+        {
+          "optionId": "VAP-D03-a",
+          "text": "Đặt cảnh báo cuối prompt nhưng giữ quyền gửi hồ sơ mặc định",
+          "explanation": "Cảnh báo có ích nhưng quyền gửi vẫn tồn tại nếu mô hình hiểu sai.",
+          "misconceptionIds": [
+            "VAP-D03-a-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-D03-b",
+          "text": "Phát hiện một danh sách từ khóa rồi cho phép mọi lệnh còn lại",
+          "explanation": "Câu chữ biến thể có thể không khớp danh sách từ khóa; điều đó không cấp quyền hợp lệ.",
+          "misconceptionIds": [
+            "VAP-D03-b-reason"
+          ]
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-D03-d"
+      ],
+      "conceptIds": [
+        "vinuni-trust-boundary"
+      ],
+      "teaching": {
+        "prerequisite": "Biết hệ thống có thể trao quyền khác nhau cho chức năng đọc và gửi.",
+        "concept": "Nội dung lấy từ bên ngoài là dữ liệu chưa tin cậy. Quyền thực hiện hành động phải được xác nhận theo người dùng và chính sách có thẩm quyền.",
+        "steps": [
+          "Xác định tác vụ chỉ cần đọc nên không cấp quyền gửi.",
+          "Để hệ thống công cụ kiểm quyền trước mọi hiệu ứng bên ngoài."
+        ],
+        "terms": [
+          {
+            "term": "Trust boundary · ranh giới tin cậy",
+            "definition": "Nội dung lấy từ bên ngoài là dữ liệu chưa tin cậy. Quyền thực hiện hành động phải được xác nhận theo người dùng và chính sách có thẩm quyền."
+          }
+        ],
+        "workedExample": "Một trợ lý tra cứu hợp đồng được đọc bản đã phân quyền nhưng API gửi thư bị cấm ở chế độ tra cứu.",
+        "commonMistake": "Dựa vào việc mô hình luôn phân biệt hướng dẫn hợp lệ và dữ liệu.",
+        "applications": [
+          {
+            "example": "Phòng ngừa prompt injection gián tiếp",
+            "condition": "Ràng buộc quyền bằng hệ thống, theo người dùng và theo chức năng.",
+            "limitation": "Quyền đọc quá rộng vẫn có thể dẫn đến lộ dữ liệu trong chính câu trả lời."
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAP-D04",
+      "revision": 1,
+      "kind": "single",
+      "difficulty": 4,
+      "prompt": "Cả hai nhóm đều có 100 hồ sơ thực sự cần hỗ trợ. Mô hình bỏ lọt 12 hồ sơ ở nhóm X, 29 ở nhóm Y. Tổng accuracy chung đạt mục tiêu. Mục tiêu chính sách là giảm chênh lệch bỏ lọt nhưng vẫn giữ năng lực duyệt. Bước nào hợp lý nhất?",
+      "options": [
+        {
+          "optionId": "VAP-D04-c",
+          "text": "Hạ ngưỡng cho mọi nhóm và giả định chênh lệch sẽ hết",
+          "explanation": "Thay ngưỡng chung có thể giảm FNR cả hai nhưng chưa chắc giảm chênh lệch và có thể vượt tải.",
+          "misconceptionIds": [
+            "VAP-D04-c-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-D04-d",
+          "text": "Ẩn nhãn nhóm trong dashboard và ngừng đo FNR",
+          "explanation": "Không đo không làm lỗi biến mất; cần quản trị nhãn nhóm phù hợp quyền riêng tư.",
+          "misconceptionIds": [
+            "VAP-D04-d-reason"
+          ]
+        },
+        {
+          "optionId": "VAP-D04-a",
+          "text": "Đo FNR từng nhóm và khoảng bất định, tìm lỗi dữ liệu rồi thử phương án giảm cách biệt dưới giới hạn tải người duyệt",
+          "explanation": "Đo 12% và 29%, tìm nguyên nhân rồi đánh giá thay đổi cùng tác động lên khối lượng duyệt."
+        },
+        {
+          "optionId": "VAP-D04-b",
+          "text": "Công bố mô hình công bằng vì accuracy chung đủ cao",
+          "explanation": "Accuracy tổng có thể che nhóm bị bỏ lọt nhiều.",
+          "misconceptionIds": [
+            "VAP-D04-b-reason"
+          ]
+        }
+      ],
+      "correctOptionIds": [
+        "VAP-D04-a"
+      ],
+      "conceptIds": [
+        "vinuni-fairness"
+      ],
+      "teaching": {
+        "prerequisite": "Phân biệt một nhóm người với phần người trong nhóm thực sự thuộc lớp dương.",
+        "concept": "FNR là phần người dương tính thật bị dự đoán âm, tính trên toàn bộ người dương tính thật trong nhóm.",
+        "steps": [
+          "Dùng mẫu số là số dương tính thật từng nhóm, chênh lệch 17 điểm phần trăm.",
+          "Kiểm nhãn, phân phối điểm và quy trình duyệt trước khi thay ngưỡng."
+        ],
+        "terms": [
+          {
+            "term": "False negative rate · tỷ lệ bỏ lọt",
+            "definition": "FNR là phần người dương tính thật bị dự đoán âm, tính trên toàn bộ người dương tính thật trong nhóm."
+          }
+        ],
+        "workedExample": "Nếu một nhóm có 10 bỏ lọt trên 40 ca cần hỗ trợ, FNR=25%, dù tổng nhóm có 500 người.",
+        "commonMistake": "Chia số ca bỏ lọt cho toàn bộ hồ sơ thay vì dương tính thật.",
+        "applications": [
+          {
+            "example": "Rà soát tiếp cận dịch vụ hỗ trợ",
+            "condition": "Thu nhãn nhóm theo khuôn khổ phù hợp và có quy trình khiếu nại.",
+            "limitation": "Mẫu nhỏ làm khoảng bất định rộng; một chỉ số đơn lẻ không bao quát mọi khía cạnh công bằng."
+          }
+        ]
+      }
+    }
+  ],
+  "concepts": [
+    {
+      "id": "vinuni-pca",
+      "title": "PCA · phân tích thành phần chính"
+    },
+    {
+      "id": "vinuni-hessian",
+      "title": "Hessian · ma trận đạo hàm bậc hai"
+    },
+    {
+      "id": "vinuni-bayes",
+      "title": "Bayes · xác suất hậu nghiệm"
+    },
+    {
+      "id": "vinuni-multiple-testing",
+      "title": "Bonferroni · điều chỉnh kiểm định nhiều lần"
+    },
+    {
+      "id": "vinuni-expected-cost",
+      "title": "Expected cost · chi phí kỳ vọng"
+    },
+    {
+      "id": "vinuni-backprop",
+      "title": "Chain rule · quy tắc dây chuyền"
+    },
+    {
+      "id": "vinuni-generator",
+      "title": "Generator · bộ sinh"
+    },
+    {
+      "id": "vinuni-closure",
+      "title": "Closure · hàm mang biến từ phạm vi ngoài"
+    },
+    {
+      "id": "vinuni-broadcast",
+      "title": "Broadcasting · mở rộng kích thước tự động"
+    },
+    {
+      "id": "vinuni-rank",
+      "title": "DENSE_RANK · xếp hạng không bỏ bậc"
+    },
+    {
+      "id": "vinuni-left-join",
+      "title": "LEFT JOIN · nối giữ toàn bộ bảng trái"
+    },
+    {
+      "id": "vinuni-stream-top",
+      "title": "Min-heap · hàng đợi ưu tiên lấy phần tử nhỏ nhất"
+    },
+    {
+      "id": "vinuni-join-validation",
+      "title": "Cardinality · số phần tử tương ứng khi nối"
+    },
+    {
+      "id": "vinuni-boundary",
+      "title": "Half-open interval · khoảng nửa mở"
+    },
+    {
+      "id": "vinuni-group-split",
+      "title": "Group split · chia tập theo nhóm"
+    },
+    {
+      "id": "vinuni-micro-f1",
+      "title": "Micro-F1 · F1 gộp biến cố"
+    },
+    {
+      "id": "vinuni-class-imbalance",
+      "title": "PR-AUC · diện tích đường Precision–Recall"
+    },
+    {
+      "id": "vinuni-mask",
+      "title": "Causal mask · mặt nạ nhân quả"
+    },
+    {
+      "id": "vinuni-rag-eval",
+      "title": "Retrieval recall@k · tỷ lệ truy xuất được bằng chứng"
+    },
+    {
+      "id": "vinuni-regularization",
+      "title": "Validation curve · đường hiệu năng khi đổi cấu hình"
+    },
+    {
+      "id": "vinuni-canary",
+      "title": "Canary deployment · triển khai thử trên một phần lưu lượng"
+    },
+    {
+      "id": "vinuni-cost",
+      "title": "Expected cost per request · chi phí kỳ vọng mỗi yêu cầu"
+    },
+    {
+      "id": "vinuni-iou",
+      "title": "IoU · giao trên hợp"
+    },
+    {
+      "id": "vinuni-quantifiers",
+      "title": "Universal implication · mệnh đề kéo theo có lượng từ"
+    },
+    {
+      "id": "vinuni-confounding",
+      "title": "Confounder · biến gây nhiễu"
+    },
+    {
+      "id": "vinuni-trust-boundary",
+      "title": "Trust boundary · ranh giới tin cậy"
+    },
+    {
+      "id": "vinuni-fairness",
+      "title": "False negative rate · tỷ lệ bỏ lọt"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "VAP-A01-a-reason",
+      "title": "5/7 dùng phần tử đường chéo và bỏ qua hiệp phương sai 2."
+    },
+    {
+      "id": "VAP-A01-c-reason",
+      "title": "1/7 là phần còn lại nếu bỏ thành phần thứ hai."
+    },
+    {
+      "id": "VAP-A01-d-reason",
+      "title": "Hai chiều không đồng nghĩa hai hướng có cùng phương sai."
+    },
+    {
+      "id": "VAP-A02-a-reason",
+      "title": "(2,0) xử lý độ cong riêng từng chiều nhưng bỏ phần 2xy."
+    },
+    {
+      "id": "VAP-A02-b-reason",
+      "title": "(4,0) là bước trừ gradient với hệ số 1, chưa dùng Hessian."
+    },
+    {
+      "id": "VAP-A02-d-reason",
+      "title": "Đây là Δ, chưa đổi dấu khi cập nhật."
+    },
+    {
+      "id": "VAP-A03-b-reason",
+      "title": "9/10 dùng số gian lận làm mẫu số, đó là recall."
+    },
+    {
+      "id": "VAP-A03-c-reason",
+      "title": "Mẫu số 500 lấy 5% của cả 10.000, rồi bỏ qua các cảnh báo đúng. Phải cộng 490 và 180."
+    },
+    {
+      "id": "VAP-A03-d-reason",
+      "title": "18/100 không dùng nhóm giao dịch được cảnh báo làm mẫu số."
+    },
+    {
+      "id": "VAP-A04-a-reason",
+      "title": "Chỉ số thứ hai cũng không vượt 0,0125."
+    },
+    {
+      "id": "VAP-A04-b-reason",
+      "title": "Chỉ số thứ ba 0,019 vượt ngưỡng chia bốn."
+    },
+    {
+      "id": "VAP-A04-c-reason",
+      "title": "Dùng 0,05 cho từng chỉ số không thực hiện Bonferroni."
+    },
+    {
+      "id": "VAP-A05-a-reason",
+      "title": "0,25 là tỷ lệ 10/40; nó bỏ xác suất (1−p) của ca chặn nhầm."
+    },
+    {
+      "id": "VAP-A05-c-reason",
+      "title": "0,50 chỉ phù hợp ngưỡng này khi hai loại lỗi có cùng chi phí."
+    },
+    {
+      "id": "VAP-A05-d-reason",
+      "title": "0,80 đảo trọng số bằng cách đặt chi phí bỏ lọt lên tử số."
+    },
+    {
+      "id": "VAP-A06-a-reason",
+      "title": "1 là đạo hàm theo dự đoán, còn hai phép nhân phụ thuộc w."
+    },
+    {
+      "id": "VAP-A06-b-reason",
+      "title": "2 mới đi qua hệ số v, chưa đi qua x."
+    },
+    {
+      "id": "VAP-A06-c-reason",
+      "title": "6 là giá trị dự đoán, không phải đạo hàm."
+    },
+    {
+      "id": "VAP-B01-a-reason",
+      "title": "Điều kiện lọc bỏ 1 trước khi bình phương."
+    },
+    {
+      "id": "VAP-B01-b-reason",
+      "title": "Lần tạo danh sách đầu đã đọc hết bộ sinh."
+    },
+    {
+      "id": "VAP-B01-d-reason",
+      "title": "Giá trị 1 không thỏa x > 1."
+    },
+    {
+      "id": "VAP-B02-b-reason",
+      "title": "i trong thân hàm không được sao chép vào giá trị mặc định."
+    },
+    {
+      "id": "VAP-B02-c-reason",
+      "title": "Chỉ v được lưu sớm, không phải thành phần thứ hai i."
+    },
+    {
+      "id": "VAP-B02-d-reason",
+      "title": "Giá trị mặc định của v không đổi khi vòng lặp chạy tiếp."
+    },
+    {
+      "id": "VAP-B03-a-reason",
+      "title": "Đây là shape sau phép cộng, trước khi sum."
+    },
+    {
+      "id": "VAP-B03-b-reason",
+      "title": "Đây là kết quả nếu không giữ chiều đã cộng."
+    },
+    {
+      "id": "VAP-B03-c-reason",
+      "title": "axis=1 là chiều giữa, không phải chiều đầu."
+    },
+    {
+      "id": "VAP-B04-a-reason",
+      "title": "Đây là kết quả của RANK khi điểm 80 nhảy xuống hạng 3."
+    },
+    {
+      "id": "VAP-B04-c-reason",
+      "title": "Hai dòng đồng hạng được giữ cả hai, không gộp thành một dòng."
+    },
+    {
+      "id": "VAP-B04-d-reason",
+      "title": "Điểm 60 mang hạng 3, vượt điều kiện lọc."
+    },
+    {
+      "id": "VAP-B05-b-reason",
+      "title": "Đây là số dòng COUNT(*) của phép nối này, kể cả dòng NULL."
+    },
+    {
+      "id": "VAP-B05-c-reason",
+      "title": "Mất khách 2 và 3 nếu đưa điều kiện PAID vào WHERE sau nối."
+    },
+    {
+      "id": "VAP-B05-d-reason",
+      "title": "Đây là số đơn mọi trạng thái, không giới hạn PAID."
+    },
+    {
+      "id": "VAP-B06-a-reason",
+      "title": "Sắp cả luồng cần giữ n phần tử hoặc phải có bộ nhớ ngoài."
+    },
+    {
+      "id": "VAP-B06-b-reason",
+      "title": "Bỏ điểm lớn nhất làm mất ứng viên chắc chắn thuộc top k."
+    },
+    {
+      "id": "VAP-B06-d-reason",
+      "title": "Mỗi lần quét tốn O(k), nên chuỗi điểm tăng có thể tốn O(nk)."
+    },
+    {
+      "id": "VAP-B07-a-reason",
+      "title": "one_to_many kiểm vế trái duy nhất và inner có thể loại event không khớp."
+    },
+    {
+      "id": "VAP-B07-b-reason",
+      "title": "many_to_many cho phép cả hai phía lặp, làm 12 dòng X thành 24."
+    },
+    {
+      "id": "VAP-B07-c-reason",
+      "title": "Loại trùng im lặng có thể giữ nhầm bản ghi và không báo sai hợp đồng."
+    },
+    {
+      "id": "VAP-B08-a-reason",
+      "title": "12 ở phần trong của khoảng nên cả điều kiện cũ và đúng đều nhận."
+    },
+    {
+      "id": "VAP-B08-c-reason",
+      "title": "25 không chạm biên chung."
+    },
+    {
+      "id": "VAP-B08-d-reason",
+      "title": "−1 ở ngoài cả hai, không làm lộ lỗi đếm hai lần."
+    },
+    {
+      "id": "VAP-C01-b-reason",
+      "title": "Dùng toàn bảng để fit làm rò rỉ thống kê ngoài rò rỉ người bệnh."
+    },
+    {
+      "id": "VAP-C01-c-reason",
+      "title": "Đặc trưng khác vẫn có thể nhận diện người bệnh hoặc tương quan mạnh với trạng thái cũ."
+    },
+    {
+      "id": "VAP-C01-d-reason",
+      "title": "Phòng khám không phải đơn vị độc lập nếu cùng người xuất hiện ở cả hai tập."
+    },
+    {
+      "id": "VAP-C02-b-reason",
+      "title": "11/18 là trung bình hai F1 nhóm 8/9 và 1/3, tức macro-F1."
+    },
+    {
+      "id": "VAP-C02-c-reason",
+      "title": "5/6 là precision gộp 10/(10+2), bỏ FN."
+    },
+    {
+      "id": "VAP-C02-d-reason",
+      "title": "10/18 là recall gộp, bỏ FP."
+    },
+    {
+      "id": "VAP-C03-a-reason",
+      "title": "Cân bằng test đổi tỷ lệ nền, và 0,5 không nhất thiết thỏa năng lực xử lý."
+    },
+    {
+      "id": "VAP-C03-b-reason",
+      "title": "ROC-AUC tổng có ích nhưng không chỉ rõ hiệu quả tại số cảnh báo cho phép."
+    },
+    {
+      "id": "VAP-C03-d-reason",
+      "title": "Hai chỉ số này không cho biết có bao nhiêu cảnh báo đúng hay ca bị bỏ lọt."
+    },
+    {
+      "id": "VAP-C04-a-reason",
+      "title": "Quy tắc chuẩn cho phép nhìn chính vị trí hiện tại x2."
+    },
+    {
+      "id": "VAP-C04-c-reason",
+      "title": "x3 là mục tiêu tương lai, cho nhìn sẽ làm rò rỉ đáp án."
+    },
+    {
+      "id": "VAP-C04-d-reason",
+      "title": "Cửa sổ này bỏ quá khứ và thêm hai token tương lai."
+    },
+    {
+      "id": "VAP-C05-a-reason",
+      "title": "Đổi giọng không đưa bằng chứng bị thiếu vào ngữ cảnh."
+    },
+    {
+      "id": "VAP-C05-b-reason",
+      "title": "Vẫn còn lỗi tạo câu trả lời, nhưng khoảng cách truy xuất lớn và cần xử lý trước."
+    },
+    {
+      "id": "VAP-C05-c-reason",
+      "title": "Kéo dài đầu ra không bảo đảm câu trả lời có căn cứ."
+    },
+    {
+      "id": "VAP-C06-a-reason",
+      "title": "Lỗi train thấp đi kèm lỗi validation cao là dấu hiệu học quá sát train."
+    },
+    {
+      "id": "VAP-C06-c-reason",
+      "title": "Dùng test nhiều lần làm kết quả cuối lệch vì đã tối ưu theo nó."
+    },
+    {
+      "id": "VAP-C06-d-reason",
+      "title": "Quá đơn giản có thể underfit, cần đo thay vì suy ra từ độ sâu."
+    },
+    {
+      "id": "VAP-C07-b-reason",
+      "title": "Offline không xác minh độ trễ hoặc hành vi sản xuất."
+    },
+    {
+      "id": "VAP-C07-c-reason",
+      "title": "Chi phí không bắt được vi phạm p95 và tỷ lệ trả lại."
+    },
+    {
+      "id": "VAP-C07-d-reason",
+      "title": "So hai tuần khác nhau có thể nhiễu theo mùa hoặc thay đổi lượng truy cập."
+    },
+    {
+      "id": "VAP-C08-a-reason",
+      "title": "30 USD là phí mô hình lớn, chưa cộng 20 USD của tầng nhỏ."
+    },
+    {
+      "id": "VAP-C08-b-reason",
+      "title": "45 USD là kết quả khi chỉ tính tầng nhỏ cho 75% số yêu cầu; 25% phải chạy thêm mô hình lớn vẫn đã trả phí tầng nhỏ."
+    },
+    {
+      "id": "VAP-C08-d-reason",
+      "title": "140 USD coi mọi yêu cầu đều chạy mô hình lớn."
+    },
+    {
+      "id": "VAP-C09-a-reason",
+      "title": "30/60 chỉ so với hộp dự đoán."
+    },
+    {
+      "id": "VAP-C09-b-reason",
+      "title": "30/50 là mức che phủ hộp thật, chưa trừ phần dư của dự đoán."
+    },
+    {
+      "id": "VAP-C09-c-reason",
+      "title": "30/(60+50) đếm phần giao hai lần trong mẫu."
+    },
+    {
+      "id": "VAP-D01-a-reason",
+      "title": "Các quy định chỉ giới hạn những trường hợp xảy ra, không khẳng định sự tồn tại."
+    },
+    {
+      "id": "VAP-D01-b-reason",
+      "title": "Trạng thái không chờ có thể áp dụng cho nhiều việc ngoài thay mô hình."
+    },
+    {
+      "id": "VAP-D01-d-reason",
+      "title": "Đây là đảo mệnh đề, không suy ra được từ tiền đề."
+    },
+    {
+      "id": "VAP-D02-a-reason",
+      "title": "Phân tích theo có tham gia thật đưa tự chọn trở lại."
+    },
+    {
+      "id": "VAP-D02-c-reason",
+      "title": "Điểm trước–sau có thể đổi vì luyện ở nơi khác hoặc đề khác."
+    },
+    {
+      "id": "VAP-D02-d-reason",
+      "title": "Khác độ khó tạo thêm biến nhiễu mà phép so này không kiểm soát."
+    },
+    {
+      "id": "VAP-D03-a-reason",
+      "title": "Cảnh báo có ích nhưng quyền gửi vẫn tồn tại nếu mô hình hiểu sai."
+    },
+    {
+      "id": "VAP-D03-b-reason",
+      "title": "Câu chữ biến thể có thể không khớp danh sách từ khóa; điều đó không cấp quyền hợp lệ."
+    },
+    {
+      "id": "VAP-D03-c-reason",
+      "title": "Ẩn lỗi không ngăn hành động và làm giảm khả năng giám sát."
+    },
+    {
+      "id": "VAP-D04-b-reason",
+      "title": "Accuracy tổng có thể che nhóm bị bỏ lọt nhiều."
+    },
+    {
+      "id": "VAP-D04-c-reason",
+      "title": "Thay ngưỡng chung có thể giảm FNR cả hai nhưng chưa chắc giảm chênh lệch và có thể vượt tải."
+    },
+    {
+      "id": "VAP-D04-d-reason",
+      "title": "Không đo không làm lỗi biến mất; cần quản trị nhãn nhóm phù hợp quyền riêng tư."
+    }
+  ],
+  "essays": [
+    {
+      "id": "VAP-A-E01",
+      "prompt": "Đội rà soát có thể kiểm 100 phiếu/ngày. Với cùng một tập 1.000 phiếu gồm 80 ca gian lận, chính sách P gửi 100 phiếu và bắt đúng 50; Q cũng gửi 100 phiếu và bắt đúng 45. Hãy tính precision, recall cho hai chính sách, chọn chính sách theo mục tiêu bắt nhiều ca trong giới hạn và nêu một điều kiện khiến kết luận cần kiểm chứng lại.",
+      "rubric": [
+        "Tính đúng cả hai precision, nêu rõ mẫu số là 100 cảnh báo.",
+        "Tính đúng cả hai recall, nêu rõ mẫu số là 80 ca gian lận.",
+        "Chọn P theo giới hạn đã nêu và giải thích ít nhất một yếu tố khi triển khai lại."
+      ]
+    },
+    {
+      "id": "VAP-B-E01",
+      "prompt": "Pipeline nhận giao dịch có id và updated_at. Một id có thể đến nhiều lần và có thể trùng updated_at với payload khác nhau. Hãy mô tả quy tắc cập nhật xác định, cách chạy lại không nhân bản và hai ca kiểm thử, trong đó có một ca trùng timestamp.",
+      "rubric": [
+        "Nêu khóa duy nhất và quy tắc cập nhật khi timestamp khác nhau.",
+        "Nêu quy tắc xử lý timestamp bằng nhau có thể kiểm toán, cùng cơ chế chạy lại.",
+        "Mô tả hai ca kiểm thử có đầu vào và kết quả kỳ vọng, trong đó có timestamp bằng nhau."
+      ]
+    },
+    {
+      "id": "VAP-C-E01",
+      "prompt": "Trợ lý tra cứu quy định nội bộ trả lời đúng nhưng thường dẫn nhầm phiên bản quy định. Hãy thiết kế một bộ kiểm thử phân biệt chọn sai phiên bản với sinh sai nội dung từ nguồn đúng. Nêu dữ liệu cần gắn nhãn, hai chỉ số và một điều kiện dừng phát hành.",
+      "rubric": [
+        "Gắn nhãn phiên bản hiệu lực, thời điểm và đoạn bằng chứng cho mỗi câu hỏi.",
+        "Tách kiểm tỷ lệ tìm đúng phiên bản khỏi kiểm câu trả lời có căn cứ khi đã cung cấp đúng nguồn.",
+        "Đặt điều kiện dừng có thể đo và liên hệ hậu quả của nguồn hết hiệu lực."
+      ]
+    }
+  ]
+}

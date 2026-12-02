@@ -1,3 +1,14 @@
+# CURRENT CHECKPOINT — VinUni Advanced Exam Center · 02/12/2026
+
+- Nền mã nguồn lấy trực tiếp từ `origin/ai20k-practice-roadmap`, commit `17199ad9796a59f637cace8441cec0ba1743b2dc`. Giữ nguyên đồng hành AI20K trong Luyện thi và checkout `.github-update` đang có ghi chú riêng.
+- Phạm vi hoàn thành: audit nguồn và pilot 140% gồm 30 câu tự soạn, 27 trắc nghiệm + 3 tự luận. ID đã hoàn thành: VAP-A01–A06, VAP-B01–B08, VAP-C01–C09, VAP-D01–D04, VAP-A-E01, VAP-B-E01, VAP-C-E01. Thời lượng pilot 45 phút. Blueprint tổng hợp 60 câu/90 phút và kế hoạch 540 câu nằm trong `site/data/vinuni-plan-v1.json`; 11 đề đầy đủ đang chờ biên soạn.
+- ĐGNL-01 thực tế có 60 câu, A/B/C/D là 14/18/20/8; nguồn dùng 54 trắc nghiệm, 4 tự luận, 2 viết mã. Blueprint nội bộ chọn 54 trắc nghiệm và 6 tự luận ngắn. AI20K là nguồn mentor; repo không thấy giấy phép, nên chỉ tham chiếu cấu trúc và tự biên soạn. VinUni công bố các nhóm kỹ năng chung. Chưa có email hay đề cương chi tiết tháng 2/2027.
+- Luồng `#vinuni`: đảo phương án theo ID, khôi phục khi tải lại, tự nộp khi hết giờ, chấm khách 90/10, rubric tự đánh giá, lời giải và bài vận dụng sau nộp. Tiến độ riêng `vinuniV1`, báo lỗi lặp, thống kê thời gian/chủ đề và tạo lượt ôn từ tối đa sáu điểm yếu. Dùng chung Content Pack, bộ kiểm đáp án và hàm tính thang điểm. Điểm thử không cấp minh chứng Career và không thay thế bộ máy chấm phía Rust.
+- PASS: `npm run test:all` 113/113, `python tests/vinuni_knowledge.py` 18/18, `tests/vinuni_browser.py` ở 390/1440 px và `tests/ai20k_source_browser.py` ở 360/390/1440 px. Dấu vân tay lịch sử khớp. Các file ngân hàng gốc A–D, revisions và nội dung official không đổi. Xem `QUALITY_REPORT.md` cho kết quả regression và giới hạn.
+- Bước tiếp theo: chạy pilot với người học và kiểm tra các phương án nhiễu, thời lượng theo module và bài vận dụng chưa xem trước; dùng kết quả để mở batch 20–30 ID đầu của Advanced 02A. Chỉ số 140% hiện là mục tiêu thiết kế, chưa hiệu chuẩn. Chưa triển khai bản này.
+
+---
+
 # CURRENT CHECKPOINT — AI20K Practice Test companion · 01/12/2026
 
 - Trong Luyện thi AI → Bài kiểm tra luyện tập: mở AI20K gốc ở tab mới, xem lộ trình ôn đến 14/02/2027 (mốc giả định) và 12 câu do Lab tự soạn (8 nền, 4 nâng cao) có lời giải mở theo yêu cầu. Không nhúng trang, không sao chép đề, không thu tên hoặc đồng bộ điểm từ AI20K. Ngân hàng, chấm điểm và lịch sử của Lab giữ nguyên.

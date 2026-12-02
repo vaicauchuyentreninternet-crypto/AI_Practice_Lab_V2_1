@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "designReviews": {
+    "VAP-A01": [4, 3, 3, 2, 4],
+    "VAP-A02": [4, 4, 4, 2, 4],
+    "VAP-A03": [3, 3, 3, 4, 4],
+    "VAP-A04": [3, 3, 2, 3, 4],
+    "VAP-A05": [3, 3, 3, 4, 4],
+    "VAP-A06": [4, 4, 4, 2, 4],
+    "VAP-B01": [3, 3, 3, 2, 4],
+    "VAP-B02": [4, 4, 3, 2, 4],
+    "VAP-B03": [4, 3, 3, 2, 4],
+    "VAP-B04": [4, 3, 3, 3, 4],
+    "VAP-B05": [4, 4, 3, 4, 4],
+    "VAP-B06": [4, 4, 4, 3, 4],
+    "VAP-B07": [4, 4, 3, 4, 4],
+    "VAP-B08": [3, 3, 3, 3, 4],
+    "VAP-C01": [4, 4, 4, 5, 4],
+    "VAP-C02": [4, 3, 3, 3, 4],
+    "VAP-C03": [4, 4, 4, 5, 4],
+    "VAP-C04": [4, 3, 3, 2, 4],
+    "VAP-C05": [4, 4, 4, 5, 4],
+    "VAP-C06": [4, 3, 3, 4, 4],
+    "VAP-C07": [4, 4, 4, 5, 4],
+    "VAP-C08": [3, 3, 3, 4, 4],
+    "VAP-C09": [3, 3, 3, 3, 4],
+    "VAP-D01": [3, 3, 3, 3, 4],
+    "VAP-D02": [4, 4, 4, 5, 4],
+    "VAP-D03": [4, 4, 3, 5, 4],
+    "VAP-D04": [4, 4, 4, 5, 4],
+    "VAP-A-E01": [4, 4, 5, 5, null],
+    "VAP-B-E01": [4, 5, 5, 5, null],
+    "VAP-C-E01": [5, 5, 5, 5, null]
+  },
+  "packId": "vinuni-advanced-pilot",
+  "packVersion": "1.0.0",
+  "paperId": "pilot-140-v1",
+  "minutes": 45,
+  "difficultyIndex": 140,
+  "scoring": {
+    "total": 100,
+    "objectivePercent": 90
+  },
+  "modules": {
+    "A": 7,
+    "B": 9,
+    "C": 10,
+    "D": 4
+  },
+  "objective": 27,
+  "essay": 3,
+  "fullBlueprint": {
+    "minutes": 90,
+    "modules": {
+      "A": 14,
+      "B": 18,
+      "C": 20,
+      "D": 8
+    },
+    "objective": 54,
+    "essay": 6
+  },
+  "baseline": {
+    "index": 100,
+    "title": "AI20K ĐGNL-01",
+    "questionTypes": {
+      "mcq": 54,
+      "essay": 4,
+      "code": 2
+    },
+    "minutes": 90,
+    "modules": {
+      "A": 14,
+      "B": 18,
+      "C": 20,
+      "D": 8
+    },
+    "url": "https://hieubui2409.github.io/ai20k-exam-prep/"
+  },
+  "vinuniUrl": "https://vinuni.edu.vn/aithucchien/",
+  "difficultyDimensions": [
+    "Độ sâu kiến thức",
+    "Số khái niệm phối hợp",
+    "Số bước suy luận",
+    "Phân tích tình huống",
+    "Phương án nhiễu có cơ sở"
+  ],
+  "matrix": {
+    "A": [
+      "Mở rộng: đại số tuyến tính, SVD/PCA, tối ưu, gradient và lan truyền ngược",
+      "Mở rộng: xác suất, Bayes, suy luận thống kê, A/B test, kỳ vọng chi phí"
+    ],
+    "B": [
+      "Công bố ở mức nhóm: lập trình và dữ liệu cơ bản",
+      "Mở rộng: Python/OOP, iterator, NumPy/Pandas, SQL, tiền xử lý, thuật toán, kiểm thử và biên"
+    ],
+    "C": [
+      "Công bố ở mức nhóm: xử lý tình huống thực tiễn",
+      "Mở rộng: ML/DL, metric, CV/NLP, Transformer, LLM/RAG/Agent, đánh giá, MLOps và chi phí"
+    ],
+    "D": [
+      "Công bố ở mức nhóm: tư duy logic và xử lý tình huống thực tiễn",
+      "Mở rộng: nhân quả, an toàn AI, quyền riêng tư, công bằng và giám sát con người"
+    ]
+  },
+  "planned": [
+    {
+      "title": "Advanced 01",
+      "questions": 60,
+      "index": 120
+    },
+    {
+      "title": "Advanced 02A",
+      "questions": 60,
+      "index": 140
+    },
+    {
+      "title": "Advanced 02B",
+      "questions": 60,
+      "index": 140
+    },
+    {
+      "title": "Advanced 02C",
+      "questions": 60,
+      "index": 140
+    },
+    {
+      "title": "Advanced 02D",
+      "questions": 60,
+      "index": 140
+    },
+    {
+      "title": "Advanced 03",
+      "questions": 60,
+      "index": 160
+    },
+    {
+      "title": "Advanced 04",
+      "questions": 60,
+      "index": 180
+    },
+    {
+      "title": "Chuyên đề A",
+      "questions": 30,
+      "index": 140
+    },
+    {
+      "title": "Chuyên đề B",
+      "questions": 30,
+      "index": 140
+    },
+    {
+      "title": "Chuyên đề C",
+      "questions": 30,
+      "index": 140
+    },
+    {
+      "title": "Chuyên đề D",
+      "questions": 30,
+      "index": 140
+    }
+  ],
+  "extensions": {
+    "VAP-A01": {
+      "task": "Nếu ma trận là [[4, 1], [1, 4]], giữ một thành phần thì được bao nhiêu?",
+      "answer": "5/8 vì hai trị riêng là 5 và 3."
+    },
+    "VAP-A02": {
+      "task": "Nếu đổi hạng tử tuyến tính thành −6x, điểm sau một bước là gì?",
+      "answer": "(4, −1)."
+    },
+    "VAP-A03": {
+      "task": "Giữ tỷ lệ nền 2% và recall 90%, giảm báo nhầm còn 1%. Tỷ lệ thật mới?",
+      "answer": "180/(180+98)=90/139, khoảng 64,75%."
+    },
+    "VAP-A04": {
+      "task": "Với 5 chỉ số và α=0,05, p=0,011 có được kết luận theo Bonferroni không?",
+      "answer": "Không, ngưỡng mỗi chỉ số là 0,01."
+    },
+    "VAP-A05": {
+      "task": "Nếu chặn nhầm tốn 15 và bỏ lọt tốn 45 thì ngưỡng là gì?",
+      "answer": "15/(15+45)=0,25."
+    },
+    "VAP-A06": {
+      "task": "Giữ số liệu đề gốc nhưng w=−1. Gradient w là gì?",
+      "answer": "0 vì tiền kích hoạt âm và đạo hàm ReLU bằng 0."
+    },
+    "VAP-B01": {
+      "task": "Đổi điều kiện thành x > 4. next(g, −1) cho gì và các list sau ra sao?",
+      "answer": "(−1, [], [])."
+    },
+    "VAP-B02": {
+      "task": "Nếu vòng lặp range(0), danh sách kết quả là gì?",
+      "answer": "[]; không hàm nào được tạo hay gọi."
+    },
+    "VAP-B03": {
+      "task": "Nếu y có shape (1,4,2), phép cộng có chạy không?",
+      "answer": "Không, chiều cuối 3 và 2 khác nhau, không chiều nào bằng 1."
+    },
+    "VAP-B04": {
+      "task": "Nếu thêm ID 5 cũng đạt 80, tập ID mới là gì?",
+      "answer": "1, 2, 3, 5."
+    },
+    "VAP-B05": {
+      "task": "Thêm một đơn PAID cho khách 1. Vector mới là gì?",
+      "answer": "(2, 0, 0)."
+    },
+    "VAP-B06": {
+      "task": "Nếu n<k thì trả gì để vẫn đúng ngữ nghĩa ‘tối đa k’?",
+      "answer": "Trả toàn bộ n điểm."
+    },
+    "VAP-B07": {
+      "task": "Nếu bảng khách không có X và không khóa nào trùng, số event X còn lại?",
+      "answer": "12 dòng, với cột từ bảng khách bị thiếu."
+    },
+    "VAP-B08": {
+      "task": "Điều kiện đúng với [start,end) là gì?",
+      "answer": "start <= t < end."
+    },
+    "VAP-C01": {
+      "task": "Nếu test cần đại diện cho bệnh nhân lần đầu đến sau tháng 6, cần thêm ràng buộc nào?",
+      "answer": "Chọn người bắt đầu sau mốc cho test, giữ toàn bộ dòng của họ ngoài train."
+    },
+    "VAP-C02": {
+      "task": "Nếu chỉ số mục tiêu coi hai nhóm quan trọng bằng nhau, dùng đại lượng nào?",
+      "answer": "Macro-F1, lấy trung bình F1 mỗi nhóm."
+    },
+    "VAP-C03": {
+      "task": "Nếu đội tăng năng lực lên 400, cần làm gì trước khi đổi ngưỡng?",
+      "answer": "Đo precision, recall và chi phí ở top 400 trên tập đại diện; so với top 200."
+    },
+    "VAP-C04": {
+      "task": "Nếu hàng truy vấn ở x4, các khóa hợp lệ là gì?",
+      "answer": "x1, x2, x3 và x4."
+    },
+    "VAP-C05": {
+      "task": "Sau cải tiến recall tăng nhưng độ chính xác giảm. Kiểm thêm gì?",
+      "answer": "Vị trí, mức nhiễu và độ dài ngữ cảnh, rồi đối chiếu lỗi generator giữa các nhóm."
+    },
+    "VAP-C06": {
+      "task": "Nếu lỗi cả train và validation đều cao ở mọi độ sâu, kiểm thêm gì?",
+      "answer": "Kiểm tra nhãn, đặc trưng, giá trị thiếu và giả định mô hình trước khi kết luận do overfitting."
+    },
+    "VAP-C07": {
+      "task": "Canary p95=850 ms nhưng tỷ lệ trả lại tăng 1,4 điểm %. Có mở rộng không?",
+      "answer": "Không theo ngưỡng đã định, vì chỉ số thứ hai bị vi phạm."
+    },
+    "VAP-C08": {
+      "task": "Nếu fallback tăng lên 40%, chi phí mới cho 10.000 yêu cầu?",
+      "answer": "20+4.000·0,012=68 USD."
+    },
+    "VAP-C09": {
+      "task": "Nếu giao tăng lên 40 còn hai diện tích giữ nguyên, dự đoán đạt ngưỡng không?",
+      "answer": "Có, IoU=40/70=4/7, lớn hơn 0,40."
+    },
+    "VAP-D01": {
+      "task": "Nếu chỉ biết một số lần thay đã phê duyệt, có suy ra mọi lần thay đều không chờ không?",
+      "answer": "Không, lần thay không thuộc nhóm đã phê duyệt chưa bị ràng buộc bởi tiền đề thứ hai."
+    },
+    "VAP-D02": {
+      "task": "Nếu chỉ người đi ôn thực tế mới có điểm ghi nhận, ưu tiên xử lý gì?",
+      "answer": "Thu kết quả hai nhóm hoặc đánh giá sai lệch mất theo dõi trước khi diễn giải tác động."
+    },
+    "VAP-D03": {
+      "task": "Nếu luồng mới thực sự cần gửi tệp đã duyệt, thêm kiểm soát gì?",
+      "answer": "Kiểm danh tính, quyền đối với tệp và người nhận ở API; yêu cầu xác nhận gửi từ người có thẩm quyền."
+    },
+    "VAP-D04": {
+      "task": "Nếu nhóm Y chỉ có 10 dương tính thật, 3 bị bỏ lọt, cần ghi chú gì?",
+      "answer": "FNR 30% nhưng mẫu số nhỏ; cần khoảng bất định và bổ sung mẫu trước khi kết luận vững."
+    }
+  },
+  "sampleAnswers": {
+    "VAP-A-E01": "P có precision 50/100=50%, recall 50/80=62,5%; Q có 45% và 45/80=56,25%. Hai chính sách đều dùng hết 100 lượt duyệt; P bắt thêm 5 ca trên tập này. Cần kiểm dữ liệu theo ngày nếu tỷ lệ gian lận hoặc phân phối điểm thay đổi.",
+    "VAP-B-E01": "Lưu một dòng cho mỗi id, chỉ upsert nếu bản ghi mới hơn. Nếu timestamp bằng nhau, dùng thứ tự phát hành bất biến của nguồn hoặc đưa payload xung đột vào hàng đối soát; tránh dùng thứ tự nhận làm quyết định ngầm. Chạy lại một bản ghi giống hệt phải không đổi số dòng. Hai ca gồm gửi lại id và payload đã lưu, rồi hai payload khác nhau cùng id/timestamp.",
+    "VAP-C-E01": "Mỗi câu lưu mốc ngày áp dụng, ID tài liệu và đoạn chuẩn, gồm cả câu có hai phiên bản gần giống nhau. Đo tỷ lệ top-k chứa phiên bản còn hiệu lực; sau đó cấp nguồn chuẩn để đo tỷ lệ câu trả lời có dẫn chứng đúng. Ví dụ dừng phát hành nếu bất kỳ bài kiểm tra chính sách bắt buộc nào trích phiên bản hết hiệu lực."
+  }
+}

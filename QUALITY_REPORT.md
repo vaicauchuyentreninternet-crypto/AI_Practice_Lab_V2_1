@@ -1,3 +1,33 @@
+# Chất lượng pilot VinUni Advanced · 02/12/2026
+
+## Nguồn và phạm vi
+
+| Nguồn | Cách sử dụng |
+| --- | --- |
+| [VinUni · AI thực chiến](https://vinuni.edu.vn/aithucchien/) | Xác nhận đánh giá đầu vào gồm tư duy logic, lập trình và dữ liệu cơ bản, xử lý tình huống thực tiễn ở mức nhóm. Nguồn này chưa xác nhận đề chi tiết hoặc tỷ trọng tháng 2/2027. |
+| [AI20K ĐGNL-01 và chuyên đề](https://hieubui2409.github.io/ai20k-exam-prep/) | Đề mentor, mốc thiết kế 100%. Đối chiếu dữ liệu tĩnh có 6 đề tổng hợp và 12 chuyên đề. ĐGNL-01 gồm 60 câu/90 phút, A 14, B 18, C 20, D 8; 54 trắc nghiệm, 4 tự luận, 2 viết mã. |
+| [Repo nguồn AI20K](https://github.com/hieubui2409/ai20k-exam-prep) | Không tìm thấy file giấy phép ở bản rà soát. Bản pilot dùng câu hỏi và tình huống soạn độc lập. |
+
+## Bộ câu hỏi và kiểm tra
+
+| Phạm vi | Bằng chứng |
+| --- | --- |
+| Pilot A | 6 trắc nghiệm và 1 tự luận. Đáp án toán trắc nghiệm được kiểm tra độc lập bằng đại số số học, NumPy hoặc sai phân hữu hạn. Bài tự luận có ba tiêu chí và bài tham khảo. |
+| Pilot B | 8 trắc nghiệm và 1 tự luận. Chạy Python, NumPy, Pandas và SQLite để đối chiếu code, truy vấn, kích thước, biên và cardinality. Bài tự luận có ba tiêu chí và bài tham khảo. |
+| Pilot C | 9 trắc nghiệm và 1 tự luận. Đối chiếu tính toán micro-F1, chi phí và IoU; rà soát lập luận ở bài chia tập, attention, retrieval, canary và overfitting. Bài tự luận có ba tiêu chí và bài tham khảo. |
+| Pilot D | 4 trắc nghiệm. Rà soát suy luận tập hợp, thiết kế đối chứng, ranh giới quyền và tỷ lệ bỏ lọt; tính độc lập chênh lệch tỷ lệ bỏ lọt. |
+| Cấu trúc từng câu | 27/27 câu có bốn lựa chọn, đúng một ID đáp án, bốn giải thích, kiến thức nền, các bước giải, thuật ngữ, ví dụ, lỗi thường gặp, ứng dụng có điều kiện và bài vận dụng. Kiểm tra trùng nguyên văn đã chuẩn hóa với 800 câu cũ và trong pilot. |
+| Đánh giá từng ID | `designReviews` trong `site/data/vinuni-plan-v1.json` lưu 5 tiêu chí thiết kế theo từng câu. Phương án nhiễu không áp dụng cho tự luận. Các mục này là đánh giá biên soạn. |
+| Code/contract | Node 113/113, release 11/11, Python kiểm tra kiến thức VinUni 18/18, actionlint qua. Rust domain offline 20/20, gồm fixture đối chiếu thang 90/10 dùng chung với Node. Kiểm tra rubric đang chờ, rubric 0 điểm, thứ tự phương án và phục hồi hồ sơ cũ. |
+| Trình duyệt | Pilot Chromium 390/1440 px qua nộp tay/hết giờ, tải lại, lời giải, chấm tự luận, gợi ý ôn và xác nhận history cũ giữ nguyên. Companion AI20K qua luồng hồi quy ở 360/390/1440 px. Hai bộ `tests/browser.py` và `tests/corrections_browser.py` đạt, gồm bài lab Pyodide và chữa bài revision 5. |
+| Dữ liệu cũ | Git diff giữ nguyên ngân hàng, revisions và nội dung official. Dấu vân tay lịch sử khớp. |
+
+Pilot gồm 30 câu/45 phút và thang 90/10. Phương án dùng ID ổn định; giao diện chỉ hiện đáp án và rubric sau khi nộp. Bản tĩnh vẫn tải học liệu phía trình duyệt; sử dụng cho tự luyện. Điểm tự luận do người học tự đánh giá. Lượt ôn theo điểm yếu gợi ý biến thể để người học tự giải và đối chiếu.
+
+Chưa có đánh giá độc lập của mentor thứ hai hay số liệu người học để hiệu chuẩn 140%, xác nhận độc lập trùng nghĩa, hoặc chứng minh bốn đề 140% tương đương. Chưa có đủ nội dung cho 11 đề trong kế hoạch 540 câu. Chưa xác minh hoạt động trên backend Rust/PostgreSQL hoặc xuất bản production cho bản này.
+
+---
+
 # Quality update · P0.3 / P0.4
 
 96/96 Node and 11/11 release checks PASS; 72 prior frontend/content/fixture files match; history fingerprint match. Independent OpenSSL fixture validation PASS (not Rust verification). Migration-runner shell syntax PASS (not SQL verification). Rust and PostgreSQL NOT RUN. Router not mounted, no deployment.

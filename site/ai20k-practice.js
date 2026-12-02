@@ -32,7 +32,8 @@ export function ai20kPracticeCard(){
     + '<p>Nguồn ngoài do mentor soạn: 6 đề tổng hợp (60 câu, 90 phút) và 12 chuyên đề (30 câu, 45 phút). Đây là đề luyện, không phải đề thi thật.</p>'
     + '<p class="small">Muốn xem đáp án ngay, chọn <strong>Luyện kiến thức</strong> ở trang gốc. Ở <strong>Luyện đề</strong>, nộp bài mới mở phần chữa. Với bài tự luận hoặc viết code, đối chiếu bài tham khảo và tiêu chí chấm nếu có.</p>'
     + '<p class="small muted">Điểm và tiến độ lưu bên AI20K, không đồng bộ với AI Practice Lab.</p>'
-    + '<p><a class="btn" href="'+AI20K_URL+'" target="_blank" rel="noopener noreferrer">Mở bộ đề AI20K gốc (tab mới)</a></p>'
+    + '<div class="actions"><a class="btn" href="'+AI20K_URL+'" target="_blank" rel="noopener noreferrer">Mở bộ đề AI20K gốc (tab mới)</a>'
+    + '<a class="btn" href="#vinuni">Mở VinUni Advanced Exam Center</a></div>'
     + '<details><summary>Lộ trình ôn đến 14/02/2027 (mốc giả định)</summary>'
     + '<p>Nhịp chính: 6 ngày × 3 tiếng, ngày còn lại ôn nhẹ 60–90 phút. Ngày thường: 50 phút vá một lỗ hổng, 50 phút làm bài có giờ, 50 phút chữa và giải biến thể, 30 phút nghỉ xen giữa. Ngày thi thử: 90 phút làm bài, 75 phút chữa và 15 phút nghỉ.</p><ol>'
     + phases.map(([date,label,body])=>'<li><strong>'+esc(date)+' · '+esc(label)+'</strong><p>'+esc(body)+'</p></li>').join('')
