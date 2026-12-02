@@ -1,3 +1,11 @@
+# Chất lượng tích hợp AI20K · 02/12/2026
+
+- Đọc dữ liệu trực tiếp từ [repo AI20K của tác giả](https://github.com/hieubui2409/ai20k-exam-prep), ở revision cố định. Kiểm tra đủ 18 đề/720 ID và có thể đạt đúng tổng điểm gốc trên cả 18 đề khi cung cấp khóa và hoàn tất rubric. Kết quả này kiểm tra hành vi chấm và cấu trúc; chưa rà độc lập từng đáp án nguồn.
+- Kiểm thử trình duyệt qua luồng mở đề, chọn đáp án, nhập số hoặc kết quả, viết tự luận/mã dưới dạng văn bản, khôi phục khi tải lại, tự nộp, xem giải thích và lưu rubric. Kiểm tra dữ liệu GitHub thực xác nhận 18 đề và 60 câu của ĐGNL-01 trong giao diện Lab.
+- Nguồn cần truy cập HTTPS khi mở danh mục. Thời gian và điểm dùng cấu hình của từng đề nguồn. Dữ liệu làm bài lưu trong trình duyệt, tách khỏi hồ sơ chính và khỏi trang AI20K gốc. Bản này chưa triển khai.
+
+---
+
 # Chất lượng pilot VinUni Advanced · 02/12/2026
 
 ## Nguồn và phạm vi

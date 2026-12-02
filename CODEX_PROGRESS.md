@@ -1,3 +1,13 @@
+# CURRENT CHECKPOINT — Làm đề AI20K trong Lab · 02/12/2026
+
+- Tích hợp `#ai20k` trên nền pilot VinUni `3f19a4f`. Từ Luyện thi → Bài kiểm tra luyện tập chọn “Làm 18 đề AI20K trong Lab”. Trình duyệt tải bản nguồn cố định `85b785b43800d32e0b04e257ea95eef5e330142b` từ GitHub tác giả, tách JSON, kiểm tra dữ liệu và hiển thị bằng giao diện Lab.
+- Đủ 6 đề tổng hợp, 12 đề chuyên đề, 720 câu trong bản nguồn: 579 trắc nghiệm, 67 điền số, 29 điền kết quả, 31 tự luận và 14 viết mã. Giữ điểm từng câu, thời lượng và rubric gốc. Hai loại bài mở chờ người học tự chấm. Mã viết được lưu như văn bản.
+- Lịch sử AI20K lưu riêng theo ứng dụng, phiên bản nguồn và tài khoản trên trình duyệt. Ngân hàng 800 câu, điểm VinUni, Career và lịch sử cũ giữ nguyên. Repo Lab chứa trình đọc nguồn và kiểm thử, không kèm bản sao ngân hàng AI20K.
+- Kiểm tra: Node 116/116 khi chạy kèm snapshot nguồn ở ngoài repo, release 11/11, actionlint qua; Chromium xác nhận cả 5 kiểu câu, hết giờ, phục hồi và tự chấm ở 390/1440 px. Chromium tải trực tiếp GitHub, thấy đủ danh mục và mở ĐGNL-01 đủ 60 câu. Hồi quy pilot VinUni qua; companion AI20K qua khi chạy lại riêng sau một lần lỗi chờ giao diện trong luồng chạy song song.
+- Bản này ở checkout cục bộ. Bước tiếp theo nếu cần chia sẻ là push nhánh hiện tại và kiểm tra workflow trước khi đưa lên bản public.
+
+---
+
 # CURRENT CHECKPOINT — VinUni Advanced Exam Center · 02/12/2026
 
 - Nền mã nguồn lấy trực tiếp từ `origin/ai20k-practice-roadmap`, commit `17199ad9796a59f637cace8441cec0ba1743b2dc`. Giữ nguyên đồng hành AI20K trong Luyện thi và checkout `.github-update` đang có ghi chú riêng.
