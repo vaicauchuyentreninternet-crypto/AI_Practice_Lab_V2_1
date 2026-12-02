@@ -1,3 +1,12 @@
+# CURRENT CHECKPOINT — Lộ trình AI20K 95–100 hằng ngày · 02/12/2026
+
+- Mở `#ai20k/plan` từ Luyện thi → Bài kiểm tra luyện tập hoặc danh mục AI20K. Lịch 70 ngày từ 02/12/2026 đến hết 09/02/2027 có 6 đề tổng hợp, 12 đề chuyên đề, 52 buổi luyện/ôn và thời lượng chi tiết cho từng việc. Tổng dự kiến 7.105 phút. Đề tổng hợp 145 phút gồm chữa; chuyên đề 105 phút gồm chữa; buổi còn lại 40–110 phút.
+- Bộ bài ngắn tối đa 8 câu/20 phút, ưu tiên lỗi đến hạn ôn, lỗi lặp và câu ít gặp. Bảo toàn đề tổng hợp chưa làm. Lưu đề ngắn theo ID câu đã chọn, bài nộp và mốc hoàn tất ôn theo từng ngày. Tiến độ AI20K lưu trong trình duyệt.
+- Đo mục tiêu bằng lượt đầu E05 từ 04/02 và E06 từ 08/02, đạt ít nhất 95/100 cả hai sau khi hoàn tất rubric, nộp trước 00:00 ngày 10/02 theo giờ Việt Nam. Lượt đã dùng trước mốc được phân loại riêng. Đây là chuẩn theo dõi luyện tập.
+- Kiểm tra Node 119/119 có snapshot nguồn, release 11/11, Chromium qua lịch 70 ngày, mở đề, làm/lưu bộ ngắn, đánh dấu chữa, tải lại và dữ liệu GitHub thực. Hồi quy VinUni đạt; dấu vân tay lịch sử giữ nguyên. Bản này chưa push hoặc deploy.
+
+---
+
 # CURRENT CHECKPOINT — Làm đề AI20K trong Lab · 02/12/2026
 
 - Tích hợp `#ai20k` trên nền pilot VinUni `3f19a4f`. Từ Luyện thi → Bài kiểm tra luyện tập chọn “Làm 18 đề AI20K trong Lab”. Trình duyệt tải bản nguồn cố định `85b785b43800d32e0b04e257ea95eef5e330142b` từ GitHub tác giả, tách JSON, kiểm tra dữ liệu và hiển thị bằng giao diện Lab.

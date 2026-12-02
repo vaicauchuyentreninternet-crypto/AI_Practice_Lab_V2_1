@@ -31,7 +31,9 @@ questions = [
 ]
 demo = dict(id='E01', kind='full', code='E01', title='Đề kiểm thử', duration_minutes=1,
             total_points=5, questions=questions)
-fixtures = '<script>const EXAMS=' + json.dumps([demo]) + ';throw Error("Must not execute")</script>'
+topic = dict(id='T01', kind='topic', code='T01', title='Chuyên đề kiểm thử', duration_minutes=45,
+             total_points=1, questions=[dict(questions[0], id='TQ1')])
+fixtures = '<script>const EXAMS=' + json.dumps([demo, topic]) + ';throw Error("Must not execute")</script>'
 SOURCE = 'https://raw.githubusercontent.com/hieubui2409/ai20k-exam-prep/**/index.html'
 SITE = Path(__file__).resolve().parents[1] / 'site'
 server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=SITE))
@@ -89,6 +91,40 @@ try:
             expect(page.locator('#ai20k-score')).to_contain_text('Điểm đã tính: 5/5')
             assert not errors, errors
             ctx.close()
+        ctx = browser.new_context(viewport={'width': 390, 'height': 900}, reduced_motion='reduce')
+        ctx.route(SOURCE, lambda route: route.fulfill(
+            body=fixtures, content_type='text/html', headers={'access-control-allow-origin': '*'},
+        ))
+        page = ctx.new_page()
+        page.goto(base + '#ai20k')
+        page.get_by_role('link', name='Lộ trình hằng ngày 95–100').click()
+        expect(page.locator('h1')).to_have_text('Lộ trình AI20K 95–100')
+        expect(page.locator('a[href^="#ai20k/plan/"][aria-current]')).to_have_count(1)
+        expect(page.locator('section li > a[href^="#ai20k/plan/"]')).to_have_count(70)
+        page.goto(base + '#ai20k/plan/2026-12-02')
+        expect(page.locator('#ai20k-day-title')).to_contain_text('02/12/2026')
+        expect(page.get_by_role('link', name='Mở E01 · Đề kiểm thử')).to_be_visible()
+        page.goto(base + '#ai20k/plan/2026-12-03')
+        expect(page.locator('#ai20k-day-title')).to_contain_text('03/12/2026')
+        page.get_by_role('checkbox', name='Đã hoàn tất phần ôn và chữa bài ngày này').check()
+        expect(page.locator('#ai20k-save-status')).to_have_text('Đã đánh dấu hoàn tất.')
+        page.reload()
+        expect(page.locator('#ai20k-day-title')).to_contain_text('03/12/2026', timeout=15000)
+        expect(page.locator('#ai20k-day-done')).to_be_checked()
+        page.get_by_role('link', name='Làm bài tập ngày này', exact=False).click()
+        page.get_by_role('button', name='Bắt đầu làm đề').click()
+        page.locator('[data-choice="C"]').click()
+        page.get_by_role('button', name='Nộp bài', exact=True).click()
+        page.get_by_role('button', name='Xác nhận nộp', exact=True).click()
+        expect(page.locator('#ai20k-score')).to_contain_text('Điểm đã tính: 1/1')
+        page.reload()
+        expect(page.locator('#ai20k-score')).to_contain_text('Điểm đã tính: 1/1')
+        page.get_by_role('link', name='Về lộ trình', exact=True).click()
+        expect(page.locator('#ai20k-day-title')).to_contain_text('03/12/2026')
+        expect(page.get_by_role('link', name='Xem lượt nộp gần nhất')).to_be_visible()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        ctx.close()
+        print('PASS 70-day plan, daily exercises, saved review checkbox and daily history')
         if os.environ.get('AI20K_VERIFY_UPSTREAM') == '1':
             page = browser.new_page(viewport={'width': 390, 'height': 900})
             page.goto(base + '#ai20k')

@@ -1,3 +1,12 @@
+# Chất lượng lộ trình AI20K 95–100 · 02/12/2026
+
+- Kiểm tra đúng 70 ngày từ 02/12/2026 đến hết 09/02/2027 và mỗi đề E01–E06/T01–T12 được xếp đúng một lần. Thời gian từng ngày bằng tổng các phần đã liệt kê.
+- Node 119/119 gồm mốc thời gian Việt Nam, bộ luyện giữ đề tổng hợp chưa dùng, ưu tiên lỗi vừa đến hạn và phục hồi đúng ID. Xác nhận điểm dưới 95, lượt đã dùng sớm, quá hạn và tự luận chưa chấm được báo riêng.
+- Chromium qua danh mục nguồn thật đủ 18 đề/720 câu và luồng lịch hằng ngày: mở đề, hoàn tất bộ ngắn, tải lại lịch sử và lưu đánh dấu chữa. Hồi quy VinUni qua; release 11/11 và dấu vân tay lịch sử khớp.
+- Mức 95–100 là mục tiêu học. Lab theo dõi E05/E06 theo điểm bài làm và rubric tự chấm. Chưa đo mức cải thiện của người học hay triển khai phiên bản này lên GitHub Pages.
+
+---
+
 # Chất lượng tích hợp AI20K · 02/12/2026
 
 - Đọc dữ liệu trực tiếp từ [repo AI20K của tác giả](https://github.com/hieubui2409/ai20k-exam-prep), ở revision cố định. Kiểm tra đủ 18 đề/720 ID và có thể đạt đúng tổng điểm gốc trên cả 18 đề khi cung cấp khóa và hoàn tất rubric. Kết quả này kiểm tra hành vi chấm và cấu trúc; chưa rà độc lập từng đáp án nguồn.

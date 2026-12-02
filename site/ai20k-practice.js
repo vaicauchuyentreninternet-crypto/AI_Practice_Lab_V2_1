@@ -34,6 +34,7 @@ export function ai20kPracticeCard(){
     + '<p class="small muted">Bài làm ở trang AI20K gốc không đồng bộ với AI Practice Lab. Lượt làm trong Lab có lịch sử riêng.</p>'
     + '<div class="actions"><a class="btn" href="'+AI20K_URL+'" target="_blank" rel="noopener noreferrer">Mở bộ đề AI20K gốc (tab mới)</a>'
     + '<a class="btn primary" href="#ai20k">Làm 18 đề AI20K trong Lab</a>'
+    + '<a class="btn" href="#ai20k/plan">Lộ trình hằng ngày 95–100</a>'
     + '<a class="btn" href="#vinuni">Mở VinUni Advanced Exam Center</a></div>'
     + '<details><summary>Lộ trình ôn đến 14/02/2027 (mốc giả định)</summary>'
     + '<p>Nhịp chính: 6 ngày × 3 tiếng, ngày còn lại ôn nhẹ 60–90 phút. Ngày thường: 50 phút vá một lỗ hổng, 50 phút làm bài có giờ, 50 phút chữa và giải biến thể, 30 phút nghỉ xen giữa. Ngày thi thử: 90 phút làm bài, 75 phút chữa và 15 phút nghỉ.</p><ol>'

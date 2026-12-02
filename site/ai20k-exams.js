@@ -1,7 +1,9 @@
-import {button, el, esc, title} from './core.js';
+import {button, day, el, esc, title} from './core.js';
 import {user} from './cloud.js';
 import {AI20K_URL} from './ai20k-practice.js';
 import {isWritten, loadSource, newAttempt, sourceRevision, sourceScore} from './ai20k-catalog.js';
+import {dailyPaper, dateFromDailyId} from './ai20k-daily.js';
+import {ai20kPlanPage} from './ai20k-plan-page.js';
 
 const storeKey = () => 'apl-ai20k:' + new URL('.', import.meta.url).pathname + ':' + (user?.id ?? 'guest') + ':' + sourceRevision;
 const empty = () => ({active: null, history: []});
@@ -41,18 +43,19 @@ const saveStatus = '<p id="ai20k-save-status" role="status"></p>';
 const block = text => '<div style="white-space:pre-wrap;overflow-wrap:anywhere">' + esc(text) + '</div>';
 const examLink = attempt => 'ai20k/result/' + attempt.started;
 
-function catalog(exams, progress) {
+function catalog(exams, progress, resolveExam) {
   const main = el('main');
   const count = exams.reduce((sum, exam) => sum + exam.questions.length, 0);
   main.innerHTML = title('Nguồn học liệu ngoài', 'Bộ đề AI20K',
     exams.length + ' đề · ' + count + ' câu tải trực tiếp từ GitHub của tác giả. Điểm theo đề nguồn, tiến độ lưu trên trình duyệt này.') +
-    '<p>Bộ đề mentor soạn để luyện tập. ' + original + '.</p>' + saveStatus +
+    '<p>Bộ đề mentor soạn để luyện tập. ' + original + '.</p><p>' +
+    button('ai20k/plan', 'Lộ trình hằng ngày 95–100', true) + '</p>' + saveStatus +
     (progress.active ? '<p>' + button('ai20k/exam/' + progress.active.examId, 'Tiếp tục đề đang làm', true) + '</p>' : '') +
     ['full', 'topic'].map(kind => '<section class="section"><h2>' + (kind === 'full' ? 'Đề tổng hợp' : 'Đề chuyên đề') + '</h2>' +
       exams.filter(exam => exam.kind === kind).map(exam => '<p>' + button('ai20k/exam/' + exam.id, exam.code + ' · ' + exam.title) +
         ' <small>' + exam.questions.length + ' câu · ' + exam.duration_minutes + ' phút</small></p>').join('') + '</section>').join('') +
     '<section class="section"><h2>Lịch sử AI20K</h2>' + (progress.history.map(attempt => {
-      const exam = exams.find(item => item.id === attempt.examId);
+      const exam = resolveExam(attempt.examId, attempt);
       if (!exam) return '';
       return '<p>' + button(examLink(attempt), exam.code + ' · ' + new Date(attempt.submitted).toLocaleString('vi-VN')) + '</p>';
     }).join('') || '<p>Chưa có bài đã nộp.</p>') + '</section>';
@@ -170,7 +173,8 @@ function resultPage(exam, attempt, progress) {
   const byId = new Map(exam.questions.map(q => [q.id, q]));
   const main = el('main');
   main.innerHTML = title(exam.code, 'Kết quả AI20K · ' + exam.title) + '<p id="ai20k-score" aria-live="polite"></p>' +
-    saveStatus + '<p>' + button('ai20k', 'Về bộ đề AI20K') + '</p>' +
+    saveStatus + '<div class="actions">' + button('ai20k', 'Về bộ đề AI20K') +
+    button(dateFromDailyId(exam.id) ? 'ai20k/plan/' + dateFromDailyId(exam.id) : 'ai20k/plan', 'Về lộ trình') + '</div>' +
     '<section class="stack"><h2>Chữa bài</h2>' + attempt.order.map((id, index) => {
       const q = byId.get(id);
       const options = q.type === 'mcq' ? new Map(q.options.map(o => [o.key, o.text])) : null;
@@ -221,15 +225,20 @@ export async function ai20kExamsPage(view, id) {
   }
   if (route !== location.hash) return;
   const progress = readProgress();
+  const resolveExam = (key, saved = null) => {
+    const date = dateFromDailyId(key);
+    return date ? dailyPaper(exams, progress, date, day(), saved) : exams.find(exam => exam.id === key);
+  };
   if (progress.active && Date.now() >= progress.active.deadline) { finish(progress); return; }
+  if (view === 'plan') { ai20kPlanPage(exams, progress, id, saveProgress); return; }
   if (view === 'exam') {
-    const exam = exams.find(exam => exam.id === id);
+    const exam = resolveExam(id, progress.active?.examId === id ? progress.active : null);
     if (exam) { examPage(exam, progress); return; }
   }
   if (view === 'result') {
     const attempt = progress.history.find(row => String(row.started) === id);
-    const exam = exams.find(exam => exam.id === attempt?.examId);
+    const exam = attempt && resolveExam(attempt.examId, attempt);
     if (exam) { resultPage(exam, attempt, progress); return; }
   }
-  catalog(exams, progress);
+  catalog(exams, progress, resolveExam);
 }
