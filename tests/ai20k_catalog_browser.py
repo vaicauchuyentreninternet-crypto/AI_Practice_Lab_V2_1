@@ -15,15 +15,22 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 def item(id, kind, **details):
-    return dict(id=id, type=kind, module='A', points=1, prompt=f'Câu {id}', explanation='Lời giải mẫu', **details)
+    return dict(id=id, type=kind, module='A', points=1, prompt=f'Câu {id}', explanation='Lời giải mẫu') | details
 
 
 def written(id, kind):
     return item(id, kind, model_answer='Bài mẫu kiểm thử', rubric=[dict(criterion='Có lập luận', points=1)])
 
 
+table = '| Giá trị | Kết quả |\n| --- | --- |\n| $x^2$ | 4 |'
+diagram = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 45" onload="throw Error(1)">'
+           '<circle cx="20" cy="20" r="8"/><image href="https://example.invalid/tracker"/>'
+           '<text x="34" y="24">Mẫu</text></svg>')
 questions = [
-    item('Q1', 'mcq', options=[dict(key=k, text=f'Phương án {k}') for k in 'ABCD'], answer='C'),
+    item('Q1', 'mcq', options=[dict(key=k, text=f'Phương án {k}: $x^2$') for k in 'ABCD'], answer='C',
+         prompt=r'Cho $f(x) = (2x + 1)^3$. Giá trị đạo hàm $f\prime(1)$ là:' + '\n\n' + table,
+         long=table + '\n\n' + r'$$\frac{1}{2}$$' + '\n\n' + diagram +
+         '\n\n```python\nprice = "$4"\n```'),
     item('Q2', 'numeric', value=0.125, tol=0.001),
     item('Q3', 'output', value='Alpha\nBeta', accept=[], ignore_case=True),
     written('Q4', 'essay'),
@@ -42,7 +49,7 @@ base = f'http://127.0.0.1:{server.server_port}/'
 try:
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.environ.get('PLAYWRIGHT_CHROMIUM_EXECUTABLE'))
-        for width in (390, 1440):
+        for width in (390, 768, 1440):
             ctx = browser.new_context(viewport={'width': width, 'height': 900}, reduced_motion='reduce')
             ctx.route(SOURCE, lambda route: route.fulfill(
                 body=fixtures, content_type='text/html', headers={'access-control-allow-origin': '*'},
@@ -63,6 +70,12 @@ try:
                 page.locator('#ai20k-jump button').nth(i).click()
                 prompt = page.locator('#ai20k-prompt').inner_text()
                 if 'Trắc nghiệm' in prompt:
+                    expect(page.locator('#ai20k-question .exam-content > p math')).to_have_count(2)
+                    expect(page.locator('#ai20k-question th')).to_have_count(2)
+                    expect(page.locator('#ai20k-question td math')).to_be_visible()
+                    expect(page.locator('[data-choice="C"] math')).to_be_visible()
+                    expect(page.locator('#ai20k-question .exam-content > p')).not_to_contain_text('$')
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                     page.locator('[data-choice="C"]').click()
                 elif 'Điền số' in prompt:
                     page.locator('#ai20k-answer').fill('12,5%')
@@ -82,6 +95,15 @@ try:
                 page.clock.fast_forward(61_000)
             expect(page.locator('#ai20k-score')).to_contain_text('Điểm đã tính: 3/5')
             expect(page.locator('#ai20k-score')).to_contain_text('2 điểm chờ tự chấm')
+            review = page.locator('details.panel').filter(has_text='Trắc nghiệm')
+            review.locator('summary').first.click()
+            review.get_by_text('Giải thích chi tiết từ nguồn', exact=True).click()
+            expect(review.locator('details th')).to_have_count(2)
+            expect(review.locator('math[display="block"]')).to_be_visible()
+            expect(review.locator('svg.exam-diagram circle')).to_be_visible()
+            expect(review.locator('svg image,svg[onload]')).to_have_count(0)
+            expect(review.locator('pre code')).to_have_text('price = "$4"\n')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             for form in page.locator('[data-rubric]').all():
                 form.locator('xpath=..').locator('summary').first.click()
                 form.locator('input').check()
@@ -146,15 +168,49 @@ try:
         page.close()
         print('PASS four VinUni topic papers, 30-slot exam, and separate persistent result')
         if os.environ.get('AI20K_VERIFY_UPSTREAM') == '1':
-            page = browser.new_page(viewport={'width': 390, 'height': 900})
-            page.goto(base + '#ai20k')
-            expect(page.get_by_text('18 đề · 720 câu', exact=False)).to_be_visible(timeout=25000)
-            expect(page.locator('main a[href^="#ai20k/exam/"]')).to_have_count(18)
-            page.locator('main a[href="#ai20k/exam/E01"]').click()
-            page.get_by_role('button', name='Bắt đầu làm đề').click()
-            expect(page.locator('#ai20k-jump button')).to_have_count(60)
-            print('PASS live GitHub source: 18 papers, 720 questions, E01 renders 60 slots')
-        print('PASS AI20K integration at 390 and 1440 px: all five types, reload, timing, grading and persisted rubric')
+            for width in (390, 768, 1440):
+                page = browser.new_page(viewport={'width': width, 'height': 900})
+                page.goto(os.environ.get('AI20K_SITE_URL', base) + '#ai20k')
+                page.set_default_timeout(15000)
+                errors = []
+                page.on('pageerror', lambda error: errors.append(str(error)))
+                expect(page.get_by_text('18 đề · 720 câu', exact=False)).to_be_visible(timeout=25000)
+                expect(page.locator('main a[href^="#ai20k/exam/"]')).to_have_count(18)
+                page.locator('main a[href="#ai20k/exam/E01"]').click()
+                page.get_by_role('button', name='Bắt đầu làm đề').click()
+                expect(page.locator('#ai20k-jump button')).to_have_count(60)
+                order = page.evaluate("""() => {
+                    const key = Object.keys(localStorage).find(key => key.startsWith('apl-ai20k:'));
+                    return JSON.parse(localStorage.getItem(key)).active.order;
+                }""")
+                page.locator('#ai20k-jump button').nth(order.index('E01-A06')).click()
+                prompt = page.locator('#ai20k-question .exam-content').first
+                expect(prompt).to_contain_text('Giá trị đạo hàm')
+                expect(prompt.locator('math')).to_have_count(2)
+                expect(prompt.locator('msup')).to_have_count(2)
+                expect(prompt.locator('msup').first).to_be_visible()
+                snapshots = os.environ.get('AI20K_SCREENSHOTS')
+                if snapshots:
+                    prompt.screenshot(path=Path(snapshots) / f'formula-{width}.png')
+                page.locator('#ai20k-jump button').nth(order.index('E01-A09')).click()
+                table_view = page.locator('#ai20k-question .exam-table-scroll').first
+                expect(table_view.locator('th').first).to_be_visible()
+                expect(table_view.locator('tbody td').first).to_be_visible()
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                if snapshots:
+                    table_view.screenshot(path=Path(snapshots) / f'table-{width}.png')
+                page.get_by_role('button', name='Nộp bài', exact=True).click()
+                page.get_by_role('button', name='Xác nhận nộp', exact=True).click()
+                review = page.locator('details.panel').nth(order.index('E01-A02'))
+                review.locator('summary').first.click()
+                review.get_by_text('Giải thích chi tiết từ nguồn', exact=True).click()
+                expect(review.locator('table th').first).to_be_visible()
+                expect(review.locator('table math').first).to_be_visible()
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                assert not errors, errors
+                page.close()
+            print('PASS live GitHub source: 18 papers, 720 questions, E01 formula and tables on three widths')
+        print('PASS AI20K integration at 390/768/1440 px: five types, formatting, reload, timing, grading and rubric')
         browser.close()
 finally:
     server.shutdown()

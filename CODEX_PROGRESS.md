@@ -1,3 +1,11 @@
+# CURRENT CHECKPOINT — Hiển thị công thức và bảng AI20K · 02/12/2026
+
+- Hiển thị Markdown, bảng cuộn ngang, công thức MathML, khối mã và hình SVG đã lọc trong đề và lời giải. Kiểm chứng trực tiếp với E01-A06 (công thức), E01-A09 (bảng đề) và E01-A02 (bảng lời giải). Các khối Mermaid hiển thị dưới dạng mã nguồn.
+- Node 125/125 với snapshot nguồn: 6.444 trường của 720 câu, 9.263 công thức, 784 bảng và 661 khối mã được kiểm tra tự động. Release 11/11. Chromium qua đề và chữa bài ở 390/768/1440 px, lộ trình 70 ngày và hồi quy VinUni. Không sửa ngân hàng và lịch sử.
+- Nhánh phát triển `ai20k-practice-roadmap`, phát hành Pages từ `master` của `origin`. Bước tiếp theo: chờ workflow Pages và kiểm tra lại các câu mẫu trên bản công khai.
+
+---
+
 # CURRENT CHECKPOINT — 120 câu chuyên đề VinUni và lộ trình AI20K · 02/12/2026
 
 - Hoàn thiện bốn đề A–D ở `#vinuni-topics`: 30 câu/đề, 45 phút, 29 trắc nghiệm và 1 tự luận theo thang 90/10. Tổng 120 ID và đề bài khác nhau sau chuẩn hóa. Tái sử dụng nguyên 30 câu pilot, thêm 90 câu gồm VT-A01–A23, VT-B01–B21, VT-C01–C20, VT-D01–D25 và VT-D-E01.

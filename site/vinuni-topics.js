@@ -22,7 +22,7 @@ export function topicPapers(pilot, plan, additions) {
   return validateExams([...letters].map(module => {
     const seeded = pilot.questions.filter(q => q.id.startsWith('VAP-' + module)).map(q => {
       const answer = q.options.findIndex(option => q.correctOptionIds.includes(option.optionId));
-      const prompt = q.code ? q.prompt + '\n\n' + q.code : q.prompt;
+      const prompt = q.code ? q.prompt + '\n\n```\n' + q.code + '\n```' : q.prompt;
       const lesson = [q.teaching.concept, ...q.teaching.steps, q.teaching.workedExample,
         'Vận dụng: ' + plan.extensions[q.id].task, 'Đối chiếu: ' + plan.extensions[q.id].answer].join('\n\n');
       return objective(q.id, module, prompt, q.options.map(o => o.text), answer, q.options.map(o => o.explanation), lesson);

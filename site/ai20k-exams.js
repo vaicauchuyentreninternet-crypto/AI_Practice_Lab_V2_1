@@ -5,6 +5,7 @@ import {isWritten, loadSource, newAttempt, sourceRevision, sourceScore} from './
 import {dailyPaper, dateFromDailyId} from './ai20k-daily.js';
 import {ai20kPlanPage} from './ai20k-plan-page.js';
 import {loadTopics} from './vinuni-topics.js';
+import {examContent, examInline} from './exam-content.js';
 
 const profileScope = () => new URL('.', import.meta.url).pathname + ':' + (user?.id ?? 'guest');
 const storeKey = () => 'apl-ai20k:' + profileScope() + ':' + sourceRevision;
@@ -43,7 +44,7 @@ export function stopAI20KExam() {
 
 const original = '<a href="' + AI20K_URL + '" target="_blank" rel="noopener noreferrer">Mở trang AI20K gốc</a>';
 const saveStatus = '<p id="ai20k-save-status" role="status"></p>';
-const block = text => '<div style="white-space:pre-wrap;overflow-wrap:anywhere">' + esc(text) + '</div>';
+const plainAnswer = text => '<div class="exam-plain-answer">' + esc(text) + '</div>';
 const ai20kRoutes = {root: 'ai20k', label: 'AI20K', back: 'Về bộ đề AI20K', save: saveProgress};
 const topicRoutes = {root: 'vinuni-topics', label: 'VinUni', back: 'Về chuyên đề VinUni',
   save: value => saveProgress(value, topicStoreKey())};
@@ -123,7 +124,7 @@ function examPage(exam, progress, routes = ai20kRoutes) {
     const q = byId.get(attempt.order[attempt.index]);
     const root = el('ai20k-question');
     root.innerHTML = '<h2 id="ai20k-prompt" tabindex="-1">Câu ' + (attempt.index + 1) + ' · ' + esc(labels[q.type]) +
-      ' · ' + points(q.points) + ' điểm</h2>' + block(q.prompt);
+      ' · ' + points(q.points) + ' điểm</h2>' + examContent(q.prompt);
     const setAnswer = value => {
       if (Date.now() >= attempt.deadline) { finish(progress, routes); return; }
       attempt.answers[q.id] = value;
@@ -135,7 +136,7 @@ function examPage(exam, progress, routes = ai20kRoutes) {
       root.insertAdjacentHTML('beforeend', '<div role="group" aria-label="Chọn một đáp án">' +
         attempt.options[q.id].map((key, i) => '<button type="button" aria-pressed="' +
           (attempt.answers[q.id] === key) + '" class="option" data-choice="' + esc(key) + '"><span>' + 'ABCD'[i] +
-          '</span><strong>' + esc(options.get(key)) + '</strong></button>').join('') + '</div>');
+          '</span><strong class="exam-option-content">' + examInline(options.get(key)) + '</strong></button>').join('') + '</div>');
       root.querySelectorAll('[data-choice]').forEach(choice => {
         choice.onclick = () => {
           setAnswer(choice.dataset.choice);
@@ -187,18 +188,19 @@ function resultPage(exam, attempt, progress, routes = ai20kRoutes) {
       const options = q.type === 'mcq' ? new Map(q.options.map(o => [o.key, o.text])) : null;
       const answer = options ? options.get(attempt.answers[id]) : attempt.answers[id];
       const key = options ? options.get(q.answer) : q.value;
-      const rubric = isWritten(q) ? '<h3>Bài mẫu</h3>' + block(q.model_answer) +
+      const rubric = isWritten(q) ? '<h3>Bài mẫu</h3>' + examContent(q.model_answer) +
         '<form data-rubric="' + esc(id) + '" class="stack"><fieldset><legend>Chọn tiêu chí đạt</legend>' +
         q.rubric.map((row, i) => '<label><input type="checkbox" value="' + i + '"' +
-          (attempt.rubric[id]?.includes(i) ? ' checked' : '') + '> ' + esc(row.criterion) + ' (' +
+          (attempt.rubric[id]?.includes(i) ? ' checked' : '') + '> ' + examInline(row.criterion) + ' (' +
           points(row.points) + ' điểm)</label>').join('') + '</fieldset><button>Lưu điểm tự chấm</button></form>' :
-        '<p><strong>Đáp án</strong></p>' + block(key) +
-        (options ? '<ol type="A">' + attempt.options[id].map(k => '<li>' + esc(options.get(k)) +
-          (k === q.answer ? ' · Đúng' : '') + (q.distractors?.[k] ? block(q.distractors[k]) : '') + '</li>').join('') + '</ol>' : '');
+        '<p><strong>Đáp án</strong></p>' + (q.type === 'output' ? plainAnswer(key) : examContent(key)) +
+        (options ? '<ol type="A">' + attempt.options[id].map(k => '<li>' + examInline(options.get(k)) +
+          (k === q.answer ? ' · Đúng' : '') + (q.distractors?.[k] ? examContent(q.distractors[k]) : '') + '</li>').join('') + '</ol>' : '');
       return '<details class="panel stack"><summary>Câu ' + (index + 1) + ' · ' + esc(labels[q.type]) +
-        '</summary>' + block(q.prompt) + '<p><strong>Bài làm</strong></p>' + block(answer?.trim() || 'Bỏ trống') + rubric +
-        '<p><strong>Giải thích</strong></p>' + block(q.explanation) +
-        (q.long ? '<details><summary>Giải thích chi tiết từ nguồn</summary>' + block(q.long) + '</details>' : '') + '</details>';
+        '</summary>' + examContent(q.prompt) + '<p><strong>Bài làm</strong></p>' +
+        (options && answer ? examContent(answer) : plainAnswer(answer?.trim() || 'Bỏ trống')) + rubric +
+        '<p><strong>Giải thích</strong></p>' + examContent(q.explanation) +
+        (q.long ? '<details><summary>Giải thích chi tiết từ nguồn</summary>' + examContent(q.long) + '</details>' : '') + '</details>';
     }).join('') + '</section>';
   const update = () => {
     const score = sourceScore(exam, attempt);
