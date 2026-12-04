@@ -1,0 +1,57 @@
+name: Dependency audit
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '25 3 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pip-audit==2.10.1
+      - run: python -m pip_audit -r tests/requirements.txt
+
+  rust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install verified RustSec auditor
+        run: |
+          release=cargo-audit-x86_64-unknown-linux-gnu-v0.23.0
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --silent --show-error \
+            "https://github.com/rustsec/rustsec/releases/download/cargo-audit/v0.23.0/$release.tgz" \
+            --output "$release.tgz"
+          echo "b77993532b253fcbf550996d7716465ec3d734d4e74e7f87bfb65a19add0fb59  $release.tgz" | sha256sum --check
+          tar -xzf "$release.tgz"
+          echo "$RUNNER_TEMP/$release" >> "$GITHUB_PATH"
+      - name: Audit the lockfile with active dependency checks
+        run: |
+          # SQLx records its optional SQLite and MySQL backends in Cargo.lock.
+          # Treat their advisories as failures if either crate ever becomes active.
+          active="$(cargo tree --locked --target all --edges normal,build,dev --prefix none)"
+          exceptions=()
+          if ! grep -q '^libsqlite3-sys ' <<< "$active"; then
+            exceptions+=(--ignore RUSTSEC-2026-0459)
+          fi
+          if ! grep -q '^rsa ' <<< "$active"; then
+            exceptions+=(--ignore RUSTSEC-2023-0071)
+          fi
+          cargo audit --deny warnings "${exceptions[@]}"
