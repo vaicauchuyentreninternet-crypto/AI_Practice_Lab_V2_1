@@ -1,3 +1,5 @@
 /target/
+/domain/target/
+/domain/Cargo.lock
 /.env
 __pycache__/

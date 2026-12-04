@@ -16,7 +16,8 @@ with sync_playwright() as pw:
         open_pack=page.get_by_role("button",name="on-tap-ti-le · 1.1.0")
         open_pack.click()
         page.get_by_label("75%", exact=True).check()
-        page.get_by_role("button",name="Kiểm tra").click()
+        practice = page.get_by_role("region", name="Luyện tập")
+        practice.get_by_role("button", name="Kiểm tra", exact=True).click()
         expect(page.get_by_text("Chính xác", exact=True)).to_be_visible()
         page.close()
         page=ctx.new_page()
@@ -37,7 +38,7 @@ with sync_playwright() as pw:
         page.get_by_role("button",name="Ngân hàng luyện tập Intern · 802 câu").click()
         first=page.locator("form.panel").first
         first.get_by_role("radio").first.check()
-        first.get_by_role("button",name="Kiểm tra").click()
+        first.get_by_role("button", name="Kiểm tra", exact=True).click()
         expect(first.locator(".teaching-guide")).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         ctx.close()

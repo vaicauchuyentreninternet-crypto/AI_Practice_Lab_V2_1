@@ -1,0 +1,5 @@
+# Preserve bytes verified by historical SHA-256 manifests and parity fixtures.
+site/data/revisions/** text eol=lf
+fixtures/history-sha256.json text eol=lf
+domain/fixtures/*.tsv text eol=lf
+*.sh text eol=lf
